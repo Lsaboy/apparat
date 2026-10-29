@@ -191,6 +191,15 @@ val ALL_TOOLS = listOf(
         keywords = listOf("batch", "bulk", "multiple", "many", "several", "photos", "compress", "shrink", "kb", "portal", "upload", "limit", "size", "documents")
     ),
     ToolItem(
+        id = "portal_photo",
+        shortTitle = "Portal Photo",
+        title = "Portal Photo Maker",
+        description = "Crop a photo or signature to the exact pixel size and KB range an exam or KYC portal asks for.",
+        category = ToolCategory.IMAGE,
+        route = "portal_photo",
+        keywords = listOf("exam", "kyc", "passport", "pan", "ssc", "upsc", "ibps", "bank", "signature", "thumb", "photo", "crop", "portal", "form", "application", "kb", "pixel", "size")
+    ),
+    ToolItem(
         id = "document_scan",
         shortTitle = "Scan Doc",
         title = "Document & Receipt Enhancer",

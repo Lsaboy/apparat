@@ -217,6 +217,84 @@ object ImageEngine {
         }
     }
 
+    data class PortalResult(
+        val file: File,
+        val bytes: Long,
+        /** Filler was added to reach the minimum; the picture is the same. */
+        val padded: Boolean,
+        /** The crop had fewer pixels than the preset, so it was enlarged. */
+        val upscaled: Boolean
+    )
+
+    /**
+     * Crops [crop] out of the photo, resizes it to exactly the preset's pixel size, flattens it onto
+     * white and saves a JPEG inside the preset's KB range. No EXIF is kept.
+     */
+    suspend fun makePortalPhoto(
+        context: Context,
+        inputUri: Uri,
+        crop: CropFrac,
+        preset: PortalPreset
+    ): Result<PortalResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val source = BitmapDecoder.decode(context, inputUri, maxDimension = 4096)
+            val left = (crop.left * source.width).toInt().coerceIn(0, source.width - 1)
+            val top = (crop.top * source.height).toInt().coerceIn(0, source.height - 1)
+            val cropW = ((crop.right - crop.left) * source.width).toInt().coerceIn(1, source.width - left)
+            val cropH = ((crop.bottom - crop.top) * source.height).toInt().coerceIn(1, source.height - top)
+            val upscaled = cropW < preset.widthPx || cropH < preset.heightPx
+
+            var working = Bitmap.createBitmap(source, left, top, cropW, cropH)
+            if (working != source) source.recycle()
+            // Halve first so a big crop isn't shrunk in one blurry, aliased step.
+            while (working.width >= preset.widthPx * 2 && working.height >= preset.heightPx * 2) {
+                val half = Bitmap.createScaledBitmap(working, working.width / 2, working.height / 2, true)
+                working.recycle()
+                working = half
+            }
+            val sized = Bitmap.createBitmap(preset.widthPx, preset.heightPx, Bitmap.Config.ARGB_8888)
+            Canvas(sized).apply {
+                drawColor(Color.WHITE)
+                drawBitmap(
+                    working,
+                    Rect(0, 0, working.width, working.height),
+                    Rect(0, 0, preset.widthPx, preset.heightPx),
+                    Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+                )
+            }
+            working.recycle()
+
+            var padded = false
+            val encoded = try {
+                val encode = { q: Int ->
+                    ByteArrayOutputStream().also { sized.compress(Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
+                }
+                val pick = pickPortalQuality(preset.minBytes, preset.maxBytes) { q -> encode(q).size.toLong() }
+                    ?: throw IllegalStateException(
+                        "Can't get a ${preset.widthPx} × ${preset.heightPx} photo under ${preset.maxKb} KB. " +
+                            "Try a plainer background or a different photo."
+                    )
+                val jpeg = encode(pick.quality)
+                padded = pick.belowMin
+                if (padded) padJpeg(jpeg, portalPadTarget(preset.minBytes!!, preset.maxBytes)) else jpeg
+            } finally {
+                sized.recycle()
+            }
+
+            preset.maxBytes?.let { max ->
+                check(encoded.size <= max) { "Couldn't fit the photo under ${preset.maxKb} KB" }
+            }
+            val outputFile = FileUtils.createTempOutputFile(context, "portal_${portalSlug(preset.name)}", ".jpg")
+            FileOutputStream(outputFile).use { it.write(encoded) }
+            PortalResult(
+                file = outputFile,
+                bytes = encoded.size.toLong(),
+                padded = padded,
+                upscaled = upscaled
+            )
+        }
+    }
+
     /**
      * Converts image to target format (JPEG, PNG, WEBP, or HEIC where the phone can encode it).
      */

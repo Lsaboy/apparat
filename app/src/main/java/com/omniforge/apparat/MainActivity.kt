@@ -24,6 +24,7 @@ import com.omniforge.apparat.feature.image.ImageConvertScreen
 import com.omniforge.apparat.feature.image.ImageBatchShrinkScreen
 import com.omniforge.apparat.feature.image.ImageShrinkScreen
 import com.omniforge.apparat.feature.image.PaletteExtractorScreen
+import com.omniforge.apparat.feature.image.PortalPhotoScreen
 import com.omniforge.apparat.feature.pdf.ImagesToPdfScreen
 import com.omniforge.apparat.feature.pdf.PdfMergeScreen
 import com.omniforge.apparat.feature.pdf.PdfShrinkScreen
@@ -52,7 +53,7 @@ class MainActivity : ComponentActivity() {
             "settings",
             "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_shrink", "pdf_split", "pdf_merge", "pdf_to_images", "images_to_pdf",
             "video_shrink", "video_trim", "video_caption", "video_to_gif", "video_convert", "audio_extract",
-            "image_shrink", "image_batch_shrink", "document_scan", "palette_extractor", "image_convert", "exif_strip",
+            "image_shrink", "image_batch_shrink", "portal_photo", "document_scan", "palette_extractor", "image_convert", "exif_strip",
             "qr_studio", "hash_verifier", "json_tool", "base64_studio"
         )
     }
@@ -309,6 +310,14 @@ class MainActivity : ComponentActivity() {
                         ImageBatchShrinkScreen(
                             initialUris = sharedPhotos,
                             shareToken = payload?.token ?: 0L,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("portal_photo") {
+                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        ConsumeSharedPayloadEffect(targetUri)
+                        PortalPhotoScreen(
+                            initialUri = targetUri,
                             onBack = { navController.popBackStack() }
                         )
                     }

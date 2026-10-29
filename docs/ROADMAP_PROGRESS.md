@@ -37,7 +37,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 10 | Compress PDF to a target size | 7.3 | M | done |
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | done |
 | 12 | Video trim with preview | 7.8 | M | done |
-| 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | todo |
+| 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | done |
 | 14 | Sign a PDF | 7.10 | M | todo |
 | 15 | Instrumented smoke tests | 7.10 | M | todo |
 | 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | todo |
@@ -150,3 +150,16 @@ the two L items after it add their strings in both languages.
   frame. Play runs the selection and stops at the end handle, then goes back to the start. Leaving
   the app pauses it. Checked on the emulator: cam_clip.mp4 trimmed 5–22.7 s came out 17.6 s
   (1.4 MB); play stopped at the end handle and went back to the start.
+- **13 Portal photo presets:** new Portal Photo Maker tool (Photo & Image). Chips for Passport,
+  PAN photo/signature, SSC photo/signature, UPSC photo/signature and IBPS photo/signature/thumb/
+  declaration, from the official notices as of Oct 2026. The screen says sizes change between
+  notices. Aadhaar is left out: its photo is taken at the enrolment centre. A crop frame with the
+  preset's shape sits on the photo; drag to move it, pinch or the slider to resize, Reset to
+  refit. Output is the exact pixel size as JPEG. The KB limits use the stricter reading: 1000 bytes
+  a KB for the maximum, 1024 for the minimum. The highest quality that fits is picked; if even best
+  quality is under the minimum (small signatures), comment segments pad the file to 1 KB over the
+  floor (never past the maximum), and the result says the picture is unchanged. A small crop of a
+  big photo gets upscaled, and the result warns about it. Custom presets (name, size, optional KB
+  range) are validated, saved on the phone, and can be deleted. Checked on the emulator: Passport
+  413×531 at 82,690 bytes; IBPS signature 140×60 padded to 11,264 bytes; a custom 300×400 10–40 KB
+  preset at 59% frame came out 38,690 bytes; min-over-max is refused.

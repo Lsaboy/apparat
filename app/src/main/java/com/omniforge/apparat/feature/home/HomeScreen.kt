@@ -917,6 +917,7 @@ fun getCategoryIcon(id: String, category: ToolCategory): ImageVector = when {
     id.contains("scan") -> Icons.Default.DocumentScanner
     id.contains("palette") -> Icons.Default.ColorLens
     id.contains("exif") -> Icons.Default.Shield
+    id.contains("portal") -> Icons.Default.Badge
     id.contains("qr") -> Icons.Default.QrCode
     id.contains("hash") -> Icons.Default.Fingerprint
     id.contains("split") -> Icons.AutoMirrored.Filled.CallSplit
