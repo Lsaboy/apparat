@@ -54,7 +54,7 @@ Test these on a phone:
   - Try the palette extractor on a large photo.
   - Strip EXIF from a photo that has metadata.
   - Check the document scan preview.
-- **PDF:** merge, split, compress and password-protect a PDF.
+- **PDF:** merge, split, compress and unlock a password-protected PDF.
 - **QR:** generate a code and scan one.
 
 ### Known

@@ -1,7 +1,8 @@
 # Apparat — Project Guide
 
 How the app is built, the rules that keep it working, and what to build next and how.
-Version covered: **1.1.0 (code 3)**, package `com.omniforge.apparat`, minSdk 29, target/compile SDK 36.
+Version covered: **1.5.0 (code 10)**, package `com.omniforge.apparat`, minSdk 29, target SDK 36,
+compile SDK 37.
 
 Older plans and audits are in `docs/archive/` (see its README). This file replaces them as the
 day-to-day reference.
@@ -162,7 +163,7 @@ PDF, blue video, green photo, amber utilities). Rules:
 
 ```bash
 export JAVA_HOME=$JAVA_HOME
-./gradlew :app:testDebugUnitTest          # 99 unit tests
+./gradlew :app:testDebugUnitTest          # 111 unit tests
 ./gradlew assembleDebug                   # app/build/outputs/apk/debug/Apparat-debug.apk
 ./gradlew assemblePreview                 # release-speed, debug-signed: judge performance on the phone
 ./scripts/generate-keystore.sh            # once; back up the keystore + passwords
@@ -176,7 +177,7 @@ features), both in `app/build.gradle.kts`.
 
 ---
 
-## 6. Known limitations (as of 1.1.0)
+## 6. Known limitations (as of 1.5.0)
 
 - Photos over 24 MP are scaled down for Convert, non-JPEG EXIF strip and the scanner (a notice says
   so). JPEG EXIF stripping is lossless at any size. See 7.1.
@@ -191,7 +192,8 @@ features), both in `app/build.gradle.kts`.
 
 ## 7. Roadmap — what to build next, and how
 
-> **First, before anything below:** the dependency update in [UPDATE_LOG.md](UPDATE_LOG.md).
+> The dependency update in [UPDATE_LOG.md](UPDATE_LOG.md) is done (shipped in 1.5.0). Build order and
+> status of the items below: [ROADMAP_PROGRESS.md](ROADMAP_PROGRESS.md).
 
 Ordered by value for the main use (PDFs and photos for Indian portals and business paperwork).
 Effort: S ≈ hours, M ≈ a day, L ≈ several days. "Who" follows the cost plan: Gemini Flash for
