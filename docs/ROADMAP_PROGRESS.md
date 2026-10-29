@@ -30,7 +30,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 3 | Protect PDF (add password) | 7.10 | S | done |
 | 4 | Local crash log + Settings → Share crash log | 7.10 | S | done |
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | done |
-| 6 | Recent results list | 7.10 | S | todo |
+| 6 | Recent results list | 7.10 | S | done |
 | 7 | Baseline Profile | 7.10 | S | todo |
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | todo |
 | 9 | Batch photo shrink | 7.6 | M | todo |
@@ -78,3 +78,12 @@ the two L items after it add their strings in both languages.
   keeps the debug APK for 7 days, and uploads the test reports when something fails. Checked
   locally on a fresh clone with no `keystore.properties` or `local.properties`, which is what a
   runner sees: green. It hasn't run on GitHub yet because nothing has been pushed.
+- **6 Recent results:** Home shows a RECENT RESULTS card under the shortcuts (only with no search,
+  category or shared file, and only when there is something to show): the last outputs with tool
+  name, type, size and age, tap to open, a share button, SHOW ALL past three, and CLEAR. Stored in
+  prefs `recent_results` and, unlike the process-death restore, kept across a fresh launch. Entries
+  drop off after 24 h (when the cache cleanup deletes the file anyway), when the file is gone, or
+  past 10. Only single-file tools are recorded; Split PDF and PDF to images make several files.
+  Checked on the emulator: Compress PDF on heavy.pdf, back to Home showed "Compress PDF · PDF ·
+  5.3 MB · just now", tapping it opened the app chooser, and after force-stop and relaunch it read
+  "6 min ago".

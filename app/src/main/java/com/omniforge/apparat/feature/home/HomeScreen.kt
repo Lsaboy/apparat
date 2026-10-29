@@ -33,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.omniforge.apparat.core.jobs.RecentResult
+import com.omniforge.apparat.core.jobs.RecentResults
 import com.omniforge.apparat.core.model.ALL_TOOLS
 import com.omniforge.apparat.core.model.ToolCategory
 import com.omniforge.apparat.core.model.ToolItem
@@ -86,6 +88,10 @@ fun HomeScreen(
             }
         )
     }
+
+    val recentResults by RecentResults.items
+    // Coming back from a tool: drop entries whose file was cleaned up.
+    LaunchedEffect(Unit) { RecentResults.refresh() }
 
     val enabledShortcuts = appSettings.enabledShortcuts
     val quickActions = remember(enabledShortcuts) {
@@ -435,6 +441,13 @@ fun HomeScreen(
                 }
             }
 
+            // Recent outputs, so a result isn't lost after leaving its screen
+            if (searchQuery.isEmpty() && selectedCategory == null && sharedUri == null && recentResults.isNotEmpty()) {
+                item {
+                    RecentResultsSection(results = recentResults)
+                }
+            }
+
             // Section Header
             item {
                 Row(
@@ -498,6 +511,133 @@ fun HomeScreen(
             item {
                 Spacer(modifier = Modifier.height(28.dp))
             }
+        }
+    }
+}
+
+@Composable
+private fun RecentResultsSection(results: List<RecentResult>) {
+    val context = LocalContext.current
+    var expanded by remember { mutableStateOf(false) }
+    val shown = if (expanded) results else results.take(RECENT_COLLAPSED_COUNT)
+    // One clock for the whole list; recomposes when the list changes, which is often enough.
+    val now = remember(results) { System.currentTimeMillis() }
+
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "RECENT RESULTS",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                    fontSize = 11.sp
+                )
+            )
+            TextButton(
+                onClick = { RecentResults.clear() },
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                modifier = Modifier.height(32.dp)
+            ) {
+                Text("CLEAR", fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        ) {
+            Column {
+                shown.forEachIndexed { index, result ->
+                    if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                    RecentResultRow(result = result, now = now, onOpen = {
+                        FileUtils.openFile(context, result.file, FileUtils.mimeForFile(result.file))
+                    }, onShare = {
+                        FileUtils.shareFile(context, result.file, FileUtils.mimeForFile(result.file))
+                    })
+                }
+                if (results.size > RECENT_COLLAPSED_COUNT) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                    Text(
+                        text = if (expanded) "SHOW FEWER" else "SHOW ALL (${results.size})",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { expanded = !expanded }
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private const val RECENT_COLLAPSED_COUNT = 3
+
+@Composable
+private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit, onShare: () -> Unit) {
+    val file = result.file
+    val ext = file.extension.uppercase().ifEmpty { "FILE" }
+    val icon = when (ext) {
+        "PDF" -> Icons.Default.PictureAsPdf
+        "MP4", "GIF" -> Icons.Default.Movie
+        "M4A", "WAV", "MP3" -> Icons.Default.MusicNote
+        else -> Icons.Default.Image
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = result.toolTitle,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 13.sp
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = "$ext · ${FileUtils.formatFileSize(file.length())} · ${RecentResults.ago(result.at, now)}",
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 11.sp
+                ),
+                maxLines = 1
+            )
+        }
+        IconButton(onClick = onShare) {
+            Icon(
+                imageVector = Icons.Default.Share,
+                contentDescription = "Share ${result.toolTitle} result",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

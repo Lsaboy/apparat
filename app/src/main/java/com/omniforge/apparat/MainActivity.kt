@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.omniforge.apparat.core.jobs.RecentResults
 import com.omniforge.apparat.core.jobs.ToolJobs
 import com.omniforge.apparat.core.settings.AppSettings
 import com.omniforge.apparat.core.theme.ApparatTheme
@@ -73,6 +74,7 @@ class MainActivity : ComponentActivity() {
 
         appSettings = AppSettings(applicationContext)
         ToolJobs.onActivityCreated(applicationContext, restoring = savedInstanceState != null)
+        RecentResults.load(applicationContext)
 
         handleIncomingIntent(intent)
 

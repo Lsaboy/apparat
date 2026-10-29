@@ -127,7 +127,10 @@ object ToolJobs {
             scope.launch {
                 jobs.remove(key)
                 running.remove(key)
-                if (cause == null) persistResult(key)
+                if (cause == null) {
+                    persistResult(key)
+                    RecentResults.record(key, title, processState(key))
+                }
                 when {
                     cause != null && key !in open -> clear(key) // stopped from the leave dialog
                     cause != null -> setProcessState(key, ProcessState.Idle) // cancelled while on screen
