@@ -42,7 +42,16 @@ val ALL_TOOLS = listOf(
         description = "Remove the password or printing/copying restrictions from a PDF you can open.",
         category = ToolCategory.PDF,
         route = "pdf_unlock",
-        keywords = listOf("password", "decrypt", "unlock", "security", "protect", "restriction", "pin", "credentials", "unprotect")
+        keywords = listOf("password", "decrypt", "unlock", "security", "restriction", "pin", "credentials", "unprotect")
+    ),
+    ToolItem(
+        id = "pdf_protect",
+        shortTitle = "Protect PDF",
+        title = "Protect PDF with Password",
+        description = "Add a password to a PDF so only people who know it can open it. Optionally block printing or copying.",
+        category = ToolCategory.PDF,
+        route = "pdf_protect",
+        keywords = listOf("password", "protect", "encrypt", "lock", "secure", "security", "private", "aes")
     ),
     ToolItem(
         id = "pdf_shrink",

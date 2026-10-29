@@ -13,7 +13,9 @@ import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
 import com.tom_roush.pdfbox.multipdf.PDFMergerUtility
 import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.encryption.AccessPermission
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
+import com.tom_roush.pdfbox.pdmodel.encryption.StandardProtectionPolicy
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.PDResources
@@ -24,6 +26,7 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.security.SecureRandom
 import kotlin.math.max
 import kotlin.math.min
 
@@ -40,6 +43,17 @@ sealed interface PdfAccess {
     /** [wrongPassword] is true when a password was given but didn't match. */
     data class NeedsPassword(val wrongPassword: Boolean) : PdfAccess
     data class Damaged(val message: String) : PdfAccess
+}
+
+/** Why [password] can't be used to protect a PDF yet, or null when it can. */
+fun newPasswordProblem(password: String, confirm: String): String? = when {
+    password.isEmpty() -> "Enter a password"
+    password.length < 4 -> "Use at least 4 characters"
+    // Passwords are stored as Unicode (SASLprep), but keyboards on other PDF readers vary;
+    // a password nobody can type is worse than a short one.
+    password.any { it.isISOControl() } -> "The password can't contain control characters"
+    password != confirm -> "The passwords don't match"
+    else -> null
 }
 
 data class A4Fit(
@@ -249,6 +263,67 @@ object PdfEngine {
                 cachedInput.delete()
             }
         }
+    }
+
+    /**
+     * Saves a copy of [inputUri] that needs [newPassword] to open, encrypted with AES-256.
+     * [currentPassword] opens a PDF that already has one; its old security is replaced.
+     * The owner password is random, so the print/copy restrictions can't be lifted by
+     * whoever knows the open password.
+     */
+    suspend fun addPassword(
+        context: Context,
+        inputUri: Uri,
+        newPassword: String,
+        allowPrinting: Boolean = true,
+        allowCopying: Boolean = true,
+        currentPassword: String = ""
+    ): Result<File> = withContext(Dispatchers.IO) {
+        runCatching {
+            require(newPassword.isNotEmpty()) { "Enter a password" }
+            val cachedInput = takeInputCopy(context, inputUri)
+            val outputFile = FileUtils.createTempOutputFile(context, "protected", ".pdf")
+            var plainCopy: File? = null
+            try {
+                val wasEncrypted = try {
+                    openDocument(context, cachedInput, currentPassword).use { it.isEncrypted }
+                } catch (e: PdfPasswordException) {
+                    throw IllegalArgumentException(
+                        if (e.wrongPassword) "Wrong current password for this PDF"
+                        else "This PDF already has a password. Enter it to change it."
+                    )
+                } catch (e: Exception) {
+                    throw IllegalArgumentException("Corrupt or invalid PDF file: ${e.localizedMessage ?: "Unknown error"}")
+                }
+                // protect() on an already-encrypted document reuses its old encryption dictionary,
+                // so strip that first and protect a clean copy.
+                val source = if (wasEncrypted) decryptToTemp(context, cachedInput, currentPassword).also { plainCopy = it } else cachedInput
+                openDocument(context, source).use { document ->
+                    val permissions = AccessPermission().apply {
+                        setCanPrint(allowPrinting)
+                        setCanPrintFaithful(allowPrinting)
+                        setCanExtractContent(allowCopying)
+                    }
+                    val policy = StandardProtectionPolicy(randomOwnerPassword(), newPassword, permissions).apply {
+                        encryptionKeyLength = 256
+                    }
+                    document.protect(policy)
+                    document.save(outputFile)
+                }
+                outputFile
+            } catch (t: Throwable) {
+                outputFile.delete()
+                throw t
+            } finally {
+                plainCopy?.delete()
+                cachedInput.delete()
+            }
+        }
+    }
+
+    private fun randomOwnerPassword(): String {
+        val bytes = ByteArray(24).also { SecureRandom().nextBytes(it) }
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 
     /**

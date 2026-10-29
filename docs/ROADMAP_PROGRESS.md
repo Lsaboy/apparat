@@ -27,7 +27,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 |---|------|-------|------|--------|
 | 1 | Doc fixes: guide version header, known limitations, patch-notes "password-protect" line | — | XS | done |
 | 2 | Video shrink to a target size (MB) | 7.9 | S | done |
-| 3 | Protect PDF (add password) | 7.10 | S | todo |
+| 3 | Protect PDF (add password) | 7.10 | S | done |
 | 4 | Local crash log + Settings → Share crash log | 7.10 | S | todo |
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | todo |
 | 6 | Recent results list | 7.10 | S | todo |
@@ -58,3 +58,9 @@ the two L items after it add their strings in both languages.
   a lower bitrate, then gives up with a clear message. The button is disabled when the file is already
   under the target. Checked on the emulator: a 38 s 2.5 MB clip went to 1.4 MB for a 2 MB target, and
   a 1 MB target was refused with "needs at least 1.4 MB".
+- **3 Protect PDF:** AES-256 through PdfBox's `StandardProtectionPolicy`. The owner password is a
+  random 32-byte value nobody sees, so the print/copy restrictions can't be lifted with the open
+  password. A PDF that already has a password goes through the password gate first and is decrypted
+  before the new one goes on; the original file is never touched. Checked on the emulator: sparse.pdf
+  protected with printing off opens in `pdfinfo` only with the new password and reports `print:no`;
+  Charlie_locked.pdf (old password `secret`) came out openable with the new password and not the old.
