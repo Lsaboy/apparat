@@ -36,7 +36,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 9 | Batch photo shrink | 7.6 | M | done |
 | 10 | Compress PDF to a target size | 7.3 | M | done |
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | done |
-| 12 | Video trim with preview | 7.8 | M | todo |
+| 12 | Video trim with preview | 7.8 | M | done |
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | todo |
 | 14 | Sign a PDF | 7.10 | M | todo |
 | 15 | Instrumented smoke tests | 7.10 | M | todo |
@@ -143,3 +143,10 @@ the two L items after it add their strings in both languages.
   stays quiet for trims under 5% (5950×8420 = 50.1 MP → 50 MP isn't worth a warning). Checked on the
   emulator (1.2 GB free): big50mp.jpg converted to PNG came out 5944×8412, where it used to be about
   24 MP; EXIF Stripper kept the JPEG at 5950×8420.
+- **12 Video trim with preview:** the Trim screen shows the video (Media3 ExoPlayer in a 16:9 box,
+  portrait video pillarboxed), a 10-frame thumbnail strip with the cut-away parts dimmed and a
+  playhead, and a two-handle slider. The handles and the Start/Duration fields stay in sync (0.1 s
+  steps, at least 0.1 s apart); the fields stay the source of truth. Dragging a handle shows that
+  frame. Play runs the selection and stops at the end handle, then goes back to the start. Leaving
+  the app pauses it. Checked on the emulator: cam_clip.mp4 trimmed 5–22.7 s came out 17.6 s
+  (1.4 MB); play stopped at the end handle and went back to the start.

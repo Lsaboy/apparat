@@ -135,6 +135,9 @@ dependencies {
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.media3.effect)
     implementation(libs.androidx.media3.common)
+    // Media3 ExoPlayer + PlayerView for the trim preview
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.ui)
 
     // EXIF metadata tools
     implementation(libs.androidx.exifinterface)

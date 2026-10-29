@@ -279,6 +279,21 @@ fun VideoTrimMuteScreen(
                             }
                         }
                         Spacer(modifier = Modifier.height(8.dp))
+                        val previewUri = selectedUri
+                        if (previewUri != null && videoTotalSec > 0f) {
+                            TrimPreview(
+                                uri = previewUri,
+                                range = trimSliderRange(startSecText, durationSecText, videoTotalSec),
+                                totalSec = videoTotalSec,
+                                accentColor = AccentVideo,
+                                onRangeChange = { range ->
+                                    val (start, duration) = trimFieldsFor(range, videoTotalSec)
+                                    startSecText = start
+                                    durationSecText = duration
+                                }
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
