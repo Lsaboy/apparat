@@ -33,7 +33,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 6 | Recent results list | 7.10 | S | done |
 | 7 | Baseline Profile | 7.10 | S | done |
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | done |
-| 9 | Batch photo shrink | 7.6 | M | todo |
+| 9 | Batch photo shrink | 7.6 | M | done |
 | 10 | Compress PDF to a target size | 7.3 | M | todo |
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | todo |
 | 12 | Video trim with preview | 7.8 | M | todo |
@@ -110,3 +110,13 @@ the two L items after it add their strings in both languages.
   Checked on the emulator: sparse.pdf numbered 1–10, "Page 3 of 10" with a diagonal CONFIDENTIAL
   watermark visible in `pdftoppm`; Charlie_locked.pdf (password `secret`) came out unencrypted with
   "Page 1 of 1".
+- **9 Batch photo shrink:** a separate "Batch Photo Shrink" tool, so the single-photo Shrink screen
+  stays simple. Pick up to 50 photos, choose one KB limit (presets or custom), optionally strip EXIF,
+  and one background job shrinks them in order with "Shrinking i of n…" progress. Every photo is
+  re-encoded with the same `shrinkToTargetKb` as single Shrink, so a photo already under the limit
+  still comes out as a clean JPEG. Each row shows "old → new", or says it couldn't get that small, or
+  why it couldn't be read; one summary line covers the batch. Save names are `<name>_shrunk.jpg`, with
+  " (2)" added when two photos share a name. It isn't in Recent results or the process-death restore,
+  since both expect one file. Sharing several photos into Apparat still opens Images to PDF.
+  Checked on the emulator: docphoto, big50mp, gps_photo and photo at 100 KB came out at 95.7–98.7 KB
+  (all under 100,000 bytes) with no GPS tags left.

@@ -907,6 +907,7 @@ fun getCategoryIcon(id: String, category: ToolCategory): ImageVector = when {
     id.contains("protect") -> Icons.Default.Lock
     id.contains("stamp") -> Icons.Default.FormatListNumbered
     id.contains("password") || id.contains("unlock") -> Icons.Default.LockOpen
+    id.contains("batch") -> Icons.Default.PhotoLibrary
     id.contains("shrink") || id.contains("compress") -> Icons.Default.Compress
     id.contains("caption") || id.contains("subtitle") -> Icons.Default.Subtitles
     id.contains("trim") || id.contains("mute") -> Icons.Default.ContentCut

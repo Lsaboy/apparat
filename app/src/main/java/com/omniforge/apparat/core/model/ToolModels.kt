@@ -177,6 +177,15 @@ val ALL_TOOLS = listOf(
         keywords = listOf("compress", "shrink", "reduce size", "resize", "scale", "kb", "mb", "jpg", "jpeg", "png", "webp", "photo", "picture", "quality", "downscale", "dimen", "portal", "upload", "limit", "target", "under", "50kb", "100kb", "aadhaar", "pan", "passport", "ssc", "upsc", "form")
     ),
     ToolItem(
+        id = "image_batch_shrink",
+        shortTitle = "Batch Shrink",
+        title = "Batch Photo Shrink",
+        description = "Shrink several photos under the same size limit at once, e.g. every document a portal form asks for.",
+        category = ToolCategory.IMAGE,
+        route = "image_batch_shrink",
+        keywords = listOf("batch", "bulk", "multiple", "many", "several", "photos", "compress", "shrink", "kb", "portal", "upload", "limit", "size", "documents")
+    ),
+    ToolItem(
         id = "document_scan",
         shortTitle = "Scan Doc",
         title = "Document & Receipt Enhancer",
