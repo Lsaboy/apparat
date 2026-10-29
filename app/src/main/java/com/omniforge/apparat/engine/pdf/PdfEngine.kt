@@ -4,7 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.pdf.PdfRenderer
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.image.BitmapDecoder
@@ -27,11 +29,13 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.util.Matrix
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.SecureRandom
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sqrt
 
 /** One PDF to merge: [password] is "" for unprotected files. */
 data class PdfMergeInput(val uri: Uri, val password: String = "")
@@ -451,6 +455,138 @@ object PdfEngine {
         }
     }
 
+    /** [fits]: under the limit; otherwise [file] is the smallest result any step produced. */
+    data class PdfTargetResult(val file: File, val fits: Boolean, val rasterized: Boolean)
+
+    /**
+     * Shrinks a PDF until it is at most [targetBytes]. First re-compresses the embedded images
+     * down [PDF_TARGET_RECOMPRESS_LADDER] (text stays text); if no step fits, renders every page to
+     * a JPEG down [PDF_TARGET_RASTER_LADDER]. Stops at the first fit. A rasterized copy has no
+     * password, since it is rebuilt from a decrypted render.
+     */
+    suspend fun compressPdfToTarget(
+        context: Context,
+        inputUri: Uri,
+        targetBytes: Long,
+        password: String = "",
+        onProgress: (String) -> Unit = {}
+    ): Result<PdfTargetResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val cachedInput = takeInputCopy(context, inputUri)
+            var plainCopy: File? = null
+            var best: File? = null
+            var bestRasterized = false
+
+            /** Keeps [file] if it is the smallest so far, and says whether it fits. */
+            fun consider(file: File, rasterized: Boolean): Boolean {
+                val current = best
+                if (current == null || file.length() < current.length()) {
+                    current?.delete()
+                    best = file
+                    bestRasterized = rasterized
+                } else {
+                    file.delete()
+                }
+                return file.length() <= targetBytes && best === file
+            }
+
+            try {
+                var encrypted = false
+                for ((i, step) in PDF_TARGET_RECOMPRESS_LADDER.withIndex()) {
+                    ensureActive()
+                    onProgress("Shrinking images to ${step.dpi.toInt()} dpi (try ${i + 1} of ${PDF_TARGET_RECOMPRESS_LADDER.size})…")
+                    val out = FileUtils.createTempOutputFile(context, "compressed", ".pdf")
+                    val stats = try {
+                        openDocument(context, cachedInput, password).use { document ->
+                            encrypted = document.isEncrypted
+                            recompressImages(document, step.quality, step.dpi).also { document.save(out) }
+                        }
+                    } catch (t: Throwable) {
+                        out.delete()
+                        throw t
+                    }
+                    Log.i(TAG, "compressPdfToTarget: $step -> ${out.length()} B, $stats")
+                    if (consider(out, rasterized = false)) return@runCatching PdfTargetResult(out, fits = true, rasterized = false)
+                    // No image could be re-encoded (a vector-only PDF): lower steps won't change anything.
+                    if (stats.replaced == 0 && stats.keptLarger == 0) break
+                }
+
+                // PdfRenderer can't take a password, so render from a decrypted copy.
+                val source = if (encrypted) decryptToTemp(context, cachedInput, password).also { plainCopy = it } else cachedInput
+                var last: Pair<Float, Long>? = null
+                for ((i, step) in PDF_TARGET_RASTER_LADDER.withIndex()) {
+                    val previous = last
+                    val isLastStep = i == PDF_TARGET_RASTER_LADDER.lastIndex
+                    if (previous != null && !isLastStep &&
+                        !pdfRasterStepWorthTrying(previous.second, previous.first, step.dpi, targetBytes)
+                    ) continue
+                    ensureActive()
+                    val out = FileUtils.createTempOutputFile(context, "compressed", ".pdf")
+                    try {
+                        rasterizeToPdf(context, source, step, out) { page, pages ->
+                            ensureActive()
+                            onProgress("Saving pages as pictures at ${step.dpi.toInt()} dpi: page $page of $pages…")
+                        }
+                    } catch (t: Throwable) {
+                        out.delete()
+                        throw t
+                    }
+                    Log.i(TAG, "compressPdfToTarget: raster $step -> ${out.length()} B")
+                    last = step.dpi to out.length()
+                    if (consider(out, rasterized = true)) return@runCatching PdfTargetResult(out, fits = true, rasterized = true)
+                }
+
+                val smallest = best ?: error("Nothing was produced")
+                PdfTargetResult(smallest, fits = false, rasterized = bestRasterized)
+            } catch (t: Throwable) {
+                best?.delete()
+                throw t
+            } finally {
+                plainCopy?.delete()
+                cachedInput.delete()
+            }
+        }
+    }
+
+    /**
+     * Renders every page of [source] at [step]'s dpi onto white and rebuilds the PDF from those
+     * JPEGs into [out], each page keeping its original size in points.
+     */
+    private fun rasterizeToPdf(context: Context, source: File, step: PdfTargetStep, out: File, onPage: (Int, Int) -> Unit) {
+        ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+            PdfRenderer(pfd).use { renderer ->
+                PDDocument(tempFileMemory(context)).use { document ->
+                    for (index in 0 until renderer.pageCount) {
+                        onPage(index + 1, renderer.pageCount)
+                        renderer.openPage(index).use { page ->
+                            val widthPt = page.width.toFloat()
+                            val heightPt = page.height.toFloat()
+                            val scale = min(step.dpi / 72f, sqrt(MAX_DECODE_PIXELS / (widthPt * heightPt)))
+                            val bitmap = Bitmap.createBitmap(
+                                max(1, (widthPt * scale).toInt()),
+                                max(1, (heightPt * scale).toInt()),
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                bitmap.eraseColor(Color.WHITE)
+                                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                                // Opaque, so JPEGFactory doesn't add a soft mask.
+                                bitmap.setHasAlpha(false)
+                                val pdPage = PDPage(PDRectangle(widthPt, heightPt))
+                                document.addPage(pdPage)
+                                val image = JPEGFactory.createFromImage(document, bitmap, step.quality)
+                                PDPageContentStream(document, pdPage).use { it.drawImage(image, 0f, 0f, widthPt, heightPt) }
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                    document.save(out)
+                }
+            }
+        }
+    }
+
     /**
      * Converts a list of image Uris into a single unified PDF document.
      */
@@ -624,11 +760,11 @@ object PdfEngine {
     data class RecompressStats(var replaced: Int = 0, var keptLarger: Int = 0, var skipped: Int = 0, var failed: Int = 0)
 
     /**
-     * Re-encodes the embedded images of [document] as JPEG at about [TARGET_DPI], walking page
+     * Re-encodes the embedded images of [document] as JPEG at about [dpi], walking page
      * resources and nested form XObjects. Each image stream is handled once (by object identity),
      * and the original is kept whenever the new stream isn't smaller.
      */
-    private fun recompressImages(document: PDDocument, quality: Float): RecompressStats {
+    private fun recompressImages(document: PDDocument, quality: Float, dpi: Float = TARGET_DPI): RecompressStats {
         val stats = RecompressStats()
         // original image stream -> replacement (null = keep the original)
         val done = java.util.IdentityHashMap<COSBase, PDImageXObject?>()
@@ -645,7 +781,7 @@ object PdfEngine {
                         val replacement = if (done.containsKey(key)) {
                             done[key]
                         } else {
-                            recompressImage(document, xObject, quality, pageWidthPt, pageHeightPt, stats)
+                            recompressImage(document, xObject, quality, dpi, pageWidthPt, pageHeightPt, stats)
                                 .also { done[key] = it }
                         }
                         if (replacement != null) resources.put(name, replacement)
@@ -666,6 +802,7 @@ object PdfEngine {
         document: PDDocument,
         image: PDImageXObject,
         quality: Float,
+        dpi: Float,
         pageWidthPt: Float,
         pageHeightPt: Float,
         stats: RecompressStats
@@ -678,7 +815,8 @@ object PdfEngine {
             isStencil = image.isStencil,
             hasMask = dict.containsKey(COSName.SMASK) || dict.containsKey(COSName.MASK),
             pageWidthPt = pageWidthPt,
-            pageHeightPt = pageHeightPt
+            pageHeightPt = pageHeightPt,
+            targetDpi = dpi
         )
         if (plan == null) {
             stats.skipped++

@@ -34,7 +34,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 7 | Baseline Profile | 7.10 | S | done |
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | done |
 | 9 | Batch photo shrink | 7.6 | M | done |
-| 10 | Compress PDF to a target size | 7.3 | M | todo |
+| 10 | Compress PDF to a target size | 7.3 | M | done |
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | todo |
 | 12 | Video trim with preview | 7.8 | M | todo |
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | todo |
@@ -120,3 +120,16 @@ the two L items after it add their strings in both languages.
   since both expect one file. Sharing several photos into Apparat still opens Images to PDF.
   Checked on the emulator: docphoto, big50mp, gps_photo and photo at 100 KB came out at 95.7–98.7 KB
   (all under 100,000 bytes) with no GPS tags left.
+- **10 Compress PDF to a target size:** Compress PDF has two modes, "Image quality" (as before) and
+  "Target file size" (500 KB / 1 MB / 2 MB / 5 MB or a custom KB limit; 1 KB = 1000 bytes, the
+  stricter reading portals use). It first re-compresses the images inside, gentlest first (150 dpi
+  q0.6 down to 72 dpi q0.35), and stops early when a PDF has no images to shrink. If that isn't
+  enough, every page is saved as a JPEG (150 dpi down to 50 dpi); raster steps predicted to land far
+  over the limit (size grows with dpi squared) are skipped, so a long PDF isn't rendered six times.
+  The result card says when pages became pictures (text no longer selectable) and when the copy lost
+  its password. Replace Original only overwrites when the result fits and wasn't rasterized. A file
+  already under the limit disables the button. When nothing gets under the limit, the smallest result
+  is offered on an amber warning card ("Couldn't get under 10 KB. Smallest possible: …"); a result
+  less than 2% smaller than the original is dropped with an error instead of offered. Checked on the
+  emulator: mixed.pdf (13 MB) → 825.8 KB for 1 MB and 403.6 KB for 500 KB; heavy.pdf (5.5 MB, all
+  vector) → 187 KB as pictures for 1 MB in about 60 s; mixed.pdf at 10 KB → amber card, 68.1 KB.

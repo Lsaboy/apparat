@@ -74,6 +74,7 @@ object ToolJobs {
         resultsPrefs()?.edit()
             ?.putString("$key/path", success.outputFile.absolutePath)
             ?.putString("$key/message", success.message)
+            ?.putBoolean("$key/warning", success.warning)
             ?.putLong("$key/at", System.currentTimeMillis())
             ?.apply()
     }
@@ -85,11 +86,15 @@ object ToolJobs {
         val file = File(path)
         val fresh = System.currentTimeMillis() - prefs.getLong("$key/at", 0L) < RESULT_MAX_AGE_MS
         if (!file.exists() || file.length() == 0L || !fresh) return null
-        return ProcessState.Success(file, prefs.getString("$key/message", null) ?: "Your last result is ready.")
+        return ProcessState.Success(
+            file,
+            prefs.getString("$key/message", null) ?: "Your last result is ready.",
+            warning = prefs.getBoolean("$key/warning", false)
+        )
     }
 
     private fun forgetResult(key: String) {
-        resultsPrefs()?.edit()?.remove("$key/path")?.remove("$key/message")?.remove("$key/at")?.apply()
+        resultsPrefs()?.edit()?.remove("$key/path")?.remove("$key/message")?.remove("$key/warning")?.remove("$key/at")?.apply()
     }
 
     fun isRunning(key: String): Boolean = running.containsKey(key)

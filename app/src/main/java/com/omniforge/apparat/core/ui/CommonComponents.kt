@@ -651,30 +651,33 @@ fun ResultCard(
     saveName: String,
     onShare: () -> Unit,
     onOpenFile: (() -> Unit)? = null,
-    chainActions: List<ToolChainAction> = emptyList()
+    chainActions: List<ToolChainAction> = emptyList(),
+    /** Amber instead of green: the file is usable but missed what was asked for. */
+    warning: Boolean = false
 ) {
     val context = LocalContext.current
+    val statusColor = if (warning) TechnicalIndicatorYellow else SuccessGreen
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp)),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, SuccessGreen.copy(alpha = 0.6f))
+        border = BorderStroke(1.dp, statusColor.copy(alpha = 0.6f))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = if (warning) Icons.Default.Warning else Icons.Default.CheckCircle,
                     contentDescription = null,
-                    tint = SuccessGreen,
+                    tint = statusColor,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = message,
                     style = MaterialTheme.typography.titleMedium.copy(
-                        color = accentText(SuccessGreen),
+                        color = accentText(statusColor),
                         fontWeight = FontWeight.Bold
                     )
                 )

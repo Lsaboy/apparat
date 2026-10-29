@@ -29,7 +29,12 @@ data class ToolItem(
 sealed interface ProcessState {
     data object Idle : ProcessState
     data class Processing(val progress: Float = 0f, val message: String = "Processing...") : ProcessState
-    data class Success(val outputFile: File, val message: String = "Operation completed successfully!") : ProcessState
+    /** [warning]: a usable file, but not everything asked for (e.g. not under the size limit). */
+    data class Success(
+        val outputFile: File,
+        val message: String = "Operation completed successfully!",
+        val warning: Boolean = false
+    ) : ProcessState
     data class Error(val error: String) : ProcessState
 }
 
