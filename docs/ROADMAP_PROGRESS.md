@@ -32,7 +32,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | done |
 | 6 | Recent results list | 7.10 | S | done |
 | 7 | Baseline Profile | 7.10 | S | done |
-| 8 | Page numbers / watermark for PDFs | 7.10 | S–M | todo |
+| 8 | Page numbers / watermark for PDFs | 7.10 | S–M | done |
 | 9 | Batch photo shrink | 7.6 | M | todo |
 | 10 | Compress PDF to a target size | 7.3 | M | todo |
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | todo |
@@ -98,3 +98,15 @@ the two L items after it add their strings in both languages.
   `automaticGenerationDuringBuild = false`, so CI and normal builds don't need a device. The emulator
   can't show the gain (about 80% janky frames either way, startup 1606 → 1522 ms), so check Home
   scrolling in the `preview` build on the S26.
+- **8 Page numbers / watermark:** one tool, "Page Numbers & Watermark", with both features on one
+  screen; turn on either or both. Numbers: six positions, three styles (1, 1 / 10, Page 1 of 10), a
+  start number, and an option to leave a cover page blank (it still counts). Watermark: text, three
+  sizes, three strengths, diagonal or straight, drawn on top at partial opacity so the page
+  stays readable. Both use the built-in Helvetica, which only covers Western European letters, so Hindi,
+  ₹ and emoji are refused with a message naming the characters; an embedded Devanagari font would add
+  a few hundred KB and can come later. Rotated pages are handled by mapping the visible page onto the
+  page's own coordinates (`visibleToUserMatrix`), so numbers land at the bottom as the reader sees it.
+  A locked PDF goes through the password gate and the output has no password (the screen says so).
+  Checked on the emulator: sparse.pdf numbered 1–10, "Page 3 of 10" with a diagonal CONFIDENTIAL
+  watermark visible in `pdftoppm`; Charlie_locked.pdf (password `secret`) came out unencrypted with
+  "Page 1 of 1".

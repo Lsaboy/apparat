@@ -20,9 +20,12 @@ import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.PDResources
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
+import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.pdmodel.graphics.form.PDFormXObject
 import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
+import com.tom_roush.pdfbox.util.Matrix
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -324,6 +327,95 @@ object PdfEngine {
     private fun randomOwnerPassword(): String {
         val bytes = ByteArray(24).also { SecureRandom().nextBytes(it) }
         return bytes.joinToString("") { "%02x".format(it) }
+    }
+
+    /**
+     * Saves a copy of [inputUri] with page numbers and/or a watermark drawn on every page.
+     * [password] opens a protected PDF; the copy comes out without a password (stamping is
+     * usually followed by sharing, and Protect PDF can add one back).
+     */
+    suspend fun stampPdf(
+        context: Context,
+        inputUri: Uri,
+        pageNumbers: PageNumberOptions?,
+        watermark: WatermarkOptions?,
+        password: String = ""
+    ): Result<File> = withContext(Dispatchers.IO) {
+        runCatching {
+            require(pageNumbers != null || watermark != null) { "Turn on page numbers or a watermark" }
+            watermark?.let { wm -> watermarkProblem(wm.text)?.let { throw IllegalArgumentException(it) } }
+            val cachedInput = takeInputCopy(context, inputUri)
+            val outputFile = FileUtils.createTempOutputFile(context, "stamped", ".pdf")
+            try {
+                val document = try {
+                    openDocument(context, cachedInput, password)
+                } catch (e: PdfPasswordException) {
+                    throw IllegalArgumentException(if (e.wrongPassword) "Wrong password for this PDF" else "This PDF is password-protected")
+                } catch (e: Exception) {
+                    throw IllegalArgumentException("Corrupt or invalid PDF file: ${e.localizedMessage ?: "Unknown error"}")
+                }
+                document.use { doc ->
+                    if (doc.isEncrypted) doc.isAllSecurityToBeRemoved = true
+                    val numberFont = PDType1Font.HELVETICA
+                    val markFont = PDType1Font.HELVETICA_BOLD
+                    val markText = watermark?.text?.trim().orEmpty()
+                    val markAlpha = watermark?.let { wm ->
+                        PDExtendedGraphicsState().apply { nonStrokingAlphaConstant = wm.opacity.alpha }
+                    }
+                    val total = doc.numberOfPages
+                    val lastNumber = (pageNumbers?.startAt ?: 1) + total - 1
+                    doc.pages.forEachIndexed { index, page ->
+                        val box = page.cropBox
+                        val sideways = isSideways(page.rotation)
+                        val visW = if (sideways) box.height else box.width
+                        val visH = if (sideways) box.width else box.height
+                        val m = visibleToUserMatrix(page.rotation, box.lowerLeftX, box.lowerLeftY, box.width, box.height)
+                        // resetContext wraps the page's own content in q/Q, so its transforms don't leak into ours.
+                        PDPageContentStream(doc, page, PDPageContentStream.AppendMode.APPEND, true, true).use { cs ->
+                            cs.transform(Matrix(m[0], m[1], m[2], m[3], m[4], m[5]))
+                            if (watermark != null && markAlpha != null) {
+                                val layout = watermarkLayout(
+                                    visW, visH, markFont.getStringWidth(markText) / 1000f, watermark.size, watermark.diagonal
+                                )
+                                val textWidth = markFont.getStringWidth(markText) / 1000f * layout.fontSize
+                                cs.saveGraphicsState()
+                                cs.setGraphicsStateParameters(markAlpha)
+                                cs.setNonStrokingColor(0.45f, 0.45f, 0.45f)
+                                cs.beginText()
+                                cs.setFont(markFont, layout.fontSize)
+                                val tm = Matrix.getRotateInstance(layout.angle.toDouble(), layout.centerX, layout.centerY)
+                                tm.translate(-textWidth / 2f, -layout.fontSize * 0.36f)
+                                cs.setTextMatrix(tm)
+                                cs.showText(markText)
+                                cs.endText()
+                                cs.restoreGraphicsState()
+                            }
+                            if (pageNumbers != null && !(pageNumbers.skipFirst && index == 0)) {
+                                val label = pageNumberLabel(pageNumbers.format, pageNumbers.startAt + index, lastNumber)
+                                val fontSize = pageNumberFontSize(visW, visH)
+                                val textWidth = numberFont.getStringWidth(label) / 1000f * fontSize
+                                val (x, y) = pageNumberOrigin(
+                                    pageNumbers.position, visW, visH, textWidth, fontSize, pageNumberMargin(visW, visH)
+                                )
+                                cs.setNonStrokingColor(0.1f, 0.1f, 0.1f)
+                                cs.beginText()
+                                cs.setFont(numberFont, fontSize)
+                                cs.newLineAtOffset(x, y)
+                                cs.showText(label)
+                                cs.endText()
+                            }
+                        }
+                    }
+                    doc.save(outputFile)
+                }
+                outputFile
+            } catch (t: Throwable) {
+                outputFile.delete()
+                throw t
+            } finally {
+                cachedInput.delete()
+            }
+        }
     }
 
     /**

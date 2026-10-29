@@ -54,6 +54,15 @@ val ALL_TOOLS = listOf(
         keywords = listOf("password", "protect", "encrypt", "lock", "secure", "security", "private", "aes")
     ),
     ToolItem(
+        id = "pdf_stamp",
+        shortTitle = "Stamp PDF",
+        title = "Page Numbers & Watermark",
+        description = "Number the pages of a PDF, or stamp a word like CONFIDENTIAL or DRAFT across every page.",
+        category = ToolCategory.PDF,
+        route = "pdf_stamp",
+        keywords = listOf("page numbers", "number", "numbering", "watermark", "stamp", "confidential", "draft", "footer", "header")
+    ),
+    ToolItem(
         id = "pdf_shrink",
         shortTitle = "Compress PDF",
         title = "Compress PDF",
