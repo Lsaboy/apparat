@@ -28,7 +28,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 1 | Doc fixes: guide version header, known limitations, patch-notes "password-protect" line | — | XS | done |
 | 2 | Video shrink to a target size (MB) | 7.9 | S | done |
 | 3 | Protect PDF (add password) | 7.10 | S | done |
-| 4 | Local crash log + Settings → Share crash log | 7.10 | S | todo |
+| 4 | Local crash log + Settings → Share crash log | 7.10 | S | done |
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | todo |
 | 6 | Recent results list | 7.10 | S | todo |
 | 7 | Baseline Profile | 7.10 | S | todo |
@@ -64,3 +64,12 @@ the two L items after it add their strings in both languages.
   before the new one goes on; the original file is never touched. Checked on the emulator: sparse.pdf
   protected with printing off opens in `pdfinfo` only with the new password and reports `print:no`;
   Charlie_locked.pdf (old password `secret`) came out openable with the new password and not the old.
+- **4 Crash log:** `CrashLog` wraps the default uncaught-exception handler, appends an entry (time,
+  app version, Android version, device, thread, stack trace) to `filesDir/crash_log.txt`, then
+  passes the crash on to the previous handler so Android still closes the app as usual. The log
+  stays under 64 KB by dropping the oldest entries whole. Settings → 05 // CRASH LOG shows how many
+  crashes there are and when the last one happened, with Share (a cache copy named
+  `apparat_crash_log.txt`, sent as text/plain) and Clear. Nothing leaves the phone unless the user
+  shares it. Checked on the emulator with `adb shell am crash`: two entries recorded, the card read
+  "2 crashes recorded. Last one: 30 Oct 2026, 00:46.", the share sheet opened, and Clear deleted the
+  file and disabled both buttons.

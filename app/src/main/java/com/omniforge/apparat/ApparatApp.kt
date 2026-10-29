@@ -1,6 +1,7 @@
 package com.omniforge.apparat
 
 import android.app.Application
+import com.omniforge.apparat.core.util.CrashLog
 import com.omniforge.apparat.core.util.FileUtils
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import kotlinx.coroutines.CoroutineScope
@@ -11,6 +12,7 @@ class ApparatApp : Application() {
     override fun onCreate() {
         val appStartTime = System.currentTimeMillis()
         super.onCreate()
+        CrashLog.install(this)
         // Initialize PDFBox for Android
         PDFBoxResourceLoader.init(applicationContext)
 

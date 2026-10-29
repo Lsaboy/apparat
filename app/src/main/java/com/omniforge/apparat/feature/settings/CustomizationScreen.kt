@@ -34,6 +34,7 @@ import com.omniforge.apparat.core.settings.*
 import com.omniforge.apparat.core.theme.*
 import com.omniforge.apparat.core.ui.ApparatBentoMark
 import com.omniforge.apparat.core.ui.BraunSegmentedControl
+import com.omniforge.apparat.core.util.CrashLog
 import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.core.util.OutputSaver
 import android.widget.Toast
@@ -553,6 +554,57 @@ fun CustomizationScreen(
                                 )
                             }
                         }
+                    }
+                }
+            }
+
+            // 5. CRASH LOG (the app has no internet, so crashes are kept on the phone)
+            item {
+                var crashLog by remember { mutableStateOf(CrashLog.read(context)) }
+                val crashCount = CrashLog.countEntries(crashLog)
+                SettingsGroupCard(title = "05 // CRASH LOG") {
+                    Text(
+                        text = if (crashCount == 0) {
+                            "No crashes recorded."
+                        } else {
+                            val times = if (crashCount == 1) "1 crash" else "$crashCount crashes"
+                            "$times recorded. Last one: ${CrashLog.lastEntryTime(crashLog)?.let(CrashLog::friendlyTime)}."
+                        },
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "If Apparat closes by itself, the error is saved here on your phone. Nothing is sent anywhere unless you share it.",
+                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    val logButtonColors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+                    val logButtonBorder = BorderStroke(
+                        1.dp,
+                        if (crashCount > 0) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { CrashLog.share(context) },
+                            enabled = crashCount > 0,
+                            shape = RoundedCornerShape(6.dp),
+                            colors = logButtonColors,
+                            border = logButtonBorder
+                        ) { Text("Share crash log", fontSize = 12.sp) }
+                        OutlinedButton(
+                            onClick = {
+                                CrashLog.clear(context)
+                                crashLog = ""
+                            },
+                            enabled = crashCount > 0,
+                            shape = RoundedCornerShape(6.dp),
+                            colors = logButtonColors,
+                            border = logButtonBorder
+                        ) { Text("Clear", fontSize = 12.sp) }
                     }
                 }
             }
