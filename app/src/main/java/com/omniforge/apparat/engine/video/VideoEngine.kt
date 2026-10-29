@@ -120,6 +120,87 @@ object VideoEngine {
     }
 
     /**
+     * Re-encodes so the whole file lands under [targetBytes]. The bitrate comes from the clip's length
+     * (see [VideoTargetSize]); audio is copied as-is. If the first encode still comes out too big, it
+     * runs once more at a bitrate scaled down by the overshoot. Never upscales.
+     */
+    suspend fun shrinkToTargetSize(
+        context: Context,
+        inputUri: Uri,
+        targetBytes: Long,
+        codec: VideoCodecChoice = VideoCodecChoice.H264,
+        onCodecUsed: (VideoCodecChoice) -> Unit = {},
+        onProgress: (Float, String) -> Unit = { _, _ -> }
+    ): Result<File> = runCatchingCancellable {
+        withContext(Dispatchers.IO) { VideoDecodeSupport.requireDecodable(context, inputUri) }
+        val info = readVideoInfo(context, inputUri)
+            ?: throw IllegalStateException("Could not read this video's size and length.")
+        val audioBitrate = withContext(Dispatchers.IO) { readAudioBitrate(context, inputUri) }
+        val plan = VideoTargetSize.plan(targetBytes, info.durationMs, audioBitrate)
+            ?: throw IllegalArgumentException(
+                "This clip is too long to fit in ${FileUtils.formatFileSize(targetBytes)}. " +
+                    "It needs at least ${FileUtils.formatFileSize(VideoTargetSize.minimumBytes(info.durationMs, audioBitrate))}. " +
+                    "Trim it first or pick a bigger size."
+            )
+        val effects = mutableListOf<Effect>()
+        if (info.shortSide > plan.shortSide) {
+            val scale = plan.shortSide.toFloat() / info.shortSide
+            effects += Presentation.createForWidthAndHeight(
+                even(info.width * scale), even(info.height * scale), Presentation.LAYOUT_SCALE_TO_FIT
+            )
+        }
+        val item = EditedMediaItem.Builder(MediaItem.fromUri(inputUri))
+            .setEffects(Effects(emptyList(), effects))
+            .build()
+        val output = FileUtils.createTempOutputFile(context, "shrunk", ".mp4")
+        val target = FileUtils.formatFileSize(targetBytes)
+
+        suspend fun encode(bitrate: Int, label: String): VideoCodecChoice =
+            encodeWithFallback(codec, onProgress) { attempt ->
+                // The bitrate is the budget, so it is not scaled per codec: HEVC/AV1 just look better at it.
+                runTransformer(context, item, output, videoMimeType = attempt.mimeType, videoBitrate = bitrate) { p ->
+                    onProgress(p, "$label (${attempt.shortName})... ${(p * 100).toInt()}%")
+                }
+            }
+
+        onProgress(0f, "Compressing to under $target...")
+        var used = encode(plan.videoBitrate, "Compressing to under $target")
+        val firstSize = output.length()
+        if (firstSize > targetBytes) {
+            val retry = VideoTargetSize.retryBitrate(plan.videoBitrate, targetBytes, firstSize)
+            used = encode(retry, "Slightly over, compressing again")
+        }
+        if (output.length() > targetBytes) {
+            output.delete()
+            throw IllegalStateException(
+                "This phone's encoder couldn't get the video under $target. Try a bigger size or trim the clip."
+            )
+        }
+        onCodecUsed(used)
+        output
+    }
+
+    /** Bitrate of the first audio track, or [VideoTargetSize.DEFAULT_AUDIO_BITRATE]; 0 if there is no audio. */
+    private fun readAudioBitrate(context: Context, uri: Uri): Int {
+        val extractor = MediaExtractor()
+        return try {
+            extractor.setDataSource(context, uri, null)
+            val format = (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }
+                .firstOrNull { it.getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
+                ?: return 0
+            if (format.containsKey(MediaFormat.KEY_BIT_RATE)) {
+                format.getInteger(MediaFormat.KEY_BIT_RATE).takeIf { it > 0 } ?: VideoTargetSize.DEFAULT_AUDIO_BITRATE
+            } else {
+                VideoTargetSize.DEFAULT_AUDIO_BITRATE
+            }
+        } catch (_: Exception) {
+            VideoTargetSize.DEFAULT_AUDIO_BITRATE
+        } finally {
+            extractor.release()
+        }
+    }
+
+    /**
      * Re-packages any supported input (MKV, WEBM, MOV, 3GP…) as an MP4 with AAC audio and [codec] video
      * (H.264 by default). A failed HEVC/AV1 encode retries once as H.264, reported through [onCodecUsed].
      */

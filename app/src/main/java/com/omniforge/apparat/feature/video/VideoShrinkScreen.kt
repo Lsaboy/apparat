@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,7 +16,9 @@ import androidx.compose.material.icons.filled.VideoFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.omniforge.apparat.core.jobs.ToolJobs
@@ -36,6 +39,13 @@ import kotlinx.coroutines.launch
 /** Nav route; also the key for this tool's background job and retained state. */
 private const val JOB_KEY = "video_shrink"
 
+private const val BYTES_PER_MB = 1024L * 1024
+private const val MIN_TARGET_MB = 1
+private const val MAX_TARGET_MB = 4000
+
+/** Gmail's 25 MB limit counts the encoded email, so a file needs to stay near 18 MB to attach. */
+private val TARGET_MB_PRESETS = listOf("10 MB" to 10, "WhatsApp 16 MB" to 16, "Gmail 18 MB" to 18, "50 MB" to 50)
+
 @Composable
 fun VideoShrinkScreen(
     initialUri: Uri? = null,
@@ -53,6 +63,10 @@ fun VideoShrinkScreen(
     var videoMetadata by retained(JOB_KEY, "videoMetadata") { mutableStateOf<VideoMetadata?>(null) }
 
     var selectedPreset by retained(JOB_KEY, "selectedPreset") { mutableStateOf(VideoShrinkPreset.DISCORD_FAST) }
+    var targetMode by retained(JOB_KEY, "targetMode") { mutableStateOf(false) }
+    var targetMbText by retained(JOB_KEY, "targetMbText") { mutableStateOf("16") }
+    val targetMb = targetMbText.toIntOrNull()?.takeIf { it in MIN_TARGET_MB..MAX_TARGET_MB }
+    val targetBytes = targetMb?.let { it * BYTES_PER_MB }
     val codecs = remember { VideoCodecChoice.availableOnDevice() }
     var selectedCodec by retained(JOB_KEY, "selectedCodec") { mutableStateOf(VideoCodecChoice.H264) }
     var saveMode by retained(JOB_KEY, "saveMode") { mutableStateOf(AppSettings(context).defaultSaveMode) }
@@ -109,6 +123,8 @@ fun VideoShrinkScreen(
         val inputExt = fileName?.substringAfterLast('.', "")?.uppercase() ?: "original"
         "Cannot modify original: output is MP4 but original is $inputExt"
     } else null
+
+    val alreadyUnderTarget = targetMode && targetBytes != null && (fileSize ?: 0L) in 1..targetBytes
 
     ToolScaffold(
         title = "Video Shrinker",
@@ -192,6 +208,85 @@ fun VideoShrinkScreen(
                 disallowedReason = disallowedReason
             )
 
+            // Mode: quality preset, or "make it under N MB"
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !targetMode,
+                    onClick = { targetMode = false },
+                    label = { Text("Quality preset", fontSize = 12.sp) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = AccentVideo,
+                        selectedLabelColor = onPrimaryForAccent(AccentVideo)
+                    )
+                )
+                FilterChip(
+                    selected = targetMode,
+                    onClick = { targetMode = true },
+                    label = { Text("Target file size (MB)", fontSize = 12.sp) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = AccentVideo,
+                        selectedLabelColor = onPrimaryForAccent(AccentVideo)
+                    )
+                )
+            }
+
+            if (targetMode) {
+                Card(
+                    shape = RoundedCornerShape(8.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "Shrink to under",
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            TARGET_MB_PRESETS.forEach { (name, mb) ->
+                                FilterChip(
+                                    selected = targetMb == mb,
+                                    onClick = { targetMbText = mb.toString() },
+                                    label = { Text(name, fontSize = 12.sp) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = AccentVideo,
+                                        selectedLabelColor = onPrimaryForAccent(AccentVideo)
+                                    )
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedTextField(
+                            value = targetMbText,
+                            onValueChange = { targetMbText = it.filter(Char::isDigit).take(4) },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = { Text("Custom size (MB)") },
+                            singleLine = true,
+                            isError = targetMb == null,
+                            supportingText = {
+                                Text(
+                                    when {
+                                        targetMb == null -> "Enter a size from $MIN_TARGET_MB to $MAX_TARGET_MB MB"
+                                        alreadyUnderTarget -> "This video is already under $targetMb MB. Nothing to shrink."
+                                        else -> "Picks the bitrate from the clip's length and lowers the resolution only when it has to. Audio is kept as it is."
+                                    },
+                                    color = if (targetMb == null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                    }
+                }
+            } else {
             // Preset Selection
             Card(
                 shape = RoundedCornerShape(8.dp),
@@ -228,6 +323,7 @@ fun VideoShrinkScreen(
                         }
                     }
                 }
+            }
             }
 
             // Codec Selection: only shown when the phone can encode more than H.264 in hardware.
@@ -277,16 +373,28 @@ fun VideoShrinkScreen(
                     ToolJobs.launch(context, JOB_KEY, "Video Shrinker") { appContext ->
                         processState = ProcessState.Processing(0.2f, "Preparing video...")
                         var usedCodec = codec
-                        val result = VideoEngine.shrinkVideo(
-                            context = appContext,
-                            inputUri = uri,
-                            preset = selectedPreset,
-                            codec = codec,
-                            onCodecUsed = { usedCodec = it },
-                            onProgress = { p, msg ->
-                                processState = ProcessState.Processing(p, msg)
-                            }
-                        )
+                        val limit = if (targetMode) targetBytes else null
+                        val result = if (limit != null) {
+                            VideoEngine.shrinkToTargetSize(
+                                context = appContext,
+                                inputUri = uri,
+                                targetBytes = limit,
+                                codec = codec,
+                                onCodecUsed = { usedCodec = it },
+                                onProgress = { p, msg -> processState = ProcessState.Processing(p, msg) }
+                            )
+                        } else {
+                            VideoEngine.shrinkVideo(
+                                context = appContext,
+                                inputUri = uri,
+                                preset = selectedPreset,
+                                codec = codec,
+                                onCodecUsed = { usedCodec = it },
+                                onProgress = { p, msg ->
+                                    processState = ProcessState.Processing(p, msg)
+                                }
+                            )
+                        }
                         result.fold(
                             onSuccess = { outputFile ->
                                 val fallbackNote = if (usedCodec != codec) {
@@ -316,9 +424,10 @@ fun VideoShrinkScreen(
                                         )
                                     }
                                 } else {
+                                    val sizeNote = if (limit != null) " Now ${FileUtils.formatFileSize(newBytes)}, under ${FileUtils.formatFileSize(limit)}." else ""
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "Video compressed successfully!" + fallbackNote
+                                        message = "Video compressed successfully!" + sizeNote + fallbackNote
                                     )
                                 }
                             },
@@ -333,7 +442,8 @@ fun VideoShrinkScreen(
                     .height(52.dp),
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AccentVideo, contentColor = onPrimaryForAccent(AccentVideo)),
-                enabled = selectedUri != null && processState !is ProcessState.Processing
+                enabled = selectedUri != null && processState !is ProcessState.Processing &&
+                    (!targetMode || (targetBytes != null && !alreadyUnderTarget))
             ) {
                 Icon(imageVector = Icons.Default.Compress, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))

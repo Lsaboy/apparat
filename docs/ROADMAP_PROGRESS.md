@@ -26,7 +26,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | # | Item | Guide | Size | Status |
 |---|------|-------|------|--------|
 | 1 | Doc fixes: guide version header, known limitations, patch-notes "password-protect" line | — | XS | done |
-| 2 | Video shrink to a target size (MB) | 7.9 | S | todo |
+| 2 | Video shrink to a target size (MB) | 7.9 | S | done |
 | 3 | Protect PDF (add password) | 7.10 | S | todo |
 | 4 | Local crash log + Settings → Share crash log | 7.10 | S | todo |
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | todo |
@@ -50,3 +50,11 @@ the two L items after it add their strings in both languages.
 ## Notes
 
 (Decisions and problems found along the way go here.)
+
+- **2 Video target MB:** the Gmail preset is 18 MB, not 25 MB, because attachments are base64-encoded
+  and the encoded email counts toward Gmail's limit. Audio is passed through, so its bitrate comes off
+  the budget first. Resolution drops to fit the bitrate (1080p at 5 Mbps or more, then 720p, 480p,
+  360p) and never goes above the source. If the first encode lands over the target, it retries once at
+  a lower bitrate, then gives up with a clear message. The button is disabled when the file is already
+  under the target. Checked on the emulator: a 38 s 2.5 MB clip went to 1.4 MB for a 2 MB target, and
+  a 1 MB target was refused with "needs at least 1.4 MB".
