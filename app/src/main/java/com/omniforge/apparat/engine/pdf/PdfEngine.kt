@@ -611,6 +611,8 @@ object PdfEngine {
                             canvas.drawColor(Color.WHITE)
                             canvas.drawBitmap(originalBitmap, 0f, 0f, null)
                             originalBitmap.recycle()
+                            // Opaque now; without this JPEGFactory still adds a soft mask.
+                            compositedBitmap.setHasAlpha(false)
                             compositedBitmap
                         } else {
                             originalBitmap
@@ -835,6 +837,8 @@ object PdfEngine {
                 Bitmap.createBitmap(scaled.width, scaled.height, Bitmap.Config.ARGB_8888).also {
                     flattened = it
                     Canvas(it).apply { drawColor(Color.WHITE); drawBitmap(scaled, 0f, 0f, null) }
+                    // Opaque now; without this JPEGFactory still adds a soft mask.
+                    it.setHasAlpha(false)
                 }
             } else scaled
             val candidate = JPEGFactory.createFromImage(document, opaque, quality)
