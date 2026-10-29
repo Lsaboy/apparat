@@ -167,6 +167,7 @@ export JAVA_HOME=$JAVA_HOME
 ./gradlew :app:testDebugUnitTest          # 111 unit tests
 ./gradlew assembleDebug                   # app/build/outputs/apk/debug/Apparat-debug.apk
 ./gradlew assemblePreview                 # release-speed, debug-signed: judge performance on the phone
+./gradlew :app:generateBaselineProfile    # API 33+ device/emulator; uninstall Apparat first (release-signed install)
 ./scripts/generate-keystore.sh            # once; back up the keystore + passwords
 ./build-release.sh                        # signed app/build/outputs/bundle/release/Apparat-release.aab
 ```

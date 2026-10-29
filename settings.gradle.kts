@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Apparat"
 include(":app")
+include(":baselineprofile")

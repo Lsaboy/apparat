@@ -4,6 +4,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.baselineprofile)
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -80,6 +81,13 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
+        // The Baseline Profile plugin adds release-like build types (nonMinifiedRelease,
+        // benchmarkRelease, ...) for generating the profile; give them x86 too so they run on the emulator.
+        configureEach {
+            if (name.startsWith("nonMinified") || name.startsWith("benchmark")) {
+                ndk { abiFilters.addAll(listOf("x86_64", "x86")) }
+            }
+        }
     }
 
     compileOptions {
@@ -138,8 +146,18 @@ dependencies {
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
+    // Installs the Baseline Profile (src/main/generated/baselineProfiles) on devices that don't get it from Play
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
+
     testImplementation(libs.junit)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+// Regenerate with ./gradlew :app:generateBaselineProfile (needs a device or emulator on API 33+).
+baselineProfile {
+    mergeIntoMain = true
+    automaticGenerationDuringBuild = false
 }

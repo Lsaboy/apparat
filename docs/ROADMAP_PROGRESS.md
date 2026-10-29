@@ -31,7 +31,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 4 | Local crash log + Settings → Share crash log | 7.10 | S | done |
 | 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | done |
 | 6 | Recent results list | 7.10 | S | done |
-| 7 | Baseline Profile | 7.10 | S | todo |
+| 7 | Baseline Profile | 7.10 | S | done |
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | todo |
 | 9 | Batch photo shrink | 7.6 | M | todo |
 | 10 | Compress PDF to a target size | 7.3 | M | todo |
@@ -87,3 +87,14 @@ the two L items after it add their strings in both languages.
   Checked on the emulator: Compress PDF on heavy.pdf, back to Home showed "Compress PDF · PDF ·
   5.3 MB · just now", tapping it opened the app chooser, and after force-stop and relaunch it read
   "6 min ago".
+- **7 Baseline Profile:** a `:baselineprofile` test module drives a fresh install: confirms the
+  appearance dialog, flings the tool list down and up, opens Compress PDF and goes back. The plugin
+  merges the result into `app/src/main/generated/baselineProfiles/baseline-prof.txt` (checked in,
+  ~670 Apparat rules incl. Home's LazyColumn and Recent results), and `profileinstaller` applies it on
+  sideloaded installs too. Regenerate with `./gradlew :app:generateBaselineProfile` on an API 33+
+  emulator after uninstalling Apparat (it installs a release-signed build, so a debug-signed one
+  already there fails with INSTALL_FAILED_UPDATE_INCOMPATIBLE). The plugin's extra build types
+  (`nonMinifiedRelease`, `benchmarkRelease`) get x86 ABIs so they run on the emulator.
+  `automaticGenerationDuringBuild = false`, so CI and normal builds don't need a device. The emulator
+  can't show the gain (about 80% janky frames either way, startup 1606 → 1522 ms), so check Home
+  scrolling in the `preview` build on the S26.
