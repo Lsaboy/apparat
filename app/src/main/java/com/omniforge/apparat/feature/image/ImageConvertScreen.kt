@@ -254,11 +254,13 @@ fun ImageConvertScreen(
                     val uri = selectedUri ?: return@Button
                     ToolJobs.launch(context, JOB_KEY, "Convert Image") { appContext ->
                         processState = ProcessState.Processing(0.5f, "Converting photo format...")
+                        var reduced = false
                         val result = ImageEngine.convertFormat(
                             context = appContext,
                             inputUri = uri,
                             targetFormat = targetFormat,
-                            quality = quality.toInt()
+                            quality = quality.toInt(),
+                            onReducedResolution = { reduced = true }
                         )
                         result.fold(
                             onSuccess = { outputFile ->
@@ -267,18 +269,18 @@ fun ImageConvertScreen(
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Original overwritten with new format!"
+                                            message = withNote("Original overwritten with new format!", reduced)
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Converted! (Original is read-only — tap Save below to save copy)"
+                                            message = withNote("Converted! (Original is read-only — tap Save below to save copy)", reduced)
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "Converted to ${targetFormat.name}!"
+                                        message = withNote("Converted to ${targetFormat.name}!", reduced)
                                     )
                                 }
                             },
@@ -332,3 +334,6 @@ fun ImageConvertScreen(
         }
     }
 }
+
+private fun withNote(message: String, reduced: Boolean): String =
+    if (reduced) "$message ${ImageEngine.REDUCED_RESOLUTION_NOTE}" else message

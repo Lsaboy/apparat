@@ -58,6 +58,9 @@ data class ExifInfo(
 
 object ImageEngine {
 
+    /** Added to a result message when [BitmapDecoder.retryOnOutOfMemory] had to retry smaller. */
+    const val REDUCED_RESOLUTION_NOTE = "Saved at about 24 MP because the phone ran low on memory."
+
     /**
      * Shrinks and optimizes image with custom quality, dimension scaling, and optional EXIF stripping.
      */
@@ -221,35 +224,42 @@ object ImageEngine {
         context: Context,
         inputUri: Uri,
         targetFormat: ImageOutputFormat,
-        quality: Int = 90
+        quality: Int = 90,
+        onReducedResolution: () -> Unit = {}
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
-            val originalBitmap = BitmapDecoder.decode(context, inputUri)
-            var compositedBitmap: Bitmap? = null
-            val outputFile = FileUtils.createTempOutputFile(context, "converted", targetFormat.extension)
+            BitmapDecoder.retryOnOutOfMemory(BitmapDecoder.effectivePixelBudget(context), onReducedResolution) { maxPixels ->
+                convertAt(context, inputUri, targetFormat, quality, maxPixels)
+            }
+        }
+    }
 
-            try {
-                val bitmapToCompress = if (targetFormat == ImageOutputFormat.JPEG && originalBitmap.hasAlpha()) {
-                    compositedBitmap = Bitmap.createBitmap(originalBitmap.width, originalBitmap.height, Bitmap.Config.ARGB_8888)
-                    val canvas = Canvas(compositedBitmap)
-                    canvas.drawColor(Color.WHITE)
-                    canvas.drawBitmap(originalBitmap, 0f, 0f, null)
-                    originalBitmap.recycle()
-                    compositedBitmap
-                } else {
-                    originalBitmap
-                }
+    private fun convertAt(context: Context, inputUri: Uri, targetFormat: ImageOutputFormat, quality: Int, maxPixels: Long): File {
+        val originalBitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+        var compositedBitmap: Bitmap? = null
+        val outputFile = FileUtils.createTempOutputFile(context, "converted", targetFormat.extension)
 
-                writeBitmap(bitmapToCompress, outputFile, targetFormat, quality)
-            } finally {
-                if (!originalBitmap.isRecycled) {
-                    originalBitmap.recycle()
-                }
-                compositedBitmap?.recycle()
+        try {
+            val bitmapToCompress = if (targetFormat == ImageOutputFormat.JPEG && originalBitmap.hasAlpha()) {
+                compositedBitmap = Bitmap.createBitmap(originalBitmap.width, originalBitmap.height, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(compositedBitmap)
+                canvas.drawColor(Color.WHITE)
+                canvas.drawBitmap(originalBitmap, 0f, 0f, null)
+                originalBitmap.recycle()
+                compositedBitmap
+            } else {
+                originalBitmap
             }
 
-            outputFile
+            writeBitmap(bitmapToCompress, outputFile, targetFormat, quality)
+        } finally {
+            if (!originalBitmap.isRecycled) {
+                originalBitmap.recycle()
+            }
+            compositedBitmap?.recycle()
         }
+
+        return outputFile
     }
 
     /** Encodes [bitmap] into [outputFile] as [format]. Does not recycle [bitmap]. */
@@ -333,93 +343,100 @@ object ImageEngine {
      */
     suspend fun stripExif(
         context: Context,
-        inputUri: Uri
+        inputUri: Uri,
+        onReducedResolution: () -> Unit = {}
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
-            val mime = context.contentResolver.getType(inputUri)?.lowercase()
-            val ext = FileUtils.getFileName(context, inputUri).substringAfterLast('.', "").lowercase()
-            val isJpeg = mime in listOf("image/jpeg", "image/jpg") || ext in listOf("jpg", "jpeg", "jpe")
-            val isPng = mime == "image/png" || ext == "png"
-            val isWebp = mime == "image/webp" || ext == "webp"
-            val isHeic = mime in listOf("image/heic", "image/heif") || ext in listOf("heic", "heif")
+            BitmapDecoder.retryOnOutOfMemory(BitmapDecoder.effectivePixelBudget(context), onReducedResolution) { maxPixels ->
+                stripExifAt(context, inputUri, maxPixels)
+            }
+        }
+    }
 
-            if (isJpeg) {
-                val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".jpg")
-                try {
-                    // Step 1: Copy raw bytes directly (zero generation loss, fast)
-                    context.contentResolver.openInputStream(inputUri)?.use { input ->
-                        FileOutputStream(outputFile).use { output ->
-                            input.copyTo(output)
-                        }
-                    } ?: throw java.io.IOException("Cannot read input: $inputUri")
+    private fun stripExifAt(context: Context, inputUri: Uri, maxPixels: Long): File {
+        val mime = context.contentResolver.getType(inputUri)?.lowercase()
+        val ext = FileUtils.getFileName(context, inputUri).substringAfterLast('.', "").lowercase()
+        val isJpeg = mime in listOf("image/jpeg", "image/jpg") || ext in listOf("jpg", "jpeg", "jpe")
+        val isPng = mime == "image/png" || ext == "png"
+        val isWebp = mime == "image/webp" || ext == "webp"
+        val isHeic = mime in listOf("image/heic", "image/heif") || ext in listOf("heic", "heif")
 
-                    // Step 2: Clear metadata tags while strictly preserving TAG_ORIENTATION
-                    val exif = ExifInterface(outputFile.absolutePath)
-                    for (tag in ALL_EXIF_TAGS) {
-                        exif.setAttribute(tag, null)
+        return if (isJpeg) {
+            val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".jpg")
+            try {
+                // Step 1: Copy raw bytes directly (zero generation loss, fast)
+                context.contentResolver.openInputStream(inputUri)?.use { input ->
+                    FileOutputStream(outputFile).use { output ->
+                        input.copyTo(output)
                     }
-                    exif.saveAttributes()
+                } ?: throw java.io.IOException("Cannot read input: $inputUri")
 
-                    // Verification check: ensure GPS coordinates were completely removed
-                    val verifyExif = ExifInterface(outputFile.absolutePath)
-                    if (verifyExif.latLong != null) {
-                        throw java.io.IOException("GPS location tags could not be stripped losslessly")
-                    }
-
-                    outputFile
-                } catch (e: Exception) {
-                    // Step 3: Fallback if JPEG has non-consecutive thumbnail strips or malformed APP1
-                    outputFile.delete()
-                    val fallbackFile = FileUtils.createTempOutputFile(context, "clean_exif_fallback", ".jpg")
-                    val bitmap = BitmapDecoder.decode(context, inputUri)
-                    FileOutputStream(fallbackFile).use { out ->
-                        bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
-                    }
-                    bitmap.recycle()
-                    fallbackFile
+                // Step 2: Clear metadata tags while strictly preserving TAG_ORIENTATION
+                val exif = ExifInterface(outputFile.absolutePath)
+                for (tag in ALL_EXIF_TAGS) {
+                    exif.setAttribute(tag, null)
                 }
-            } else if (isPng) {
-                val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".png")
-                val bitmap = BitmapDecoder.decode(context, inputUri)
-                FileOutputStream(outputFile).use { out ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                exif.saveAttributes()
+
+                // Verification check: ensure GPS coordinates were completely removed
+                val verifyExif = ExifInterface(outputFile.absolutePath)
+                if (verifyExif.latLong != null) {
+                    throw java.io.IOException("GPS location tags could not be stripped losslessly")
                 }
-                bitmap.recycle()
+
                 outputFile
-            } else if (isWebp) {
-                val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".webp")
-                val bitmap = BitmapDecoder.decode(context, inputUri)
-                FileOutputStream(outputFile).use { out ->
-                    val format = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        Bitmap.CompressFormat.WEBP_LOSSLESS
-                    } else {
-                        @Suppress("DEPRECATION")
-                        Bitmap.CompressFormat.WEBP
-                    }
-                    bitmap.compress(format, 100, out)
-                }
-                bitmap.recycle()
-                outputFile
-            } else if (isHeic && CodecSupport.canEncodeHeic) {
-                // Re-encode the pixels only; HeifWriter writes no metadata. Orientation is already applied by the decoder.
-                val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ImageOutputFormat.HEIC.extension)
-                val bitmap = BitmapDecoder.decode(context, inputUri)
-                try {
-                    writeBitmap(bitmap, outputFile, ImageOutputFormat.HEIC, 95)
-                } finally {
-                    bitmap.recycle()
-                }
-                outputFile
-            } else {
-                // Fallback for AVIF, HEIC on phones without a HEIC encoder, or other formats
-                val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".jpg")
-                val bitmap = BitmapDecoder.decode(context, inputUri)
-                FileOutputStream(outputFile).use { out ->
+            } catch (e: Exception) {
+                // Step 3: Fallback if JPEG has non-consecutive thumbnail strips or malformed APP1
+                outputFile.delete()
+                val fallbackFile = FileUtils.createTempOutputFile(context, "clean_exif_fallback", ".jpg")
+                val bitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+                FileOutputStream(fallbackFile).use { out ->
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
                 }
                 bitmap.recycle()
-                outputFile
+                fallbackFile
             }
+        } else if (isPng) {
+            val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".png")
+            val bitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+            FileOutputStream(outputFile).use { out ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            }
+            bitmap.recycle()
+            outputFile
+        } else if (isWebp) {
+            val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".webp")
+            val bitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+            FileOutputStream(outputFile).use { out ->
+                val format = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    Bitmap.CompressFormat.WEBP_LOSSLESS
+                } else {
+                    @Suppress("DEPRECATION")
+                    Bitmap.CompressFormat.WEBP
+                }
+                bitmap.compress(format, 100, out)
+            }
+            bitmap.recycle()
+            outputFile
+        } else if (isHeic && CodecSupport.canEncodeHeic) {
+            // Re-encode the pixels only; HeifWriter writes no metadata. Orientation is already applied by the decoder.
+            val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ImageOutputFormat.HEIC.extension)
+            val bitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+            try {
+                writeBitmap(bitmap, outputFile, ImageOutputFormat.HEIC, 95)
+            } finally {
+                bitmap.recycle()
+            }
+            outputFile
+        } else {
+            // Fallback for AVIF, HEIC on phones without a HEIC encoder, or other formats
+            val outputFile = FileUtils.createTempOutputFile(context, "clean_exif", ".jpg")
+            val bitmap = BitmapDecoder.decode(context, inputUri, maxPixels = maxPixels)
+            FileOutputStream(outputFile).use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
+            }
+            bitmap.recycle()
+            outputFile
         }
     }
 

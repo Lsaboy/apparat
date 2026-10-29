@@ -27,6 +27,54 @@ class BitmapDecoderTest {
     }
 
     @Test
+    fun pixelBudgetFollowsFreeMemory() {
+        val gb = 1_000_000_000L
+        // 8 GB free: the 50 MP ceiling.
+        assertEquals(50_000_000L, BitmapDecoder.pixelBudget(BitmapDecoder.DEFAULT_MAX_PIXELS, 8 * gb, lowRam = false))
+        // 480 MB free: a third of it is 40 MP.
+        assertEquals(40_000_000L, BitmapDecoder.pixelBudget(BitmapDecoder.DEFAULT_MAX_PIXELS, 480_000_000L, lowRam = false))
+        // Short of memory: never below 24 MP.
+        assertEquals(24_000_000L, BitmapDecoder.pixelBudget(BitmapDecoder.DEFAULT_MAX_PIXELS, 100_000_000L, lowRam = false))
+        // Low-RAM phones: 12 MP.
+        assertEquals(12_000_000L, BitmapDecoder.pixelBudget(BitmapDecoder.DEFAULT_MAX_PIXELS, 8 * gb, lowRam = true))
+        // A caller's smaller limit always wins.
+        assertEquals(9_000_000L, BitmapDecoder.pixelBudget(9_000_000L, 8 * gb, lowRam = false))
+        assertEquals(9_000_000L, BitmapDecoder.pixelBudget(9_000_000L, 8 * gb, lowRam = true))
+    }
+
+    @Test
+    fun outOfMemoryRetriesOnceAtTheSafeSize() {
+        val tried = mutableListOf<Long>()
+        var reduced = false
+        val result = BitmapDecoder.retryOnOutOfMemory(50_000_000L, { reduced = true }) { pixels ->
+            tried += pixels
+            if (pixels > BitmapDecoder.SAFE_MAX_PIXELS) throw OutOfMemoryError()
+            "ok"
+        }
+        assertEquals("ok", result)
+        assertEquals(listOf(50_000_000L, 24_000_000L), tried)
+        assertTrue(reduced)
+    }
+
+    @Test
+    fun outOfMemoryAtTheSafeSizeIsReportedInWords() {
+        var calls = 0
+        val error = runCatching {
+            BitmapDecoder.retryOnOutOfMemory(24_000_000L, {}) { calls++; throw OutOfMemoryError() }
+        }.exceptionOrNull()
+        assertEquals(1, calls)
+        assertTrue(error is IllegalStateException)
+        assertTrue(error!!.message!!.startsWith("Not enough free memory"))
+    }
+
+    @Test
+    fun noRetryWhenTheFirstTryWorks() {
+        var reduced = false
+        assertEquals(7, BitmapDecoder.retryOnOutOfMemory(50_000_000L, { reduced = true }) { 7 })
+        org.junit.Assert.assertFalse(reduced)
+    }
+
+    @Test
     fun detectsAnimatedWebpHeader() {
         // RIFF (4) + size (4) + WEBP (4) + VP8X (4) + chunk_size (4) + flags (1)
         val header = ByteArray(21)

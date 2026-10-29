@@ -1026,7 +1026,7 @@ fun FormatSelectorRow(
 
 /**
  * Tells the user, before they run a tool, that a very large photo will be saved at a lower
- * resolution to fit this phone's memory. Shows nothing for photos within [maxPixels].
+ * resolution to fit this phone's memory. Shows nothing for photos within 5% of the budget.
  */
 @Composable
 fun LargePhotoNotice(uri: android.net.Uri?, maxPixels: Long = com.omniforge.apparat.engine.image.BitmapDecoder.DEFAULT_MAX_PIXELS) {
@@ -1043,7 +1043,8 @@ fun LargePhotoNotice(uri: android.net.Uri?, maxPixels: Long = com.omniforge.appa
         com.omniforge.apparat.engine.image.BitmapDecoder.effectivePixelBudget(context, maxPixels)
     }
     val total = pixels ?: return
-    if (total <= budget) return
+    // A trim of a few percent (5950×8420 = 50.1 MP → 50 MP) isn't visible, so don't mention it.
+    if (total <= budget * 1.05) return
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),

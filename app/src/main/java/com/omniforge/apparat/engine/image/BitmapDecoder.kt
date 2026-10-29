@@ -19,13 +19,16 @@ import kotlin.math.sqrt
  */
 object BitmapDecoder {
 
-    /** 24 MP ≈ 96 MB as ARGB_8888. Plenty for print-quality output. */
-    const val DEFAULT_MAX_PIXELS = 24_000_000L
+    /** 50 MP ≈ 200 MB as ARGB_8888: a phone's high-res mode at full size, when there is memory for it. */
+    const val DEFAULT_MAX_PIXELS = 50_000_000L
+    /** Always allowed (except on low-RAM phones), and the size to retry at after running out of memory. */
+    const val SAFE_MAX_PIXELS = 24_000_000L
     private const val LOW_RAM_MAX_PIXELS = 12_000_000L
 
     /**
      * Decodes [uri] so that its longest side is at most [maxDimension] and its pixel count at most
-     * [maxPixels] (lower on low-RAM devices). Aspect ratio is kept; images are never upscaled.
+     * [maxPixels] (lower when the phone is short of memory, see [pixelBudget]). Aspect ratio is kept;
+     * images are never upscaled.
      * The result is a software bitmap (safe for getPixels, Canvas and PDFBox).
      */
     fun decode(
@@ -34,7 +37,7 @@ object BitmapDecoder {
         maxDimension: Int = Int.MAX_VALUE,
         maxPixels: Long = DEFAULT_MAX_PIXELS
     ): Bitmap {
-        val pixelBudget = if (isLowRam(context)) min(maxPixels, LOW_RAM_MAX_PIXELS) else maxPixels
+        val pixelBudget = effectivePixelBudget(context, maxPixels)
         val source = ImageDecoder.createSource(context.contentResolver, uri)
         return try {
             ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
@@ -77,9 +80,46 @@ object BitmapDecoder {
             max(1, (height * scale).roundToInt().coerceAtMost(height))
     }
 
-    /** The pixel budget [decode] will actually use on this phone for [maxPixels]. */
-    fun effectivePixelBudget(context: Context, maxPixels: Long = DEFAULT_MAX_PIXELS): Long =
-        if (isLowRam(context)) min(maxPixels, LOW_RAM_MAX_PIXELS) else maxPixels
+    /** The pixel budget [decode] will actually use on this phone for [maxPixels], right now. */
+    fun effectivePixelBudget(context: Context, maxPixels: Long = DEFAULT_MAX_PIXELS): Long {
+        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+            ?: return min(maxPixels, SAFE_MAX_PIXELS)
+        val memory = ActivityManager.MemoryInfo().also { activityManager.getMemoryInfo(it) }
+        return pixelBudget(maxPixels, memory.availMem, activityManager.isLowRamDevice)
+    }
+
+    /**
+     * Bitmaps live in native memory, so the limit is what the phone has free, not the Java heap.
+     * A third of it in 4-byte pixels leaves room for a second bitmap (alpha composite, encoder copy).
+     * Never below [SAFE_MAX_PIXELS], never above [DEFAULT_MAX_PIXELS]; low-RAM phones get 12 MP.
+     */
+    fun pixelBudget(maxPixels: Long, availMemBytes: Long, lowRam: Boolean): Long {
+        if (lowRam) return min(maxPixels, LOW_RAM_MAX_PIXELS)
+        val fitsInMemory = availMemBytes / 4 / 3
+        return min(maxPixels, max(SAFE_MAX_PIXELS, min(DEFAULT_MAX_PIXELS, fitsInMemory)))
+    }
+
+    /**
+     * Runs [block] at [budget] pixels. If it runs out of memory and [budget] was above
+     * [SAFE_MAX_PIXELS], runs it once more at that size and calls [onReduced]. A second failure is
+     * reported in words rather than as an OutOfMemoryError.
+     */
+    inline fun <T> retryOnOutOfMemory(budget: Long, onReduced: () -> Unit, block: (maxPixels: Long) -> T): T {
+        val first = try {
+            return block(budget)
+        } catch (e: OutOfMemoryError) {
+            e
+        }
+        if (budget <= SAFE_MAX_PIXELS) throw notEnoughMemory(first)
+        return try {
+            block(SAFE_MAX_PIXELS).also { onReduced() }
+        } catch (e: OutOfMemoryError) {
+            throw notEnoughMemory(e)
+        }
+    }
+
+    fun notEnoughMemory(cause: Throwable) =
+        IllegalStateException("Not enough free memory for this photo. Close other apps and try again.", cause)
 
     /** Width × height from the file header (no pixels decoded), or null if unreadable. */
     fun pixelCount(context: Context, uri: Uri): Long? = runCatching {
@@ -111,9 +151,6 @@ object BitmapDecoder {
         }
         return pixels
     }
-
-    private fun isLowRam(context: Context): Boolean =
-        (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
 
     /**
      * Quickly checks whether the image at [uri] is animated (e.g. GIF, animated WebP, animated HEIF/APNG).

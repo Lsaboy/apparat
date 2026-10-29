@@ -35,7 +35,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | done |
 | 9 | Batch photo shrink | 7.6 | M | done |
 | 10 | Compress PDF to a target size | 7.3 | M | done |
-| 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | todo |
+| 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | done |
 | 12 | Video trim with preview | 7.8 | M | todo |
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | todo |
 | 14 | Sign a PDF | 7.10 | M | todo |
@@ -133,3 +133,13 @@ the two L items after it add their strings in both languages.
   less than 2% smaller than the original is dropped with an error instead of offered. Checked on the
   emulator: mixed.pdf (13 MB) → 825.8 KB for 1 MB and 403.6 KB for 500 KB; heavy.pdf (5.5 MB, all
   vector) → 187 KB as pictures for 1 MB in about 60 s; mixed.pdf at 10 KB → amber card, 68.1 KB.
+- **11 Full-resolution photos:** the decode budget now follows free memory instead of a fixed 24 MP:
+  50 MP when a quarter of the phone's free RAM holds a 50 MP bitmap (4 bytes a pixel, divided by 3
+  for headroom), never under 24 MP, and 12 MP on low-RAM phones. A caller's own limit still wins (PDF
+  pages 9 MP, document scan 16 MP). Convert Image and EXIF Stripper catch `OutOfMemoryError`, retry
+  once at 24 MP and add "Saved at about 24 MP because the phone ran low on memory." to the result; a
+  second failure reads "Not enough free memory for this photo. Close other apps and try again."
+  Shrink Image never goes past 4096 px, so it doesn't need the retry. The large-photo notice now
+  stays quiet for trims under 5% (5950×8420 = 50.1 MP → 50 MP isn't worth a warning). Checked on the
+  emulator (1.2 GB free): big50mp.jpg converted to PNG came out 5944×8412, where it used to be about
+  24 MP; EXIF Stripper kept the JPEG at 5950×8420.

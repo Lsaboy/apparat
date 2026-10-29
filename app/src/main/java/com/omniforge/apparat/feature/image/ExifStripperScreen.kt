@@ -267,7 +267,8 @@ fun ExifStripperScreen(
                     val uri = selectedUri ?: return@Button
                     ToolJobs.launch(context, JOB_KEY, "EXIF Stripper") { appContext ->
                         processState = ProcessState.Processing(0.5f, "Stripping all metadata...")
-                        val result = ImageEngine.stripExif(appContext, uri)
+                        var reduced = false
+                        val result = ImageEngine.stripExif(appContext, uri, onReducedResolution = { reduced = true })
                         result.fold(
                             onSuccess = { outputFile ->
                                 if (saveMode == SaveMode.OVERWRITE_ORIGINAL) {
@@ -275,18 +276,18 @@ fun ExifStripperScreen(
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Original photo stripped of EXIF in-place!"
+                                            message = withNote("Original photo stripped of EXIF in-place!", reduced)
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Metadata stripped! (Original is read-only — tap Save below to save copy)"
+                                            message = withNote("Metadata stripped! (Original is read-only — tap Save below to save copy)", reduced)
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "All EXIF & Location tags removed!"
+                                        message = withNote("All EXIF & Location tags removed!", reduced)
                                     )
                                 }
                             },
@@ -349,3 +350,6 @@ private fun MetaItem(label: String, value: String?, isWarning: Boolean = false) 
         }
     }
 }
+
+private fun withNote(message: String, reduced: Boolean): String =
+    if (reduced) "$message ${ImageEngine.REDUCED_RESOLUTION_NOTE}" else message
