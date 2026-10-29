@@ -29,7 +29,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 2 | Video shrink to a target size (MB) | 7.9 | S | done |
 | 3 | Protect PDF (add password) | 7.10 | S | done |
 | 4 | Local crash log + Settings → Share crash log | 7.10 | S | done |
-| 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | todo |
+| 5 | CI on every push (unit tests + assembleDebug) | 7.10 | S | done |
 | 6 | Recent results list | 7.10 | S | todo |
 | 7 | Baseline Profile | 7.10 | S | todo |
 | 8 | Page numbers / watermark for PDFs | 7.10 | S–M | todo |
@@ -73,3 +73,8 @@ the two L items after it add their strings in both languages.
   shares it. Checked on the emulator with `adb shell am crash`: two entries recorded, the card read
   "2 crashes recorded. Last one: 30 Oct 2026, 00:46.", the share sheet opened, and Clear deleted the
   file and disabled both buttons.
+- **5 CI:** `.github/workflows/ci.yml` runs `:app:testDebugUnitTest :app:assembleDebug` on JDK 17
+  for every push and pull request. It needs no secrets, cancels an older run on the same branch,
+  keeps the debug APK for 7 days, and uploads the test reports when something fails. Checked
+  locally on a fresh clone with no `keystore.properties` or `local.properties`, which is what a
+  runner sees: green. It hasn't run on GitHub yet because nothing has been pushed.

@@ -61,7 +61,8 @@ shortcuts, and "Continue with…" chaining from one tool's result into another.
 │   ├── PRIVACY_POLICY.md         host this for the Play listing (fill in the support email)
 │   └── archive/                  past plans, audits and change logs
 ├── fastlane/                     optional Play upload lanes
-├── .github/workflows/            "Deploy to Google Play Store" workflow (manual or on v* tags)
+├── .github/workflows/            ci.yml (unit tests + debug build on every push) and
+│                                 deploy-play-store.yml (manual or on v* tags)
 ├── scripts/generate-keystore.sh  one-time release key creation
 ├── build-release.sh              builds the signed release bundle (.aab)
 ├── test-media/                   local test files (git-ignored), described in its README.txt
