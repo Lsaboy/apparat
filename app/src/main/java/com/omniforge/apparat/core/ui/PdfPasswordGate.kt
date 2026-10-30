@@ -155,7 +155,9 @@ fun PdfPasswordDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !checking) { Text(stringResource(R.string.cancel)) }
+            TextButton(onClick = onDismiss, enabled = !checking) {
+                Text(stringResource(R.string.cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     )
 }
