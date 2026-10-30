@@ -267,7 +267,11 @@ resolution from the bitrate (≥2.5 Mbps → 720p, ≥1 Mbps → 480p, else 360p
 - **Page numbers / watermark** (S–M, Sonnet).
 - **Recent results** (S, Sonnet): a list of the last outputs (persisted like process-death restore)
   so a result isn't lost if you leave the screen.
-- **Hindi UI** (M, Flash): move hardcoded strings to `strings.xml`, then add `values-hi`.
+- **Translations:** `scripts/translations.py status` shows each language's gaps; `export <lang>`
+  gives the missing strings as numbered lines, `import <lang> <file>` merges them back and refuses
+  a line whose arguments differ from English. A new language also goes in
+  `res/xml/locales_config.xml` and `AppLanguage.NATIVE_NAMES`. All but Hindi are machine translations awaiting a native
+  speaker's read.
 - **Performance** (S, Sonnet): add a Baseline Profile (`androidx.baselineprofile`) to cut first-
   scroll jank on Home; check Home in the `preview` build on the S26 first.
 - **Local crash log** (S, Flash): no internet, so write uncaught exceptions to a file and add

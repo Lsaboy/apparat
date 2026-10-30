@@ -10,11 +10,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -66,6 +69,9 @@ fun CustomizationScreen(
         usingPickedFolder = appSettings.saveTreeUri != null
         pickedFolderUnavailable = OutputSaver.isPickedFolderUnavailable(context)
     }
+    var showLanguageDialog by remember { mutableStateOf(false) }
+    // Each language is named in itself, so it can be found from any other.
+    fun languageName(tag: String) = AppLanguage.NATIVE_NAMES[tag] ?: context.getString(R.string.settings_language_system)
     var showRenameDialog by remember { mutableStateOf(false) }
     var renameDraft by remember { mutableStateOf("") }
     val pickDefaultFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
@@ -74,6 +80,39 @@ fun CustomizationScreen(
             if (!ok) Toast.makeText(context, context.getString(R.string.settings_folder_unusable), Toast.LENGTH_LONG).show()
             refreshDestination()
         }
+    }
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(stringResource(R.string.settings_language)) },
+            text = {
+                LazyColumn {
+                    items(AppLanguage.TAGS) { tag ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectable(selected = tag == currentLanguage, role = Role.RadioButton) {
+                                    showLanguageDialog = false
+                                    if (tag != currentLanguage) {
+                                        currentLanguage = tag
+                                        AppLanguage.set(context, tag)
+                                        // Android 13+ recreates the screen itself.
+                                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? Activity)?.recreate()
+                                    }
+                                }
+                                .padding(vertical = 10.dp)
+                        ) {
+                            RadioButton(selected = tag == currentLanguage, onClick = null)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(languageName(tag), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { showLanguageDialog = false }) { Text(stringResource(R.string.cancel)) } }
+        )
     }
     if (showRenameDialog) {
         val preview = OutputSaver.sanitizeFolderName(renameDraft)
@@ -207,26 +246,14 @@ fun CustomizationScreen(
                         )
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    BraunSegmentedControl(
-                        options = AppLanguage.TAGS,
-                        selectedOption = currentLanguage,
-                        onOptionSelected = { tag ->
-                            if (tag != currentLanguage) {
-                                currentLanguage = tag
-                                AppLanguage.set(context, tag)
-                                // Android 13+ recreates the screen itself.
-                                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? Activity)?.recreate()
-                            }
-                        },
-                        // Each language is named in itself, so it can be found from either one.
-                        labelForOption = { tag ->
-                            when (tag) {
-                                "en" -> "English"
-                                "hi" -> "हिन्दी"
-                                else -> context.getString(R.string.settings_language_system)
-                            }
-                        }
-                    )
+                    OutlinedButton(
+                        onClick = { showLanguageDialog = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(languageName(currentLanguage), modifier = Modifier.weight(1f))
+                        Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+                    }
 
                     Spacer(modifier = Modifier.height(16.dp))
 

@@ -173,10 +173,10 @@ val InfoTint: Color
     get() = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) InfoBlueDark else InfoBlue
 
 /**
- * The monospace "industrial" label face. Devanagari has no monospace glyphs, so in Hindi the words
+ * The monospace "industrial" label face. Indian scripts have no monospace glyphs, so there the words
  * fall back to a proportional font while the spaces stay monospace-wide, which leaves wide gaps
- * between words; there the labels use the normal font instead.
+ * between words; only English labels get the monospace face.
  */
 val LabelFont: FontFamily
     @Composable @ReadOnlyComposable
-    get() = if (LocalConfiguration.current.locales[0].language == "hi") FontFamily.Default else FontFamily.Monospace
+    get() = if (LocalConfiguration.current.locales[0].language == "en") FontFamily.Monospace else FontFamily.Default

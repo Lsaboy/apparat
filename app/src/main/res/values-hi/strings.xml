@@ -205,7 +205,7 @@
 
     <!-- feature/settings/CustomizationScreen.kt -->
     <string name="settings_language">भाषा</string>
-    <string name="settings_language_system">सिस्टम</string>
+    <string name="settings_language_system">फ़ोन जैसी</string>
     <string name="process_text_qr">QR कोड बनाएं</string>
     <string name="process_text_json">JSON फ़ॉर्मैट करें</string>
     <string name="process_text_base64">Base64 स्टूडियो</string>

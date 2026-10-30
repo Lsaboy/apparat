@@ -206,7 +206,7 @@
 
     <!-- feature/settings/CustomizationScreen.kt -->
     <string name="settings_language">LANGUAGE</string>
-    <string name="settings_language_system">SYSTEM</string>
+    <string name="settings_language_system">Same as phone</string>
     <string name="process_text_qr">Make QR Code</string>
     <string name="process_text_json">Format JSON</string>
     <string name="process_text_base64">Base64 Studio</string>

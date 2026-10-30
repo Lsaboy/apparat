@@ -16,7 +16,11 @@ import java.util.Locale
 object AppLanguage {
     /** Language tags offered in Settings; "" follows the phone. */
     const val SYSTEM = ""
-    val TAGS = listOf(SYSTEM, "en", "hi")
+    val NATIVE_NAMES = linkedMapOf(
+        "en" to "English",
+        "hi" to "हिन्दी",
+    )
+    val TAGS = listOf(SYSTEM) + NATIVE_NAMES.keys
 
     private const val PREFS = "apparat_settings"
     private const val KEY = "app_language"
