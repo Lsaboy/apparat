@@ -41,7 +41,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 14 | Sign a PDF | 7.10 | M | done |
 | 15 | Instrumented smoke tests | 7.10 | M | done |
 | 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | done |
-| 17 | Organize PDF pages | 7.4 | L | todo |
+| 17 | Organize PDF pages | 7.4 | L | done |
 | 18 | Document scanner upgrade | 7.7 | L | todo |
 
 Hindi UI sits last among the M items so features added before it get translated in one pass;
@@ -193,3 +193,18 @@ the two L items after it add their strings in both languages.
   card) and search. Not checked: switching language on Android 10–12. Known cosmetic issue: the
   letter-spaced labels and the brand font leave wide gaps between Hindi words (e.g. "खोज के नतीजे");
   letter spacing should be zero for non-Latin text.
+- **17 Organize PDF pages:** new Organize PDF Pages tool (PDF Tools). Pages show as thumbnails in a
+  three-column grid, drawn by `PdfRenderer` on IO into a small LRU cache, each with its page number
+  and turn. Tap pages to select them (Select all / Clear); a bar at the bottom turns them left or
+  right, moves them one place earlier or later (a selected block keeps its shape), or removes them.
+  Buttons that would do nothing are greyed out: Remove when every page is selected, Earlier or Later
+  when the selection is already at that end. Start over brings back the original order and turns.
+  The run button stays disabled until something has changed. Pages are tracked by their place in
+  the original, so a selection survives a move. The engine (`organizePdf`) rebuilds the page tree
+  from the `PageOp` list and adds to each page's own rotation; removed pages are cleared so links or
+  bookmarks to them don't carry them into the file. Locked PDFs go through the password gate and
+  are saved without a password, with a note. Up/down moves for now; drag-to-reorder can come later.
+  Checked on the emulator: Numbered6.pdf with page 6 removed, page 5 moved up two places and page 2
+  turned right gave 5 pages in the order 1, 2, 5, 3, 4 with page 2 at 90° (`pdfinfo`, `pdftotext`);
+  the greyed-out buttons, Start over, dark mode and Hindi all checked, plus a screen recording of
+  selecting and clearing.

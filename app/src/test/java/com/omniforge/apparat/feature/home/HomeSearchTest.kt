@@ -31,7 +31,7 @@ class HomeSearchTest {
 
     @Test
     fun testAllToolsCount() {
-        assertEquals(26, ALL_TOOLS.size)
+        assertEquals(27, ALL_TOOLS.size)
     }
 
     @Test
@@ -61,7 +61,7 @@ class HomeSearchTest {
 
     @Test
     fun testEmptySearchMatchesAll() {
-        assertEquals(26, searchTools("").size)
-        assertEquals(26, searchTools("   ").size)
+        assertEquals(27, searchTools("").size)
+        assertEquals(27, searchTools("   ").size)
     }
 }

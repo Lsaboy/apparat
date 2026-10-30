@@ -29,6 +29,7 @@ import com.omniforge.apparat.feature.image.PaletteExtractorScreen
 import com.omniforge.apparat.feature.image.PortalPhotoScreen
 import com.omniforge.apparat.feature.pdf.ImagesToPdfScreen
 import com.omniforge.apparat.feature.pdf.PdfMergeScreen
+import com.omniforge.apparat.feature.pdf.PdfOrganizeScreen
 import com.omniforge.apparat.feature.pdf.PdfShrinkScreen
 import com.omniforge.apparat.feature.pdf.PdfSplitScreen
 import com.omniforge.apparat.feature.pdf.PdfToImagesScreen
@@ -54,7 +55,7 @@ class MainActivity : ComponentActivity() {
         /** Every tool destination in the NavHost below. Keep in sync when adding a screen. */
         val TOOL_ROUTES = setOf(
             "settings",
-            "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_shrink", "pdf_split", "pdf_merge", "pdf_to_images", "images_to_pdf",
+            "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_organize", "pdf_shrink", "pdf_split", "pdf_merge", "pdf_to_images", "images_to_pdf",
             "video_shrink", "video_trim", "video_caption", "video_to_gif", "video_convert", "audio_extract",
             "image_shrink", "image_batch_shrink", "portal_photo", "document_scan", "palette_extractor", "image_convert", "exif_strip",
             "qr_studio", "hash_verifier", "json_tool", "base64_studio"
@@ -202,6 +203,14 @@ class MainActivity : ComponentActivity() {
                         val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfSignScreen(
+                            initialUri = targetUri,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("pdf_organize") {
+                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        ConsumeSharedPayloadEffect(targetUri)
+                        PdfOrganizeScreen(
                             initialUri = targetUri,
                             onBack = { navController.popBackStack() }
                         )

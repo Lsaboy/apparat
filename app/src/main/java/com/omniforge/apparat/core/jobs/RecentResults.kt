@@ -22,7 +22,7 @@ object RecentResults {
 
     /** Tools with a single output file. Split and PDF-to-images make several, so they're left out. */
     private val recordedKeys = setOf(
-        "pdf_shrink", "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_merge", "images_to_pdf", "image_shrink",
+        "pdf_shrink", "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_organize", "pdf_merge", "images_to_pdf", "image_shrink",
         "image_convert", "exif_strip", "document_scan", "audio_extract", "portal_photo",
         "video_shrink", "video_convert", "video_trim", "video_caption", "video_to_gif"
     )

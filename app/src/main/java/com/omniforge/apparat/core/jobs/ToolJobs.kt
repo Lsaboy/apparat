@@ -51,7 +51,7 @@ object ToolJobs {
      * (common on Samsung). Only tools whose result card is fully described by the output file.
      */
     private val restorableKeys = setOf(
-        "pdf_shrink", "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_merge", "images_to_pdf", "image_shrink", "portal_photo",
+        "pdf_shrink", "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_organize", "pdf_merge", "images_to_pdf", "image_shrink", "portal_photo",
         "video_shrink", "video_convert", "video_trim", "video_caption", "video_to_gif"
     )
     private const val RESULTS_PREFS = "tool_results"

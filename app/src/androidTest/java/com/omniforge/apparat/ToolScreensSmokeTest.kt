@@ -39,6 +39,7 @@ class ToolScreensSmokeTest(private val route: String, private val title: String)
             "pdf_protect" to "Protect PDF",
             "pdf_stamp" to "Page Numbers & Watermark",
             "pdf_sign" to "Sign PDF",
+            "pdf_organize" to "Organize PDF Pages",
             "pdf_shrink" to "Compress PDF",
             "pdf_split" to "Split PDF",
             "pdf_merge" to "Merge PDFs",

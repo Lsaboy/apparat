@@ -12,7 +12,9 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.image.BitmapDecoder
+import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSBase
+import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
 import com.tom_roush.pdfbox.multipdf.PDFMergerUtility
@@ -491,6 +493,64 @@ object PdfEngine {
                 throw t
             } finally {
                 signature.recycle()
+                cachedInput.delete()
+            }
+        }
+    }
+
+    /**
+     * Saves a copy of [inputUri] with its pages in the order [ops] gives, each turned as it says.
+     * Pages left out of [ops] are dropped. [password] opens a protected PDF; the copy comes out
+     * without a password, as with [stampPdf].
+     */
+    suspend fun organizePdf(
+        context: Context,
+        inputUri: Uri,
+        ops: List<PageOp>,
+        password: String = ""
+    ): Result<File> = withContext(Dispatchers.IO) {
+        runCatching {
+            val cachedInput = takeInputCopy(context, inputUri)
+            val outputFile = FileUtils.createTempOutputFile(context, "organized", ".pdf")
+            try {
+                val document = try {
+                    openDocument(context, cachedInput, password)
+                } catch (e: PdfPasswordException) {
+                    throw IllegalArgumentException(if (e.wrongPassword) "Wrong password for this PDF" else "This PDF is password-protected")
+                } catch (e: Exception) {
+                    throw IllegalArgumentException("Corrupt or invalid PDF file: ${e.localizedMessage ?: "Unknown error"}")
+                }
+                document.use { doc ->
+                    if (doc.isEncrypted) doc.isAllSecurityToBeRemoved = true
+                    checkPageOps(ops, doc.numberOfPages)
+                    val kept = ops.map { it.sourceIndex }.toSet()
+                    val dropped = (0 until doc.numberOfPages).filter { it !in kept }.map { doc.getPage(it) }
+                    // Each page gets a new parent below, so pin what it inherited from the old one.
+                    val pages = ops.map { op ->
+                        doc.getPage(op.sourceIndex).also { page ->
+                            page.mediaBox = page.mediaBox
+                            page.cropBox = page.cropBox
+                            page.resources?.let { page.resources = it }
+                            page.rotation = addRotation(page.rotation, op.rotation)
+                        }
+                    }
+                    val root = COSDictionary().apply {
+                        setItem(COSName.TYPE, COSName.PAGES)
+                        setItem(COSName.KIDS, COSArray())
+                        setInt(COSName.COUNT, 0)
+                    }
+                    doc.documentCatalog.cosObject.setItem(COSName.PAGES, root)
+                    pages.forEach { doc.addPage(it) }
+                    // Bookmarks or links to a dropped page would otherwise carry it, and through its
+                    // parent the whole old page tree, into the saved file.
+                    dropped.forEach { it.cosObject.clear() }
+                    doc.save(outputFile)
+                }
+                outputFile
+            } catch (t: Throwable) {
+                outputFile.delete()
+                throw t
+            } finally {
                 cachedInput.delete()
             }
         }

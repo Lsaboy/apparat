@@ -20,6 +20,9 @@
     <string name="tool_pdf_stamp_desc">PDF के पेजों पर नंबर डालें, या हर पेज पर CONFIDENTIAL या DRAFT जैसा शब्द छापें।</string>
     <string name="tool_pdf_sign">PDF पर साइन करें</string>
     <string name="tool_pdf_sign_desc">PDF पर अपने हस्ताक्षर करें। एक बार उँगली से बनाएँ या फ़ोटो लें, फिर उसे सही जगह खिसकाएँ।</string>
+    <string name="tool_pdf_organize_short">PDF व्यवस्थित करें</string>
+    <string name="tool_pdf_organize">PDF के पेज व्यवस्थित करें</string>
+    <string name="tool_pdf_organize_desc">PDF के पेज घुमाएँ, क्रम बदलें या हटाएँ। हर पेज देखें और टेढ़े या गलत क्रम में स्कैन हुए पेज ठीक करें।</string>
     <string name="tool_pdf_shrink">PDF छोटा करें</string>
     <string name="tool_pdf_shrink_desc">PDF के अंदर की फ़ोटो और स्कैन दोबारा सेव करके फ़ाइल छोटी करें।</string>
     <string name="tool_pdf_split">PDF अलग करें</string>
@@ -883,4 +886,26 @@
     <!-- engine/pdf/PdfEngine.kt -->
     <string name="pdf_target_recompress">तस्वीरें %1$d dpi पर छोटी हो रही हैं (कोशिश %2$d / %3$d)…</string>
     <string name="pdf_target_raster">पेज %1$d dpi पर तस्वीर बन रहे हैं: पेज %2$d / %3$d…</string>
+
+    <!-- feature/pdf/PdfOrganizeScreen.kt -->
+    <string name="organize_hint">पेज चुनने के लिए उन पर टैप करें</string>
+    <string name="select_all">सभी चुनें</string>
+    <string name="rotate_left">बाएँ</string>
+    <string name="rotate_right">दाएँ</string>
+    <string name="move_earlier">पहले</string>
+    <string name="move_later">बाद में</string>
+    <string name="delete_pages">हटाएँ</string>
+    <string name="organize_start_over">फिर से शुरू करें</string>
+    <plurals name="organize_selected">
+        <item quantity="one">%d पेज चुना गया</item>
+        <item quantity="other">%d पेज चुने गए</item>
+    </plurals>
+    <plurals name="organized_pages">
+        <item quantity="one">%d पेज वाली PDF सेव हुई</item>
+        <item quantity="other">%d पेज वाली PDF सेव हुई</item>
+    </plurals>
+    <string name="organizing">पेज व्यवस्थित हो रहे हैं…</string>
+    <string name="organize_failed">पेज व्यवस्थित नहीं हो पाए</string>
+    <string name="organize_original_unchanged">एक नई PDF सेव होती है। मूल फ़ाइल नहीं बदलती।</string>
+    <string name="organize_page_desc">मूल का पेज %1$d, अब %3$d में से %2$d पर</string>
 </resources>

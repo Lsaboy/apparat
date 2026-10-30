@@ -21,6 +21,9 @@
     <string name="tool_pdf_stamp_desc">Number the pages of a PDF, or stamp a word like CONFIDENTIAL or DRAFT across every page.</string>
     <string name="tool_pdf_sign">Sign PDF</string>
     <string name="tool_pdf_sign_desc">Put your signature on a PDF. Draw it once with your finger or use a photo, then drag it into place.</string>
+    <string name="tool_pdf_organize_short">Organize PDF</string>
+    <string name="tool_pdf_organize">Organize PDF Pages</string>
+    <string name="tool_pdf_organize_desc">Rotate, reorder or remove pages in a PDF. See every page and fix scans that came out sideways or in the wrong order.</string>
     <string name="tool_pdf_shrink">Compress PDF</string>
     <string name="tool_pdf_shrink_desc">Make PDFs smaller by re-saving the photos and scans inside them.</string>
     <string name="tool_pdf_split">Split PDF</string>
@@ -884,4 +887,26 @@
     <!-- engine/pdf/PdfEngine.kt -->
     <string name="pdf_target_recompress">Shrinking images to %1$d dpi (try %2$d of %3$d)…</string>
     <string name="pdf_target_raster">Saving pages as pictures at %1$d dpi: page %2$d of %3$d…</string>
+
+    <!-- feature/pdf/PdfOrganizeScreen.kt -->
+    <string name="organize_hint">Tap pages to select them</string>
+    <string name="select_all">Select all</string>
+    <string name="rotate_left">Left</string>
+    <string name="rotate_right">Right</string>
+    <string name="move_earlier">Earlier</string>
+    <string name="move_later">Later</string>
+    <string name="delete_pages">Remove</string>
+    <string name="organize_start_over">Start over</string>
+    <plurals name="organize_selected">
+        <item quantity="one">%d page selected</item>
+        <item quantity="other">%d pages selected</item>
+    </plurals>
+    <plurals name="organized_pages">
+        <item quantity="one">Saved a PDF with %d page</item>
+        <item quantity="other">Saved a PDF with %d pages</item>
+    </plurals>
+    <string name="organizing">Rearranging pages…</string>
+    <string name="organize_failed">Couldn\'t rearrange the pages</string>
+    <string name="organize_original_unchanged">A new PDF is saved. The original isn\'t changed.</string>
+    <string name="organize_page_desc">Page %1$d of the original, now at %2$d of %3$d</string>
 </resources>

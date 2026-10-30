@@ -117,6 +117,15 @@ val ALL_TOOLS = listOf(
         keywords = listOf("merge", "combine", "join", "append", "bills", "invoices", "kyc", "documents", "attach", "one pdf")
     ),
     ToolItem(
+        id = "pdf_organize",
+        shortTitle = R.string.tool_pdf_organize_short,
+        title = R.string.tool_pdf_organize,
+        description = R.string.tool_pdf_organize_desc,
+        category = ToolCategory.PDF,
+        route = "pdf_organize",
+        keywords = listOf("organize", "rearrange", "reorder", "rotate", "delete pages", "remove pages", "move", "sort", "sideways", "upside down")
+    ),
+    ToolItem(
         id = "pdf_to_images",
         shortTitle = R.string.tool_pdf_to_images,
         title = R.string.tool_pdf_to_images,
