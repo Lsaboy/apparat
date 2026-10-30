@@ -813,6 +813,9 @@
     <string name="scan_take_photo">फ़ोटो खींचें</string>
     <string name="scan_no_camera">कोई कैमरा ऐप नहीं मिला</string>
     <string name="scan_crop_hint">कोनों को पेज के किनारों तक खींचें</string>
+    <string name="scan_edges_found">पेज के किनारे मिल गए। ज़रूरत हो तो कोने खींचें</string>
+    <string name="scan_edges_not_found">पेज नहीं मिला। कोनों को उसके किनारों तक खींचें</string>
+    <string name="scan_whole_photo">पूरी फ़ोटो</string>
     <string name="scan_reset_corners">रीसेट</string>
     <string name="scan_bad_corners">कोने एक-दूसरे को काट रहे हैं या बहुत पास हैं। उन्हें पेज के चारों कोनों पर वापस खींचें।</string>
     <string name="scan_preview_failed">यह फ़ोटो नहीं खुल सकी</string>

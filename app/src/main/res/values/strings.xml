@@ -814,6 +814,9 @@
     <string name="scan_take_photo">Take a Photo</string>
     <string name="scan_no_camera">No camera app found</string>
     <string name="scan_crop_hint">Drag the corners to the page edges</string>
+    <string name="scan_edges_found">Page edges found. Drag a corner to adjust</string>
+    <string name="scan_edges_not_found">Couldn\'t find the page. Drag the corners to its edges</string>
+    <string name="scan_whole_photo">Whole photo</string>
     <string name="scan_reset_corners">Reset</string>
     <string name="scan_bad_corners">The corners cross over or are too close. Drag them back to the page\'s four corners.</string>
     <string name="scan_preview_failed">Couldn\'t open this photo</string>

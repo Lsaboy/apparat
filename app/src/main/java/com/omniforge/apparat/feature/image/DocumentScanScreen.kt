@@ -5,6 +5,7 @@ import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -61,6 +62,7 @@ import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.image.BitmapDecoder
 import com.omniforge.apparat.engine.image.DocScan
 import com.omniforge.apparat.engine.image.ImageEngine
+import com.omniforge.apparat.engine.image.PageEdges
 import com.omniforge.apparat.engine.image.ScanMode
 import com.omniforge.apparat.engine.image.ScanPoint
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +89,9 @@ fun DocumentScanScreen(
     var fileSize by retained(JOB_KEY, "fileSize") { mutableStateOf<Long?>(null) }
 
     var corners by retained(JOB_KEY, "corners") { mutableStateOf(DocScan.FULL_PAGE) }
+    // Kept with the corners so that turning the phone doesn't search again and undo a drag.
+    var detected by retained(JOB_KEY, "detected") { mutableStateOf<List<ScanPoint>?>(null) }
+    var detectedFor by retained(JOB_KEY, "detectedFor") { mutableStateOf<Uri?>(null) }
     var mode by retained(JOB_KEY, "mode") { mutableStateOf(ScanMode.BLACK_WHITE) }
     var strength by retained(JOB_KEY, "strength") { mutableFloatStateOf(0.5f) }
     var lastHandledInitialUri by retained(JOB_KEY, "lastHandledInitialUri") { mutableStateOf<Uri?>(null) }
@@ -99,7 +104,7 @@ fun DocumentScanScreen(
         selectedUri = uri
         fileName = name
         fileSize = FileUtils.getFileSize(context, uri)
-        corners = DocScan.FULL_PAGE
+        corners = detected?.takeIf { uri == detectedFor } ?: DocScan.FULL_PAGE
         pendingShareUri = null
         processState = ProcessState.Idle
     }
@@ -145,10 +150,16 @@ fun DocumentScanScreen(
         cropFailed = false
         val uri = selectedUri ?: return@LaunchedEffect
         val decoded = withContext(Dispatchers.IO) {
-            runCatching { BitmapDecoder.decode(context, uri, maxDimension = CROP_PREVIEW_SIZE).asImageBitmap() }.getOrNull()
+            runCatching { BitmapDecoder.decode(context, uri, maxDimension = CROP_PREVIEW_SIZE) }.getOrNull()
         }
-        cropPhoto = decoded
+        cropPhoto = decoded?.asImageBitmap()
         cropFailed = decoded == null
+        if (decoded == null || uri == detectedFor) return@LaunchedEffect
+        val found = withContext(Dispatchers.Default) { findPage(decoded) }
+        detected = found
+        detectedFor = uri
+        // Whoever got a corner moved before the search finished keeps their crop.
+        if (found != null && corners == DocScan.FULL_PAGE) corners = found
     }
 
     val quadIsValid = DocScan.isValidQuad(corners)
@@ -250,18 +261,31 @@ fun DocumentScanScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val startingCorners = detected ?: DocScan.FULL_PAGE
                     Text(
-                        text = stringResource(R.string.scan_crop_hint),
+                        text = stringResource(
+                            when {
+                                detected != null && corners == detected -> R.string.scan_edges_found
+                                detectedFor == selectedUri && detected == null && corners == DocScan.FULL_PAGE -> R.string.scan_edges_not_found
+                                else -> R.string.scan_crop_hint
+                            }
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
+                    // Reset goes back to the page we found; from there, the other way out is the whole photo.
+                    val wholePhotoNext = corners == startingCorners && corners != DocScan.FULL_PAGE
+                    val canPress = wholePhotoNext || corners != startingCorners
                     TextButton(
-                        onClick = { corners = DocScan.FULL_PAGE },
-                        enabled = corners != DocScan.FULL_PAGE
+                        onClick = { corners = if (wholePhotoNext) DocScan.FULL_PAGE else startingCorners },
+                        enabled = canPress
                     ) {
-                        Text(stringResource(R.string.scan_reset_corners), color = if (corners != DocScan.FULL_PAGE) AccentImage else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(if (wholePhotoNext) R.string.scan_whole_photo else R.string.scan_reset_corners),
+                            color = if (canPress) AccentImage else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
 
@@ -466,6 +490,20 @@ fun DocumentScanScreen(
         }
     }
 }
+
+/** The page in [photo], or null if there's no clear one (or the bitmap's pixels can't be read). */
+private fun findPage(photo: Bitmap): List<ScanPoint>? = runCatching {
+    val scale = PageEdges.WORK_SIZE.toFloat() / maxOf(photo.width, photo.height)
+    val small = Bitmap.createScaledBitmap(
+        photo,
+        (photo.width * scale).roundToInt().coerceAtLeast(1),
+        (photo.height * scale).roundToInt().coerceAtLeast(1),
+        true
+    )
+    val pixels = IntArray(small.width * small.height)
+    small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+    PageEdges.find(pixels, small.width, small.height)
+}.getOrNull()
 
 /**
  * [photo] with the four [corners] drawn over it. Each corner can be dragged; while one is held, a
