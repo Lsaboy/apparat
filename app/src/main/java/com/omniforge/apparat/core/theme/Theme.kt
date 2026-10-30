@@ -167,6 +167,11 @@ fun readableTextColor(accent: Color, background: Color, ink: Color): Color {
 fun accentText(accent: Color): Color =
     readableTextColor(accent, MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface)
 
+/** The info icon's tint: [InfoBlue], or its lighter twin on a dark surface so it still stands out. */
+val InfoTint: Color
+    @Composable @ReadOnlyComposable
+    get() = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) InfoBlueDark else InfoBlue
+
 /**
  * The monospace "industrial" label face. Devanagari has no monospace glyphs, so in Hindi the words
  * fall back to a proportional font while the spaces stay monospace-wide, which leaves wide gaps

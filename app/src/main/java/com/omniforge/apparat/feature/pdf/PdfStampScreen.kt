@@ -374,7 +374,7 @@ fun PdfStampScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Info, contentDescription = null, tint = InfoTint, modifier = Modifier.size(18.dp))
                 Text(
                     text = if (!currentPassword.isNullOrEmpty()) {
                         stringResource(R.string.no_password_after)

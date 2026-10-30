@@ -208,7 +208,7 @@ fun PdfUnlockScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf)
+                                Icon(Icons.Default.Info, contentDescription = null, tint = InfoTint)
                                 Text(
                                     text = stringResource(R.string.unlock_no_password),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface)

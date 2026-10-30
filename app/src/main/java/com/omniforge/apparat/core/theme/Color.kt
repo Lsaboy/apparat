@@ -35,6 +35,9 @@ val TechnicalIndicatorGreen = Color(0xFF2E7D32)
 val TechnicalIndicatorYellow = Color(0xFFF9A825)
 val TechnicalIndicatorRed = Color(0xFFC62828)
 val TechnicalIndicatorBlue = Color(0xFF1565C0)
+// The info icon beside notes: blue reads as "for your information", where the PDF red looked like an error.
+val InfoBlue = Color(0xFF1565C0)
+val InfoBlueDark = Color(0xFF64B5F6)
 
 // Category Technical Indicator Accents
 val AccentVideo = Color(0xFF007ACC)

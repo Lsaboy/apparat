@@ -1073,7 +1073,7 @@ fun LargePhotoNotice(uri: android.net.Uri?, maxPixels: Long = com.omniforge.appa
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Icons.Default.Info, contentDescription = null, tint = InfoTint)
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = stringResource(R.string.mp_warning, megapixels(total), megapixels(budget)),
