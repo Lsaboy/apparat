@@ -2,6 +2,7 @@ package com.omniforge.apparat.engine.pdf
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
@@ -26,6 +27,7 @@ import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.pdmodel.graphics.form.PDFormXObject
 import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
+import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.util.Matrix
 import kotlinx.coroutines.Dispatchers
@@ -418,6 +420,118 @@ object PdfEngine {
                 throw t
             } finally {
                 cachedInput.delete()
+            }
+        }
+    }
+
+    /**
+     * Saves a copy of [inputUri] with [signatureFile] (a PNG with transparency) drawn where
+     * [placement] says, on one page or every page, with [dateText] under it when set.
+     * [password] opens a protected PDF; the copy comes out without a password, as with [stampPdf].
+     */
+    suspend fun signPdf(
+        context: Context,
+        inputUri: Uri,
+        signatureFile: File,
+        placement: SignPlacement,
+        dateText: String?,
+        password: String = ""
+    ): Result<File> = withContext(Dispatchers.IO) {
+        runCatching {
+            val signature = BitmapFactory.decodeFile(signatureFile.path)
+                ?: throw IllegalArgumentException("Your saved signature couldn't be read. Draw it again.")
+            val cachedInput = takeInputCopy(context, inputUri)
+            val outputFile = FileUtils.createTempOutputFile(context, "signed", ".pdf")
+            try {
+                val document = try {
+                    openDocument(context, cachedInput, password)
+                } catch (e: PdfPasswordException) {
+                    throw IllegalArgumentException(if (e.wrongPassword) "Wrong password for this PDF" else "This PDF is password-protected")
+                } catch (e: Exception) {
+                    throw IllegalArgumentException("Corrupt or invalid PDF file: ${e.localizedMessage ?: "Unknown error"}")
+                }
+                document.use { doc ->
+                    if (doc.isEncrypted) doc.isAllSecurityToBeRemoved = true
+                    require(placement.pageIndex in 0 until doc.numberOfPages) { "That page isn't in this PDF" }
+                    // One image object shared by every page, so signing 100 pages doesn't add it 100 times.
+                    val image = LosslessFactory.createFromImage(doc, signature)
+                    val aspect = signature.width.toFloat() / signature.height
+                    val font = PDType1Font.HELVETICA
+                    doc.pages.forEachIndexed { index, page ->
+                        if (!placement.everyPage && index != placement.pageIndex) return@forEachIndexed
+                        val box = page.cropBox
+                        val sideways = isSideways(page.rotation)
+                        val visW = if (sideways) box.height else box.width
+                        val visH = if (sideways) box.width else box.height
+                        val m = visibleToUserMatrix(page.rotation, box.lowerLeftX, box.lowerLeftY, box.width, box.height)
+                        val signBox = placeSignature(visW, visH, aspect, placement.widthFraction, placement.centerX, placement.centerY)
+                        val rect = signBoxToPdf(signBox, visW, visH)
+                        PDPageContentStream(doc, page, PDPageContentStream.AppendMode.APPEND, true, true).use { cs ->
+                            cs.transform(Matrix(m[0], m[1], m[2], m[3], m[4], m[5]))
+                            cs.drawImage(image, rect.x, rect.y, rect.width, rect.height)
+                            if (dateText != null) {
+                                val fontSize = signDateFontSize(rect.width)
+                                val textWidth = font.getStringWidth(dateText) / 1000f * fontSize
+                                val (x, y) = signDateOrigin(rect, textWidth, fontSize, visW, visH)
+                                cs.setNonStrokingColor(0.15f, 0.15f, 0.15f)
+                                cs.beginText()
+                                cs.setFont(font, fontSize)
+                                cs.newLineAtOffset(x, y)
+                                cs.showText(dateText)
+                                cs.endText()
+                            }
+                        }
+                    }
+                    doc.save(outputFile)
+                }
+                outputFile
+            } catch (t: Throwable) {
+                outputFile.delete()
+                throw t
+            } finally {
+                signature.recycle()
+                cachedInput.delete()
+            }
+        }
+    }
+
+    /**
+     * A password-free copy of [inputUri] for previewing pages with [renderPage]. It doesn't use
+     * the copy [checkAccess] kept, which the tool run takes later. The caller deletes it.
+     */
+    suspend fun previewCopy(context: Context, inputUri: Uri, password: String = ""): Result<File> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val plain = FileUtils.copyUriToCache(context, inputUri)
+                if (password.isEmpty()) {
+                    plain
+                } else {
+                    try {
+                        decryptToTemp(context, plain, password)
+                    } finally {
+                        plain.delete()
+                    }
+                }
+            }
+        }
+
+    /** One page of [file] drawn [widthPx] wide, as the page looks (after /Rotate). */
+    class PagePreview(val bitmap: Bitmap, val pageCount: Int, val widthPt: Float, val heightPt: Float)
+
+    suspend fun renderPage(file: File, index: Int, widthPx: Int): Result<PagePreview> = withContext(Dispatchers.IO) {
+        runCatching {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    val count = renderer.pageCount
+                    renderer.openPage(index.coerceIn(0, count - 1)).use { page ->
+                        val w = widthPx.coerceIn(100, 2000)
+                        val h = (w.toFloat() * page.height / page.width).toInt().coerceIn(1, 4000)
+                        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                        Canvas(bitmap).drawColor(Color.WHITE)
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                        PagePreview(bitmap, count, page.width.toFloat(), page.height.toFloat())
+                    }
+                }
             }
         }
     }

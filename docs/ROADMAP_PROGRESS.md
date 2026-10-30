@@ -38,7 +38,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 11 | Full-resolution photos up to 50 MP (RAM-aware budget) | 7.1 | M | done |
 | 12 | Video trim with preview | 7.8 | M | done |
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | done |
-| 14 | Sign a PDF | 7.10 | M | todo |
+| 14 | Sign a PDF | 7.10 | M | done |
 | 15 | Instrumented smoke tests | 7.10 | M | todo |
 | 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | todo |
 | 17 | Organize PDF pages | 7.4 | L | todo |
@@ -163,3 +163,14 @@ the two L items after it add their strings in both languages.
   range) are validated, saved on the phone, and can be deleted. Checked on the emulator: Passport
   413×531 at 82,690 bytes; IBPS signature 140×60 padded to 11,264 bytes; a custom 300×400 10–40 KB
   preset at 59% frame came out 38,690 bytes; min-over-max is refused.
+- **14 Sign a PDF:** new Sign PDF tool (PDF Tools). Draw the signature on a white pad (blue or black
+  ink) or take a photo of it on paper: the paper's brightness is read from the photo, so grey or
+  shadowed shots clean up to ink on a clear background; a photo with no clear signature is refused
+  and the old one kept. The signature is saved on the phone for next time and can be removed. A
+  preview of the chosen page shows where it goes: tap to place, drag the signature to move it, pinch
+  to resize (10–60% of the page width); a one-finger drag elsewhere still scrolls. Options: every
+  page, and today's date (dd/MM/yyyy) under it. Rotated pages get the signature upright. Locked
+  PDFs open with their password and are saved without one, with a warning. Checked on the emulator:
+  Bravo.pdf signed on all 3 pages with the date; Rotated.pdf page 2 upright; Charlie_locked.pdf
+  opened with its password and saved unencrypted; a gradient photo refused; a grey-paper signature
+  photo cleaned to clear ink; removal returns to the empty state.

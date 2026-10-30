@@ -68,6 +68,15 @@ val ALL_TOOLS = listOf(
         keywords = listOf("page numbers", "number", "numbering", "watermark", "stamp", "confidential", "draft", "footer", "header")
     ),
     ToolItem(
+        id = "pdf_sign",
+        shortTitle = "Sign PDF",
+        title = "Sign PDF",
+        description = "Put your signature on a PDF. Draw it once with your finger or use a photo, then drag it into place.",
+        category = ToolCategory.PDF,
+        route = "pdf_sign",
+        keywords = listOf("sign", "signature", "esign", "autograph", "initial", "form", "agreement", "contract")
+    ),
+    ToolItem(
         id = "pdf_shrink",
         shortTitle = "Compress PDF",
         title = "Compress PDF",

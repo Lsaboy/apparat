@@ -906,6 +906,7 @@ fun ToolListCard(
 fun getCategoryIcon(id: String, category: ToolCategory): ImageVector = when {
     id.contains("protect") -> Icons.Default.Lock
     id.contains("stamp") -> Icons.Default.FormatListNumbered
+    id.contains("sign") -> Icons.Default.Draw
     id.contains("password") || id.contains("unlock") -> Icons.Default.LockOpen
     id.contains("batch") -> Icons.Default.PhotoLibrary
     id.contains("shrink") || id.contains("compress") -> Icons.Default.Compress
