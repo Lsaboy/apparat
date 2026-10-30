@@ -484,7 +484,7 @@
     <string name="shrink_kb_range">%1$d से %2$d KB के बीच साइज़ डालें</string>
     <string name="shrink_target_explain">जहाँ तक हो सके पूरा रेज़ोल्यूशन रखता है, और सिर्फ़ क्वालिटी से साइज़ न पहुँचे तो ही फ़ोटो छोटी करता है। JPEG में सेव होती है।</string>
     <string name="quality_lossless_png">कम्प्रेशन क्वालिटी: लॉसलेस (PNG)</string>
-    <string name="quality_lossless_webp" formatted="false">कम्प्रेशन क्वालिटी: 100%% (लॉसलेस WEBP)</string>
+    <string name="quality_lossless_webp" formatted="false">कम्प्रेशन क्वालिटी: 100% (लॉसलेस WEBP)</string>
     <string name="quality_percent">कम्प्रेशन क्वालिटी: %1$d%%</string>
     <string name="shrink_max_dimension">सबसे लंबी साइड: %1$dpx</string>
     <string name="strip_exif_title">EXIF / लोकेशन हटाएँ</string>
