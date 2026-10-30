@@ -16,6 +16,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -416,36 +418,48 @@ fun DocumentScanScreen(
 
             if (processState is ProcessState.Success) {
                 val success = processState as ProcessState.Success
-                ResultCard(
-                    outputFile = success.outputFile,
-                    originalSize = fileSize,
-                    message = success.message,
-                    saveMimeType = FileUtils.mimeForFile(success.outputFile),
-                    saveName = remember(success.outputFile) { FileUtils.outputName(fileName, "scan", "_scanned", success.outputFile) },
-                    onShare = {
-                        FileUtils.shareFile(context, success.outputFile, FileUtils.mimeForFile(success.outputFile))
-                    },
-                    chainActions = if (onNavigateToTool != null) {
-                        listOf(
-                            ToolChainAction(
-                                label = stringResource(R.string.tool_images_to_pdf),
-                                icon = Icons.Default.PictureAsPdf,
-                                onClick = {
-                                    val uri = FileUtils.getContentUri(context, success.outputFile)
-                                    onNavigateToTool("images_to_pdf", uri)
-                                }
-                            ),
-                            ToolChainAction(
-                                label = stringResource(R.string.tool_image_shrink_short),
-                                icon = Icons.Default.Compress,
-                                onClick = {
-                                    val uri = FileUtils.getContentUri(context, success.outputFile)
-                                    onNavigateToTool("image_shrink", uri)
-                                }
+                // The crop preview fills most of the screen above the button, so the result lands
+                // below the fold; scroll it up so the scan doesn't look like it did nothing.
+                val resultView = remember { BringIntoViewRequester() }
+                var scrolledTo by rememberSaveable { mutableStateOf<String?>(null) }
+                LaunchedEffect(success.outputFile) {
+                    if (scrolledTo != success.outputFile.path) {
+                        resultView.bringIntoView()
+                        scrolledTo = success.outputFile.path
+                    }
+                }
+                Box(Modifier.bringIntoViewRequester(resultView)) {
+                    ResultCard(
+                        outputFile = success.outputFile,
+                        originalSize = fileSize,
+                        message = success.message,
+                        saveMimeType = FileUtils.mimeForFile(success.outputFile),
+                        saveName = remember(success.outputFile) { FileUtils.outputName(fileName, "scan", "_scanned", success.outputFile) },
+                        onShare = {
+                            FileUtils.shareFile(context, success.outputFile, FileUtils.mimeForFile(success.outputFile))
+                        },
+                        chainActions = if (onNavigateToTool != null) {
+                            listOf(
+                                ToolChainAction(
+                                    label = stringResource(R.string.tool_images_to_pdf),
+                                    icon = Icons.Default.PictureAsPdf,
+                                    onClick = {
+                                        val uri = FileUtils.getContentUri(context, success.outputFile)
+                                        onNavigateToTool("images_to_pdf", uri)
+                                    }
+                                ),
+                                ToolChainAction(
+                                    label = stringResource(R.string.tool_image_shrink_short),
+                                    icon = Icons.Default.Compress,
+                                    onClick = {
+                                        val uri = FileUtils.getContentUri(context, success.outputFile)
+                                        onNavigateToTool("image_shrink", uri)
+                                    }
+                                )
                             )
-                        )
-                    } else emptyList()
-                )
+                        } else emptyList()
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(24.dp))

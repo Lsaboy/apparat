@@ -249,3 +249,7 @@ the two L items after it add their strings in both languages.
   On the emulator a fast swipe ended 5.8 s short before and about 2 s short after (part of that is
   how adb injects swipes); slow drags land within touch slop. Playback, strip and lossless trim on
   cam_clip.mp4 rechecked.
+- **Scanner scrolls to its result:** the crop preview fills most of the screen, so after Scan Document
+  the result card landed below the fold and the run looked like it did nothing. It now scrolls the
+  card into view once per new result, the way Organize does. Checked with a recorded Grey scan of
+  scan-test-tilted-page.png (882 KB, −87%).
