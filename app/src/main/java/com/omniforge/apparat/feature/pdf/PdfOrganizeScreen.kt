@@ -12,6 +12,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -347,16 +350,28 @@ fun PdfOrganizeScreen(
 
                         if (processState is ProcessState.Success) {
                             val success = processState as ProcessState.Success
-                            ResultCard(
-                                outputFile = success.outputFile,
-                                originalSize = null, // dropped pages shrink it, which isn't a saving worth showing
-                                message = success.message,
-                                saveMimeType = FileUtils.mimeForFile(success.outputFile),
-                                saveName = remember(success.outputFile) { FileUtils.outputName(fileName, "document", "_organized", success.outputFile) },
-                                onShare = {
-                                    FileUtils.shareFile(context, success.outputFile, FileUtils.mimeForFile(success.outputFile))
+                            // The button sits above a long page grid, so a new result can land
+                            // below the fold; scroll it up so the run doesn't look like it did nothing.
+                            val resultView = remember { BringIntoViewRequester() }
+                            var scrolledTo by rememberSaveable { mutableStateOf<String?>(null) }
+                            LaunchedEffect(success.outputFile) {
+                                if (scrolledTo != success.outputFile.path) {
+                                    resultView.bringIntoView()
+                                    scrolledTo = success.outputFile.path
                                 }
-                            )
+                            }
+                            Box(Modifier.bringIntoViewRequester(resultView)) {
+                                ResultCard(
+                                    outputFile = success.outputFile,
+                                    originalSize = null, // dropped pages shrink it, which isn't a saving worth showing
+                                    message = success.message,
+                                    saveMimeType = FileUtils.mimeForFile(success.outputFile),
+                                    saveName = remember(success.outputFile) { FileUtils.outputName(fileName, "document", "_organized", success.outputFile) },
+                                    onShare = {
+                                        FileUtils.shareFile(context, success.outputFile, FileUtils.mimeForFile(success.outputFile))
+                                    }
+                                )
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(16.dp))
