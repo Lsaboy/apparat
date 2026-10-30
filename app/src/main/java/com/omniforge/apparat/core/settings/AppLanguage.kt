@@ -3,6 +3,7 @@ package com.omniforge.apparat.core.settings
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import java.util.Locale
@@ -27,8 +28,13 @@ object AppLanguage {
         } else {
             prefs(context).getString(KEY, SYSTEM).orEmpty()
         }
-        // "hi-IN" and the like count as their language.
-        return TAGS.firstOrNull { it.isNotEmpty() && tag.startsWith(it) } ?: SYSTEM
+        return offeredTag(tag)
+    }
+
+    /** The offered language a stored tag list ("hi-IN", "hi-IN,en") means, or [SYSTEM]. */
+    internal fun offeredTag(tags: String): String {
+        val language = tags.substringBefore(',').substringBefore('-').lowercase(Locale.ROOT)
+        return if (language in TAGS) language else SYSTEM
     }
 
     /**
@@ -48,7 +54,11 @@ object AppLanguage {
     fun wrap(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
         val tag = prefs(base).getString(KEY, SYSTEM).orEmpty()
-        if (tag == SYSTEM) return base
+        if (tag == SYSTEM) {
+            // Back to the phone's language: dates and numbers mustn't stay in the one chosen before.
+            Locale.setDefault(Resources.getSystem().configuration.locales[0])
+            return base
+        }
         val locale = Locale.forLanguageTag(tag)
         Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)
