@@ -590,6 +590,7 @@ private const val RECENT_COLLAPSED_COUNT = 3
 @Composable
 private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit, onShare: () -> Unit) {
     val file = result.file
+    val title = ALL_TOOLS.find { it.id == result.toolId }?.let { stringResource(it.title) } ?: result.toolTitle
     val ext = file.extension.uppercase().ifEmpty { stringResource(R.string.file_caps) }
     val icon = when (ext) {
         "PDF" -> Icons.Default.PictureAsPdf
@@ -613,7 +614,7 @@ private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit,
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = result.toolTitle,
+                text = title,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -635,7 +636,7 @@ private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit,
         IconButton(onClick = onShare) {
             Icon(
                 imageVector = Icons.Default.Share,
-                contentDescription = stringResource(R.string.home_share_result, result.toolTitle),
+                contentDescription = stringResource(R.string.home_share_result, title),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp)
             )

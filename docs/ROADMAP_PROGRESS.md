@@ -232,3 +232,8 @@ the two L items after it add their strings in both languages.
   word never matches the Devanagari titles, so the order stays as before there.
 - **Shrink Photo naming:** Home called it "Shrink Photo" and its screen "Shrink Image". Both now say
   Shrink Photo, matching Batch Photo Shrink and Portal Photo Maker. Hindi already used one name.
+- **Recent results follow the language:** entries now store the tool id next to the title and Home
+  looks the title up, so a result made in Hindi reads "Compress PDF" after switching to English (and
+  the other way). The stored title is only used for an id no tool has any more. Entries saved in the
+  old three-field format are dropped once, which is fine before release. Checked on the emulator:
+  Compress PDF on heavy.pdf in Hindi, then the app locale set to English.

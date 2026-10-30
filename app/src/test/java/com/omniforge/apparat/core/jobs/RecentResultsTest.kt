@@ -9,7 +9,7 @@ class RecentResultsTest {
         RecentResults.ago(at, now, "just now", { "$it min ago" }, { "$it h ago" })
 
 
-    private fun result(path: String, at: Long = 0L, title: String = "Compress PDF") = RecentResult(path, title, at)
+    private fun result(path: String, at: Long = 0L, title: String = "Compress PDF") = RecentResult(path, "pdf_shrink", title, at)
 
     @Test
     fun `newest goes first and the same file is not listed twice`() {
@@ -41,6 +41,7 @@ class RecentResultsTest {
         val decoded = RecentResults.decode(RecentResults.encode(list) + "\ngarbage\n\t\t")
         assertEquals(listOf("/x/out.pdf", "/y/clip.mp4"), decoded.map { it.path })
         assertEquals("Trim Video", decoded[1].toolTitle)
+        assertEquals("pdf_shrink", decoded[1].toolId)
         assertEquals(emptyList<RecentResult>(), RecentResults.decode(""))
     }
 

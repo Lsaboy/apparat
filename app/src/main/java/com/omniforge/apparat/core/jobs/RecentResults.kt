@@ -5,8 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import com.omniforge.apparat.core.model.ProcessState
 import java.io.File
 
-/** One finished output, newest first in [RecentResults.items]. */
-data class RecentResult(val path: String, val toolTitle: String, val at: Long) {
+/**
+ * One finished output, newest first in [RecentResults.items]. [toolId] picks the title in the current
+ * language; [toolTitle] is the title when it was made, for an id no tool has any more.
+ */
+data class RecentResult(val path: String, val toolId: String, val toolTitle: String, val at: Long) {
     val file: File get() = File(path)
 }
 
@@ -44,7 +47,7 @@ object RecentResults {
     internal fun record(key: String, toolTitle: String, state: ProcessState?) {
         if (key !in recordedKeys) return
         val success = state as? ProcessState.Success ?: return
-        val entry = RecentResult(success.outputFile.absolutePath, toolTitle, System.currentTimeMillis())
+        val entry = RecentResult(success.outputFile.absolutePath, key, toolTitle, System.currentTimeMillis())
         save(add(items.value, entry))
     }
 
@@ -70,18 +73,17 @@ object RecentResults {
     fun prune(list: List<RecentResult>, now: Long, exists: (String) -> Boolean): List<RecentResult> =
         list.filter { now - it.at < MAX_AGE_MS && exists(it.path) }
 
-    // One entry per line: time, path, title separated by tabs (none of them contains a tab or newline).
+    // One entry per line: time, path, tool id, title separated by tabs (none of them contains a tab or newline).
     fun encode(list: List<RecentResult>): String =
-        list.joinToString("\n") { "${it.at}\t${it.path}\t${it.toolTitle.replace('\t', ' ').replace('\n', ' ')}" }
+        list.joinToString("\n") { "${it.at}\t${it.path}\t${it.toolId}\t${it.toolTitle.replace('\t', ' ').replace('\n', ' ')}" }
 
     fun decode(text: String): List<RecentResult> = text.lineSequence().mapNotNull { line ->
-        val parts = line.split('\t', limit = 3)
+        val parts = line.split('\t', limit = 4)
         val at = parts.getOrNull(0)?.toLongOrNull() ?: return@mapNotNull null
-        if (parts.size < 3 || parts[1].isEmpty()) return@mapNotNull null
-        RecentResult(parts[1], parts[2], at)
+        if (parts.size < 4 || parts[1].isEmpty()) return@mapNotNull null
+        RecentResult(parts[1], parts[2], parts[3], at)
     }.toList()
 
-    /** "just now", "5 min ago", "3 h ago". */
     /** [justNow], [minutes] or [hours] since [at], in whatever words the caller passes. */
     fun ago(at: Long, now: Long, justNow: String, minutes: (Long) -> String, hours: (Long) -> String): String {
         val m = (now - at).coerceAtLeast(0L) / 60_000L
