@@ -39,7 +39,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 12 | Video trim with preview | 7.8 | M | done |
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | done |
 | 14 | Sign a PDF | 7.10 | M | done |
-| 15 | Instrumented smoke tests | 7.10 | M | todo |
+| 15 | Instrumented smoke tests | 7.10 | M | done |
 | 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | todo |
 | 17 | Organize PDF pages | 7.4 | L | todo |
 | 18 | Document scanner upgrade | 7.7 | L | todo |
@@ -174,3 +174,10 @@ the two L items after it add their strings in both languages.
   Bravo.pdf signed on all 3 pages with the date; Rotated.pdf page 2 upright; Charlie_locked.pdf
   opened with its password and saved unencrypted; a gradient photo refused; a grey-paper signature
   photo cleaned to clear ink; removal returns to the empty state.
+- **15 Instrumented smoke tests:** `app/src/androidTest`. Every tool screen opens from its deep link
+  and shows its title (27 routes, and the route list is checked against the home screen's tools);
+  home search finds and opens Merge; the PDF and photo engines run on real files: merge then split,
+  protect then unlock (wrong password noticed), sign every page, compress a scanned PDF, shrink a
+  photo under 50 KB. 34 tests, all passing on the Pixel 7 API 34 emulator. They need a device, so
+  CI doesn't run them: `./gradlew :app:connectedDebugAndroidTest` (it uninstalls the debug app
+  afterwards).

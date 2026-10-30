@@ -155,6 +155,11 @@ dependencies {
 
     testImplementation(libs.junit)
 
+    // Smoke tests on a device: ./gradlew :app:connectedDebugAndroidTest
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.junit)
+
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
