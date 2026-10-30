@@ -243,3 +243,9 @@ the two L items after it add their strings in both languages.
 - **Ink chips show the ink:** in the signature pad the picked chip fills with the PDF accent red,
   so "Blue" looked red. Each chip now carries a small swatch of its ink colour. Checked on the
   emulator with both inks picked.
+- **Trim slider keeps up with the finger:** the handles were fed back the fields' tenth-of-a-second
+  values on every move, so a quick drag stopped seconds short of where the finger let go. The slider
+  now keeps its own unrounded position and only takes the fields' value when someone types in them.
+  On the emulator a fast swipe ended 5.8 s short before and about 2 s short after (part of that is
+  how adb injects swipes); slow drags land within touch slop. Playback, strip and lossless trim on
+  cam_clip.mp4 rechecked.

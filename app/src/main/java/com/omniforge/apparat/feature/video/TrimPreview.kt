@@ -204,9 +204,20 @@ fun TrimPreview(
         )
 
         val trimRangeDescription = stringResource(R.string.trim_range_desc)
+        // The slider keeps its own unrounded position. Fed back the fields' tenth-of-a-second values
+        // on every move, a quick drag stopped well short of the finger.
+        var sliderRange by remember(totalSec) { mutableStateOf(range) }
+        LaunchedEffect(range) {
+            if (kotlin.math.abs(sliderRange.start - range.start) > 0.051f ||
+                kotlin.math.abs(sliderRange.endInclusive - range.endInclusive) > 0.051f
+            ) sliderRange = range
+        }
         RangeSlider(
-            value = range,
-            onValueChange = onRangeChange,
+            value = sliderRange,
+            onValueChange = {
+                sliderRange = it
+                onRangeChange(it)
+            },
             valueRange = 0f..totalSec,
             colors = SliderDefaults.colors(
                 thumbColor = accentColor,
