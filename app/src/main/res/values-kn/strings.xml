@@ -1,0 +1,926 @@
+<resources>
+
+    <!-- core/model/ToolModels.kt -->
+    <string name="category_pdf">PDF ಪರಿಕರಗಳು</string>
+    <string name="category_pdf_short">PDF</string>
+    <string name="category_video">ವೀಡಿಯೊ &amp; ಆಡಿಯೊ</string>
+    <string name="category_video_short">ವೀಡಿಯೊ</string>
+    <string name="category_image">ಫೋಟೋ &amp; ಚಿತ್ರ</string>
+    <string name="category_image_short">ಫೋಟೋ</string>
+    <string name="category_utilities">ತ್ವರಿತ ಉಪಯುಕ್ತತೆಗಳು</string>
+    <string name="category_utilities_short">ತ್ವರಿತ</string>
+    <string name="tool_pdf_unlock_short">PDF ಅನ್‌ಲಾಕ್</string>
+    <string name="tool_pdf_unlock">PDF ಪಾಸ್‌ವರ್ಡ್ ತೆಗೆಯಿರಿ</string>
+    <string name="tool_pdf_unlock_desc">ನೀವು ತೆರೆಯಬಹುದಾದ PDF ನಿಂದ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಮುದ್ರಣ/ನಕಲು ನಿರ್ಬಂಧಗಳನ್ನು ತೆಗೆಯಿರಿ.</string>
+    <string name="tool_pdf_protect_short">PDF ರಕ್ಷಿಸಿ</string>
+    <string name="tool_pdf_protect">ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ PDF ರಕ್ಷಿಸಿ</string>
+    <string name="tool_pdf_protect_desc">ಪಾಸ್‌ವರ್ಡ್ ಗೊತ್ತಿರುವವರು ಮಾತ್ರ ತೆರೆಯುವಂತೆ PDF ಗೆ ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ. ಬೇಕಿದ್ದರೆ ಮುದ್ರಣ ಅಥವಾ ನಕಲನ್ನು ತಡೆಯಿರಿ.</string>
+    <string name="tool_pdf_stamp_short">PDF ಮುದ್ರೆ</string>
+    <string name="tool_pdf_stamp">ಪುಟ ಸಂಖ್ಯೆಗಳು &amp; ವಾಟರ್‌ಮಾರ್ಕ್</string>
+    <string name="tool_pdf_stamp_desc">PDF ಪುಟಗಳಿಗೆ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ CONFIDENTIAL, DRAFT ನಂತಹ ಪದವನ್ನು ಪ್ರತಿ ಪುಟದ ಮೇಲೆ ಮುದ್ರಿಸಿ.</string>
+    <string name="tool_pdf_sign">PDF ಸಹಿ</string>
+    <string name="tool_pdf_sign_desc">PDF ಮೇಲೆ ನಿಮ್ಮ ಸಹಿ ಹಾಕಿ. ಒಮ್ಮೆ ಬೆರಳಿನಿಂದ ಬರೆಯಿರಿ ಅಥವಾ ಫೋಟೋ ಬಳಸಿ, ನಂತರ ಸರಿಯಾದ ಜಾಗಕ್ಕೆ ಎಳೆಯಿರಿ.</string>
+    <string name="tool_pdf_organize_short">PDF ಜೋಡಣೆ</string>
+    <string name="tool_pdf_organize">PDF ಪುಟಗಳನ್ನು ಜೋಡಿಸಿ</string>
+    <string name="tool_pdf_organize_desc">PDF ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿ, ಕ್ರಮ ಬದಲಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ. ಪ್ರತಿ ಪುಟವನ್ನು ನೋಡಿ, ಅಡ್ಡವಾಗಿ ಅಥವಾ ತಪ್ಪು ಕ್ರಮದಲ್ಲಿ ಬಂದ ಸ್ಕ್ಯಾನ್‌ಗಳನ್ನು ಸರಿಪಡಿಸಿ.</string>
+    <string name="tool_pdf_shrink">PDF ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_pdf_shrink_desc">ಒಳಗಿನ ಫೋಟೋಗಳು ಮತ್ತು ಸ್ಕ್ಯಾನ್‌ಗಳನ್ನು ಮರು-ಉಳಿಸಿ PDF ಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ.</string>
+    <string name="tool_pdf_split">PDF ವಿಭಜನೆ</string>
+    <string name="tool_pdf_split_desc">ನಿಮ್ಮ ಶ್ರೇಣಿಗಳು (ಉದಾ. 1-3, 4-6) ಅಥವಾ ಪುಟಗಳ ಅಂತರದ ಪ್ರಕಾರ ಅನೇಕ PDF ಗಳಾಗಿ ವಿಭಜಿಸಿ.</string>
+    <string name="tool_pdf_merge">PDF ಜೋಡಿಸಿ</string>
+    <string name="tool_pdf_merge_desc">ಅನೇಕ PDF ಗಳನ್ನು ನೀವು ಆರಿಸಿದ ಕ್ರಮದಲ್ಲಿ ಒಂದಾಗಿಸಿ. ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತ ಫೈಲ್‌ಗಳೂ ಸರಿ.</string>
+    <string name="tool_pdf_to_images">PDF ನಿಂದ ಚಿತ್ರಗಳು</string>
+    <string name="tool_pdf_to_images_desc">PDF ಪುಟಗಳನ್ನು JPEG ಅಥವಾ PNG ಚಿತ್ರಗಳಾಗಿ ಉಳಿಸಿ: ಎಲ್ಲಾ ಪುಟಗಳು ಅಥವಾ ಒಂದು ಶ್ರೇಣಿ, 150 ಅಥವಾ 300 DPI ಯಲ್ಲಿ.</string>
+    <string name="tool_video_shrink_short">ವೀಡಿಯೊ ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_video_shrink">ವೀಡಿಯೊ ಕುಗ್ಗಿಸುವಿಕೆ</string>
+    <string name="tool_video_shrink_desc">Discord, WhatsApp, ಇಮೇಲ್ ಅಥವಾ ನಿಮ್ಮ ರೆಸಲ್ಯೂಶನ್‌ಗಾಗಿ ವೀಡಿಯೊಗಳನ್ನು ಕುಗ್ಗಿಸಿ.</string>
+    <string name="tool_video_trim_short">ವೀಡಿಯೊ ಕತ್ತರಿಸಿ</string>
+    <string name="tool_video_trim">ಕತ್ತರಿಸಿ &amp; ಮ್ಯೂಟ್</string>
+    <string name="tool_video_trim_desc">ವೀಡಿಯೊವನ್ನು ಮರು-ಎನ್‌ಕೋಡ್ ಮಾಡದೆ ಕ್ಲಿಪ್ ಕತ್ತರಿಸಿ ಅಥವಾ ಧ್ವನಿ ತೆಗೆಯಿರಿ.</string>
+    <string name="tool_video_caption_short">ಉಪಶೀರ್ಷಿಕೆಗಳು</string>
+    <string name="tool_video_caption">ಉಪಶೀರ್ಷಿಕೆ &amp; ಕ್ಯಾಪ್ಷನ್ ಅಳವಡಿಕೆ</string>
+    <string name="tool_video_caption_desc">.srt ಅಥವಾ .vtt ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ವೀಡಿಯೊದಲ್ಲಿ ಶಾಶ್ವತವಾಗಿ ಅಳವಡಿಸಿ, ಅಕ್ಷರ ಗಾತ್ರ ಹೊಂದಿಸಬಹುದು.</string>
+    <string name="tool_video_to_gif">ವೀಡಿಯೊದಿಂದ GIF</string>
+    <string name="tool_video_to_gif_desc">ಚಿಕ್ಕ ವೀಡಿಯೊ ಕ್ಲಿಪ್ ಅನ್ನು ಅನಿಮೇಟೆಡ್ GIF ಮಾಡಿ.</string>
+    <string name="tool_video_convert_short">MP4 ಗೆ</string>
+    <string name="tool_video_convert">MP4 ಗೆ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="tool_video_convert_desc">MKV, WEBM, MOV ಅಥವಾ 3GP ವೀಡಿಯೊಗಳನ್ನು ಎಲ್ಲೆಡೆ ಪ್ಲೇ ಆಗುವ MP4 ಆಗಿ ಪರಿವರ್ತಿಸಿ.</string>
+    <string name="tool_audio_extract_short">ಆಡಿಯೊ ಪಡೆಯಿರಿ</string>
+    <string name="tool_audio_extract">ವೀಡಿಯೊದಿಂದ ಆಡಿಯೊ ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="tool_audio_extract_desc">ವೀಡಿಯೊದ ಧ್ವನಿಯನ್ನು M4A (ಚಿಕ್ಕದು) ಅಥವಾ WAV (ಕುಗ್ಗಿಸದ) ಆಗಿ ಉಳಿಸಿ.</string>
+    <string name="tool_images_to_pdf">ಫೋಟೋಗಳಿಂದ PDF</string>
+    <string name="tool_images_to_pdf_desc">ಫೋಟೋಗಳನ್ನು ನೀವು ಆರಿಸಿದ ಕ್ರಮದಲ್ಲಿ ಒಂದೇ A4 PDF ಆಗಿ ಜೋಡಿಸಿ.</string>
+    <string name="tool_image_shrink_short">ಫೋಟೋ ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_image_shrink">ಫೋಟೋ ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_image_shrink_desc">ಫೋಟೋವನ್ನು ಗಾತ್ರ ಮಿತಿಯೊಳಗೆ ಕುಗ್ಗಿಸಿ (ಉದಾ. ಪೋರ್ಟಲ್‌ಗಳಿಗೆ 50 KB), ಅಥವಾ ಗುಣಮಟ್ಟ ಮತ್ತು ರೆಸಲ್ಯೂಶನ್ ನೀವೇ ಹೊಂದಿಸಿ.</string>
+    <string name="tool_image_batch_shrink_short">ಒಟ್ಟಿಗೆ ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_image_batch_shrink">ಹಲವು ಫೋಟೋಗಳನ್ನು ಒಟ್ಟಿಗೆ ಕುಗ್ಗಿಸಿ</string>
+    <string name="tool_image_batch_shrink_desc">ಹಲವು ಫೋಟೋಗಳನ್ನು ಒಂದೇ ಗಾತ್ರ ಮಿತಿಯೊಳಗೆ ಒಮ್ಮೆಲೇ ಕುಗ್ಗಿಸಿ, ಉದಾ. ಪೋರ್ಟಲ್ ಫಾರ್ಮ್ ಕೇಳುವ ಎಲ್ಲಾ ದಾಖಲೆಗಳು.</string>
+    <string name="tool_portal_photo_short">ಪೋರ್ಟಲ್ ಫೋಟೋ</string>
+    <string name="tool_portal_photo">ಪೋರ್ಟಲ್ ಫೋಟೋ ಮೇಕರ್</string>
+    <string name="tool_portal_photo_desc">ಪರೀಕ್ಷೆ ಅಥವಾ KYC ಪೋರ್ಟಲ್ ಕೇಳುವ ನಿಖರ ಪಿಕ್ಸೆಲ್ ಗಾತ್ರ ಮತ್ತು KB ಶ್ರೇಣಿಗೆ ಫೋಟೋ ಅಥವಾ ಸಹಿಯನ್ನು ಕ್ರಾಪ್ ಮಾಡಿ.</string>
+    <string name="tool_document_scan_short">ಸ್ಕ್ಯಾನ್</string>
+    <string name="tool_document_scan">ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನರ್</string>
+    <string name="tool_document_scan_desc">ಕ್ಯಾಮೆರಾ ಅಥವಾ ಫೋಟೋದಿಂದ ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ: ಪುಟಕ್ಕೆ ಕ್ರಾಪ್ ಮಾಡಿ, ನೇರಗೊಳಿಸಿ, ನೆರಳು ತೆಗೆಯಿರಿ.</string>
+    <string name="tool_palette_extractor_short">ಪ್ಯಾಲೆಟ್</string>
+    <string name="tool_palette_extractor">ಪ್ಯಾಲೆಟ್ &amp; ಬಣ್ಣ ಹೊರತೆಗೆಯುವಿಕೆ</string>
+    <string name="tool_palette_extractor_desc">ಫೋಟೋಗಳಿಂದ ಮುಖ್ಯ ಬಣ್ಣಗಳು ಮತ್ತು HEX ಕೋಡ್‌ಗಳನ್ನು ನೇರವಾಗಿ ಪಡೆಯಿರಿ.</string>
+    <string name="tool_image_convert_short">ಫೋಟೋ ಪರಿವರ್ತನೆ</string>
+    <string name="tool_image_convert">ಚಿತ್ರ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="tool_image_convert_desc">ಫೋಟೋಗಳನ್ನು JPEG, PNG, WEBP ನಡುವೆ ಪರಿವರ್ತಿಸಿ, ನಿಮ್ಮ ಫೋನ್ ಬೆಂಬಲಿಸಿದರೆ HEIC ಕೂಡ. AVIF ಮತ್ತು HEIC ಫೋಟೋಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="tool_exif_strip_short">EXIF ತೆಗೆಯಿರಿ</string>
+    <string name="tool_exif_strip">EXIF ಮೆಟಾಡೇಟಾ ತೆಗೆಯುವಿಕೆ</string>
+    <string name="tool_exif_strip_desc">ಗುಪ್ತ ಕ್ಯಾಮೆರಾ/GPS ಮಾಹಿತಿಯನ್ನು ನೋಡಿ, ಹಂಚಿಕೊಳ್ಳುವ ಮೊದಲು ಸ್ಥಳ &amp; ಮೆಟಾಡೇಟಾ ಎಲ್ಲವನ್ನೂ ತೆಗೆಯಿರಿ.</string>
+    <string name="tool_qr_studio_short">QR ಕೋಡ್</string>
+    <string name="tool_qr_studio">QR ಕೋಡ್ ಸ್ಟುಡಿಯೋ</string>
+    <string name="tool_qr_studio_desc">Wi-Fi, URL, UPI ಮತ್ತು ಪಠ್ಯಕ್ಕಾಗಿ ಉತ್ತಮ ಗುಣಮಟ್ಟದ QR ಕೋಡ್‌ಗಳನ್ನು ರಚಿಸಿ.</string>
+    <string name="tool_hash_verifier_short">ಚೆಕ್‌ಸಮ್</string>
+    <string name="tool_hash_verifier">ಚೆಕ್‌ಸಮ್ &amp; ಹ್ಯಾಶ್ ಪರಿಶೀಲನೆ</string>
+    <string name="tool_hash_verifier_desc">ಫೈಲ್ ಅಥವಾ ಪಠ್ಯಕ್ಕೆ MD5, SHA-1, SHA-256, SHA-512 ಲೆಕ್ಕ ಮಾಡಿ, ನಿರೀಕ್ಷಿತ ಹ್ಯಾಶ್‌ನೊಂದಿಗೆ ಹೋಲಿಸಿ.</string>
+    <string name="tool_json_tool_short">JSON</string>
+    <string name="tool_json_tool">JSON ಫಾರ್ಮ್ಯಾಟರ್ &amp; ವ್ಯಾಲಿಡೇಟರ್</string>
+    <string name="tool_json_tool_desc">ಯಾವುದೇ ಮೌಲ್ಯ ಬದಲಿಸದೆ JSON ಅನ್ನು ಅಂದಗೊಳಿಸಿ, ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಿ.</string>
+    <string name="tool_base64_studio_short">Base64</string>
+    <string name="tool_base64_studio">Base64 ಸ್ಟುಡಿಯೋ</string>
+    <string name="tool_base64_studio_desc">Base64 ಎನ್‌ಕೋಡ್ ಅಥವಾ ಡೀಕೋಡ್ ಮಾಡಿ; ಡೀಕೋಡ್ ಮಾಡಿದ PDF ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಫೈಲ್ ಆಗಿ ಉಳಿಸಬಹುದು.</string>
+    <string name="badge_multi_split">ಬಹು-ವಿಭಜನೆ</string>
+    <string name="badge_fast">ವೇಗ</string>
+    <string name="badge_scan">ಸ್ಕ್ಯಾನ್</string>
+    <string name="badge_palette">ಪ್ಯಾಲೆಟ್</string>
+    <string name="badge_privacy">ಗೌಪ್ಯತೆ</string>
+    <string name="badge_sha256">SHA-256</string>
+
+    <!-- feature/home/HomeScreen.kt -->
+    <string name="home_tab_all">ಎಲ್ಲಾ</string>
+    <string name="home_tab_pdf">PDF</string>
+    <string name="home_tab_video">ವೀಡಿಯೊ</string>
+    <string name="home_tab_photo">ಫೋಟೋ</string>
+    <string name="home_tab_utility">ಉಪಯುಕ್ತತೆ</string>
+    <string name="home_model_line">Model 69 // %1$d ಪರಿಕರಗಳು</string>
+    <string name="home_toggle_view">ಗ್ರಿಡ್ ಅಥವಾ ಪಟ್ಟಿ ನೋಟ ಬದಲಿಸಿ</string>
+    <string name="home_settings">ಕಸ್ಟಮೈಸೇಶನ್ &amp; ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="home_search_hint">&gt; ಪರಿಕರ ಅಥವಾ ಫಾರ್ಮ್ಯಾಟ್ ಹುಡುಕಿ...</string>
+    <string name="clear">ಅಳಿಸಿ</string>
+    <string name="home_incoming_file">ಬಂದ ಫೈಲ್: %1$s</string>
+    <string name="home_pick_tool">ಪ್ರಕ್ರಿಯೆಗೆ ಪರಿಕರ ಆರಿಸಿ:</string>
+    <string name="home_dismiss_shared">ಹಂಚಿಕೊಂಡ ಫೈಲ್ ಬಿಡಿ</string>
+    <string name="home_quick_shortcuts">ತ್ವರಿತ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು</string>
+    <string name="home_search_results">ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು (%1$d)</string>
+    <string name="home_category_count">%1$s (%2$d)</string>
+    <string name="home_all_tools">ಎಲ್ಲಾ ಪರಿಕರಗಳು (%1$d)</string>
+    <string name="home_grid">ಗ್ರಿಡ್</string>
+    <string name="home_list">ಪಟ್ಟಿ</string>
+    <string name="home_recent_results">ಇತ್ತೀಚಿನ ಫಲಿತಾಂಶಗಳು</string>
+    <string name="home_clear_caps">ಅಳಿಸಿ</string>
+    <string name="home_show_fewer">ಕಡಿಮೆ ತೋರಿಸಿ</string>
+    <string name="home_show_all">ಎಲ್ಲಾ ತೋರಿಸಿ (%1$d)</string>
+    <string name="ago_just_now">ಈಗಷ್ಟೇ</string>
+    <string name="ago_minutes">%1$d ನಿಮಿಷದ ಹಿಂದೆ</string>
+    <string name="ago_hours">%1$d ಗಂಟೆ ಹಿಂದೆ</string>
+    <string name="home_share_result">%1$s ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="file_caps">ಫೈಲ್</string>
+
+    <!-- core/settings/AppSettings.kt -->
+    <string name="theme_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
+    <string name="theme_light">Classic Ivory</string>
+    <string name="theme_dark">Atelier Charcoal</string>
+    <string name="save_new_copy">ಹೊಸ ಪ್ರತಿ ಮಾಡಿ</string>
+    <string name="save_new_copy_desc">ಮೂಲವನ್ನು ಇಟ್ಟು ಫಲಿತಾಂಶವನ್ನು ಹೊಸ ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ</string>
+    <string name="save_overwrite">ಮೂಲವನ್ನೇ ಬದಲಿಸಿ</string>
+    <string name="save_overwrite_desc">ಫಾರ್ಮ್ಯಾಟ್ ಹೊಂದಿದರೆ ಮೂಲ ಫೈಲ್ ಅನ್ನು ಅಲ್ಲೇ ಬದಲಿಸಿ</string>
+    <string name="accent_orange">ಬ್ರೌನ್ ಕಿತ್ತಳೆ</string>
+    <string name="accent_slate">ಟೆಕ್ನಿಕಲ್ ಸ್ಲೇಟ್</string>
+    <string name="accent_blue">ಕೋಬಾಲ್ಟ್ ನೀಲಿ</string>
+    <string name="accent_green">ಇನ್‌ಸ್ಟ್ರುಮೆಂಟ್ ಹಸಿರು</string>
+    <string name="accent_amber">ಆಂಬರ್ ಸೂಚಕ</string>
+    <string name="accent_red">ಸಿಗ್ನಲ್ ಕೆಂಪು</string>
+
+    <!-- feature/settings/CustomizationScreen.kt -->
+    <string name="settings_folder_unusable">Apparat ಆ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗದು. ಬೇರೊಂದನ್ನು ಆರಿಸಿ.</string>
+    <string name="settings_folder_in_downloads">Downloads ನಲ್ಲಿನ ಫೋಲ್ಡರ್</string>
+    <string name="settings_folder_name">ಫೋಲ್ಡರ್ ಹೆಸರು</string>
+    <string name="settings_files_saved_to">ಫೈಲ್‌ಗಳು Downloads/%1$s ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ</string>
+    <string name="save">ಉಳಿಸಿ</string>
+    <string name="cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="settings_title">APPARAT // ಕಾನ್ಫಿಗರೇಶನ್</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="settings_group_theme">01 // ಥೀಮ್ &amp; ನೋಟ</string>
+    <string name="settings_appearance">ನೋಟ</string>
+    <string name="settings_theme_system">ಸಿಸ್ಟಮ್</string>
+    <string name="settings_theme_light">ತಿಳಿ</string>
+    <string name="settings_theme_dark">ಗಾಢ</string>
+    <string name="settings_theme_system_desc">ಸಿಸ್ಟಮ್ ನೋಟವನ್ನು ತಾನಾಗಿ ಅನುಸರಿಸುತ್ತಿದೆ.</string>
+    <string name="settings_theme_light_desc">Classic Ivory ಮೋಡ್ ಸ್ಥಿರ. ಹಗಲಿನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಓದಬಹುದು.</string>
+    <string name="settings_theme_dark_desc">Atelier Charcoal ಮೋಡ್ ಸ್ಥಿರ. ಕಡಿಮೆ ಹೊಳಪಿನ ಸ್ಟುಡಿಯೋ ಫಿನಿಶ್.</string>
+    <string name="settings_accent">ಆಕ್ಸೆಂಟ್ ಬಣ್ಣ</string>
+    <string name="settings_accent_desc">%1$s: ಹೋಮ್, ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಉಳಿಸುವ ಬಟನ್‌ಗಳು ಮತ್ತು ಡೈಲಾಗ್‌ಗಳಿಗೆ ಬಳಕೆ. ಗುರುತಿಸಲು ಸುಲಭವಾಗುವಂತೆ ಪ್ರತಿ ಪರಿಕರ ತನ್ನ ವರ್ಗದ ಬಣ್ಣ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ (ಕೆಂಪು PDF, ನೀಲಿ ವೀಡಿಯೊ, ಹಸಿರು ಫೋಟೋ, ಆಂಬರ್ ಉಪಯುಕ್ತತೆಗಳು).</string>
+    <string name="settings_launcher_icon">ಲಾಂಚರ್ ಐಕಾನ್ // BENTO CALIPER</string>
+    <string name="settings_icon_set">ಲಾಂಚರ್ ಐಕಾನ್ %1$s ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</string>
+    <string name="settings_icon_desc">Bento Caliper Matrix, Apparat ನ 4 ಪರಿಕರ ವಿಭಾಗಗಳನ್ನು (ಡಾಕ್ಸ್, ವೀಡಿಯೊ, ಗ್ರಾಫಿಕ್ಸ್, ಉಪಯುಕ್ತತೆ) ಸೂಚಿಸುತ್ತದೆ. Android 13+ ಡೈನಾಮಿಕ್ ಥೀಮ್ ಐಕಾನ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.</string>
+    <string name="settings_group_output">02 // ಔಟ್‌ಪುಟ್ &amp; ಸಂಗ್ರಹಣೆ</string>
+    <string name="settings_save_files_to">ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="settings_folder_gone">ನೀವು ಆರಿಸಿದ ಫೋಲ್ಡರ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ (ಸರಿಸಲಾಗಿದೆ, ಅಳಿಸಲಾಗಿದೆ ಅಥವಾ ಅನುಮತಿ ತೆಗೆಯಲಾಗಿದೆ). ಬೇರೊಂದು ಆರಿಸುವವರೆಗೆ ಫೈಲ್‌ಗಳು Downloads/%1$s ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="settings_folder_picked">ನೀವು ಆರಿಸಿದ ಫೋಲ್ಡರ್. ಅದನ್ನು ತೆಗೆದರೆ ಅಥವಾ ಅನುಮತಿ ಹಿಂಪಡೆದರೆ ಫೈಲ್‌ಗಳು Downloads/%1$s ಗೆ ಹೋಗುತ್ತವೆ.</string>
+    <string name="settings_folder_default">ಪ್ರತಿ ಪರಿಕರ ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಇಲ್ಲಿ ಉಳಿಸುತ್ತದೆ. ಒಮ್ಮೆ ಮಾತ್ರ ಬೇರೆ ಜಾಗ ಆರಿಸಲು ಫಲಿತಾಂಶದಲ್ಲಿ \"ಹೀಗೆ ಉಳಿಸಿ…\" ಬಳಸಿ.</string>
+    <string name="settings_rename_folder">ಫೋಲ್ಡರ್ ಮರುಹೆಸರಿಸಿ</string>
+    <string name="settings_use_downloads">Downloads ಬಳಸಿ</string>
+    <string name="settings_choose_folder">ಫೋಲ್ಡರ್ ಆರಿಸಿ…</string>
+    <string name="settings_original_mode">ಪರಿಕರ ಮೂಲವನ್ನು ಬದಲಿಸಬಹುದಾದಾಗ</string>
+    <string name="settings_group_philosophy">03 // ತತ್ವ</string>
+    <string name="settings_philosophy">ಕಡಿಮೆ, ಆದರೆ ಉತ್ತಮ. Apparat ಅನ್ನು Dieter Rams ಅವರ ಕಾರ್ಯಪ್ರಧಾನ ತತ್ವಗಳಂತೆ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ: ಪ್ರಾಮಾಣಿಕ, ಅಡಚಣೆಯಿಲ್ಲದ, ಸುಂದರ, ಮತ್ತು ಅಗತ್ಯವಿರುವಷ್ಟು ಮಾತ್ರ.</string>
+    <string name="settings_group_shortcuts">04 // ತ್ವರಿತ ಕ್ರಿಯೆಗಳು &amp; ಲಾಂಚರ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು</string>
+    <string name="settings_shortcuts_desc">ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಮತ್ತು ಲಾಂಚರ್‌ನ ದೀರ್ಘ-ಒತ್ತು ಮೆನುವಿನಲ್ಲಿ ಪಿನ್ ಮಾಡಿದ ತ್ವರಿತ ಕ್ರಿಯೆಗಳಾಗಿ ಯಾವ ಪರಿಕರಗಳು ಕಾಣಬೇಕೆಂದು ಆರಿಸಿ (4 ರವರೆಗೆ):</string>
+    <string name="settings_chosen_count">4 ರಲ್ಲಿ %1$d ಆಯ್ಕೆ</string>
+    <string name="settings_group_crash">05 // ಕ್ರ್ಯಾಶ್ ಲಾಗ್</string>
+    <string name="settings_no_crashes">ಯಾವುದೇ ಕ್ರ್ಯಾಶ್ ದಾಖಲಾಗಿಲ್ಲ.</string>
+    <string name="settings_crash_one">1 ಕ್ರ್ಯಾಶ್ ದಾಖಲಾಗಿದೆ. ಕೊನೆಯದು: %1$s.</string>
+    <string name="settings_crash_many">%1$d ಕ್ರ್ಯಾಶ್‌ಗಳು ದಾಖಲಾಗಿವೆ. ಕೊನೆಯದು: %2$s.</string>
+    <string name="settings_crash_desc">Apparat ತಾನಾಗಿ ಮುಚ್ಚಿದರೆ, ದೋಷ ಇಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. ನೀವು ಹಂಚಿಕೊಳ್ಳದಿದ್ದರೆ ಏನೂ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="settings_share_crash">ಕ್ರ್ಯಾಶ್ ಲಾಗ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+
+    <!-- core/ui/CommonComponents.kt -->
+    <string name="select_appearance">ನೋಟ ಆರಿಸಿ</string>
+    <string name="appearance_light_desc">ಮ್ಯಾಟ್ ಬೆಚ್ಚನೆಯ ಐವರಿ • ಹೆಚ್ಚು ಸ್ಪಷ್ಟ</string>
+    <string name="appearance_dark_desc">ನಿಖರ ಚಾರ್ಕೋಲ್ • ಕಡಿಮೆ ಹೊಳಪು</string>
+    <string name="appearance_system_desc">ಸಿಸ್ಟಮ್ ನೋಟಕ್ಕೆ ಹೊಂದಿಸಿ</string>
+    <string name="confirm_selection">ಆಯ್ಕೆ ಖಚಿತಪಡಿಸಿ</string>
+    <string name="leave_title">ಇನ್ನೂ ನಡೆಯುತ್ತಿದೆ</string>
+    <string name="leave_notify_on">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮುಂದುವರಿಸಬೇಕೇ? ಮುಗಿದಾಗ ಅಧಿಸೂಚನೆ ಬರುತ್ತದೆ, ನೀವು ಹಿಂದಿರುಗಿದಾಗ ಫಲಿತಾಂಶ ಇಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="leave_notify_off">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮುಂದುವರಿಸಬೇಕೇ? Apparat ಗೆ ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ, ಹಾಗಾಗಿ ಮುಗಿದಾಗ ನಿಮಗೆ ತಿಳಿಯುವುದಿಲ್ಲ. ಫಲಿತಾಂಶ ನೋಡಲು ಈ ಪರಿಕರಕ್ಕೆ ಹಿಂದಿರುಗಿ.</string>
+    <string name="keep_running">ಮುಂದುವರಿಸಿ</string>
+    <string name="stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="tap_to_choose">ಫೈಲ್ ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="processed_ok">ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಂಡಿದೆ!</string>
+    <string name="output_preview">ಫಲಿತಾಂಶ ಚಿತ್ರದ ಮುನ್ನೋಟ</string>
+    <string name="output_size">ಫಲಿತಾಂಶದ ಗಾತ್ರ: %1$s</string>
+    <string name="reduced_by">%1$d%% ಕಡಿಮೆಯಾಗಿದೆ (%2$s ಉಳಿತಾಯ)</string>
+    <string name="open">ತೆರೆಯಿರಿ</string>
+    <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="continue_with">ಇದರೊಂದಿಗೆ ಮುಂದುವರಿಸಿ…</string>
+    <string name="output_save_mode">ಉಳಿಸುವ ವಿಧಾನ</string>
+    <string name="new_copy">ಹೊಸ ಪ್ರತಿ</string>
+    <string name="replace_original">ಮೂಲವನ್ನು ಬದಲಿಸಿ</string>
+    <string name="output_format">ಫಲಿತಾಂಶದ ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="mp_warning">ಈ ಫೋಟೋ %1$s MP ಇದೆ. ಈ ಫೋನ್‌ನ ಮೆಮೊರಿಗೆ ಹೊಂದುವಂತೆ ಸುಮಾರು %2$s MP ಯಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+
+    <!-- feature/settings/CustomizationScreen.kt -->
+    <string name="settings_language">ಭಾಷೆ</string>
+    <string name="settings_language_system">ಫೋನ್‌ನಂತೆಯೇ</string>
+    <string name="process_text_qr">QR ಕೋಡ್ ಮಾಡಿ</string>
+    <string name="process_text_json">JSON ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ</string>
+    <string name="process_text_base64">Base64 ಸ್ಟುಡಿಯೋ</string>
+    <string name="process_text_hash">ಹ್ಯಾಶ್ ಲೆಕ್ಕ ಮಾಡಿ</string>
+
+    <!-- shared -->
+    <string name="save_failed">ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಖಾಲಿ ಜಾಗ ಇದೆಯೇ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="save_fell_back_one">ನೀವು ಆರಿಸಿದ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ %1$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="save_done_one">%1$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="save_fell_back_many">ನೀವು ಆರಿಸಿದ ಫೋಲ್ಡರ್ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ %1$d ಫೈಲ್‌ಗಳನ್ನು %2$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="save_done_many">%1$d ಫೈಲ್‌ಗಳನ್ನು %2$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="save_done_some">%2$d ರಲ್ಲಿ %1$d ಫೈಲ್‌ಗಳನ್ನು %3$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+
+    <!-- core/ui/SaveButtons.kt -->
+    <string name="saving">ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="saving_progress">%2$d ರಲ್ಲಿ %1$d ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="save_to">%1$s ಗೆ ಉಳಿಸಿ</string>
+    <string name="save_as">ಹೀಗೆ ಉಳಿಸಿ… (ಫೋಲ್ಡರ್ ಮತ್ತು ಹೆಸರು ಆರಿಸಿ)</string>
+    <string name="save_all_to">ಎಲ್ಲಾ %1$d %2$s %3$s ಗೆ ಉಳಿಸಿ</string>
+    <string name="save_all_to_folder">ಎಲ್ಲವನ್ನೂ ಫೋಲ್ಡರ್‌ಗೆ ಉಳಿಸಿ…</string>
+    <string name="noun_files">ಫೈಲ್‌ಗಳು</string>
+
+    <!-- feature/pdf/PdfSplitScreen.kt -->
+    <string name="noun_pdf">PDF</string>
+    <string name="noun_pdfs">PDF ಗಳು</string>
+
+    <!-- feature/image/ImageBatchShrinkScreen.kt -->
+    <string name="noun_photo">ಫೋಟೋ</string>
+    <string name="noun_photos">ಫೋಟೋಗಳು</string>
+
+    <!-- feature/pdf/PdfToImagesScreen.kt -->
+    <string name="noun_image">ಚಿತ್ರ</string>
+    <string name="noun_images">ಚಿತ್ರಗಳು</string>
+
+    <!-- feature/pdf/SignaturePad.kt -->
+    <string name="sign_ink_black">ಕಪ್ಪು</string>
+    <string name="sign_ink_blue">ನೀಲಿ</string>
+    <string name="sign_draw_title">ನಿಮ್ಮ ಸಹಿ ಬರೆಯಿರಿ</string>
+    <string name="sign_pad_desc">ಸಹಿ ಫಲಕ. ಬೆರಳಿನಿಂದ ಸಹಿ ಮಾಡಿ.</string>
+    <string name="sign_here">ಇಲ್ಲಿ ಸಹಿ ಮಾಡಿ</string>
+    <string name="sign_ink">ಶಾಯಿ</string>
+    <string name="sign_use">ಸಹಿ ಬಳಸಿ</string>
+
+    <!-- shared -->
+    <string name="incoming_shared_file">ಹಂಚಿಕೊಂಡು ಬಂದ ಫೈಲ್: %1$s</string>
+    <string name="job_running_switch">ಇನ್ನೊಂದು ಫೈಲ್‌ನಲ್ಲಿ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ. ಈ ಹೊಸ ಫೈಲ್‌ಗೆ ಬದಲಿಸಿ ಅಥವಾ ಇದನ್ನು ಬಿಡಿ.</string>
+    <string name="switch_to_new_file">ಹೊಸ ಫೈಲ್‌ಗೆ ಬದಲಿಸಿ</string>
+    <string name="dismiss">ಬಿಡಿ</string>
+    <string name="opening_pdf">PDF ತೆರೆಯಲಾಗುತ್ತಿದೆ…</string>
+    <plurals name="pages_count">
+        <item quantity="one">%d ಪುಟ</item>
+        <item quantity="other">%d ಪುಟಗಳು</item>
+    </plurals>
+
+    <!-- feature/pdf/PdfSignScreen.kt -->
+    <string name="sign_no_signature_in_photo">ಆ ಫೋಟೋದಲ್ಲಿ ಸಹಿ ಸಿಗಲಿಲ್ಲ. ಬಿಳಿ ಹಾಳೆಯ ಮೇಲೆ ಗಾಢ ಶಾಯಿಯಲ್ಲಿ ಸಹಿ ಮಾಡಿ.</string>
+    <string name="cant_open_photo">ಆ ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
+    <string name="select_pdf">PDF ಆರಿಸಿ</string>
+    <string name="sign_where">ಎಲ್ಲಿ ಹೋಗಬೇಕು</string>
+    <string name="previous_page">ಹಿಂದಿನ ಪುಟ</string>
+    <string name="next_page">ಮುಂದಿನ ಪುಟ</string>
+    <string name="page_x_of_y">%2$d ರಲ್ಲಿ %1$d ನೇ ಪುಟ</string>
+    <string name="sign_preview_failed">ಈ ಪುಟ ತೋರಿಸಲಾಗಲಿಲ್ಲ, ಆದರೂ ಸಹಿ ಮಾಡಬಹುದು.</string>
+    <string name="sign_move_hint">ಸಹಿ ಸರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಎಳೆಯಿರಿ · ಗಾತ್ರ ಬದಲಿಸಲು ಪಿಂಚ್ ಅಥವಾ ಸ್ಲೈಡರ್ ಬಳಸಿ</string>
+    <string name="size">ಗಾತ್ರ</string>
+    <string name="sign_size_desc">ಸಹಿ ಗಾತ್ರ</string>
+    <string name="sign_section">ಸಹಿ ಮಾಡಿ</string>
+    <string name="every_page">ಪ್ರತಿ ಪುಟ</string>
+    <string name="this_page">ಈ ಪುಟ</string>
+    <string name="sign_add_date">ಕೆಳಗೆ ಇಂದಿನ ದಿನಾಂಕ ಸೇರಿಸಿ</string>
+    <string name="no_password_after">ಹೊಸ ಪ್ರತಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇರುವುದಿಲ್ಲ. ಮತ್ತೆ ಸೇರಿಸಲು ನಂತರ PDF ರಕ್ಷಿಸಿ ಬಳಸಿ.</string>
+    <string name="sign_original_unchanged">ನಿಮ್ಮ ಮೂಲ ಫೈಲ್ ಬದಲಾಗುವುದಿಲ್ಲ. ಇದು ನಿಮ್ಮ ಸಹಿಯ ಚಿತ್ರ ಸೇರಿಸುತ್ತದೆ, ಡಿಜಿಟಲ್ ಸಹಿಯಲ್ಲ.</string>
+    <string name="signing">ಸಹಿ ಮಾಡಲಾಗುತ್ತಿದೆ...</string>
+    <string name="signed_all_pages">ಎಲ್ಲಾ %1$d ಪುಟಗಳಿಗೆ ಸಹಿ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="signed_page">%1$d ನೇ ಪುಟಕ್ಕೆ ಸಹಿ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="sign_failed">PDF ಗೆ ಸಹಿ ಮಾಡಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="sign_save_failed">ಸಹಿ ಉಳಿಸಲಾಗಲಿಲ್ಲ</string>
+    <string name="sign_remove_title">ನಿಮ್ಮ ಸಹಿ ತೆಗೆಯಬೇಕೇ?</string>
+    <string name="sign_remove_text">ಇದು ಈ ಫೋನ್‌ನಿಂದ ಅಳಿಸಲ್ಪಡುತ್ತದೆ. ಈಗಾಗಲೇ ಸಹಿ ಮಾಡಿದ PDF ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="remove">ತೆಗೆಯಿರಿ</string>
+    <string name="sign_yours">ನಿಮ್ಮ ಸಹಿ</string>
+    <string name="sign_saved_desc">ಉಳಿಸಿದ ನಿಮ್ಮ ಸಹಿ</string>
+    <string name="sign_remove">ಸಹಿ ತೆಗೆಯಿರಿ</string>
+    <string name="sign_saved_note">ಮುಂದಿನ ಬಾರಿಗಾಗಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="sign_how">ಬೆರಳಿನಿಂದ ಬರೆಯಿರಿ, ಅಥವಾ ಬಿಳಿ ಹಾಳೆಯ ಮೇಲೆ ಗಾಢ ಶಾಯಿಯಲ್ಲಿ ಮಾಡಿದ ಸಹಿಯ ಫೋಟೋ ತೆಗೆಯಿರಿ.</string>
+    <string name="sign_draw_again">ಮತ್ತೆ ಬರೆಯಿರಿ</string>
+    <string name="sign_draw">ಬರೆಯಿರಿ</string>
+    <string name="sign_use_photo">ಫೋಟೋ ಬಳಸಿ</string>
+    <string name="sign_preview_desc">ಪುಟದ ಮುನ್ನೋಟ. ಸಹಿ ಇಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ಸರಿಸಲು ಎಳೆಯಿರಿ.</string>
+
+    <!-- feature/pdf/PdfStampScreen.kt -->
+    <string name="stamp_start_problem">0 ರಿಂದ 99999 ರೊಳಗಿನ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ</string>
+    <string name="watermark_empty">ವಾಟರ್‌ಮಾರ್ಕ್ ಪಠ್ಯ ಟೈಪ್ ಮಾಡಿ</string>
+    <string name="watermark_too_long">60 ಅಕ್ಷರಗಳೊಳಗೆ ಇರಲಿ</string>
+    <string name="watermark_bad_chars">ಇಲ್ಲಿ ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಸಾಮಾನ್ಯ ಚಿಹ್ನೆಗಳು ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಬಳಸಲಾಗದು: %1$s</string>
+    <string name="stamp_page_numbers">ಪುಟ ಸಂಖ್ಯೆಗಳು</string>
+    <string name="position">ಸ್ಥಾನ</string>
+    <string name="top">ಮೇಲೆ</string>
+    <string name="bottom">ಕೆಳಗೆ</string>
+    <string name="left">ಎಡ</string>
+    <string name="centre">ಮಧ್ಯ</string>
+    <string name="right">ಬಲ</string>
+    <string name="style">ಶೈಲಿ</string>
+    <string name="stamp_start_at">ಇಲ್ಲಿಂದ ಆರಂಭ</string>
+    <string name="stamp_only_page_blank">ಏಕೈಕ ಪುಟ ಖಾಲಿ ಇರುತ್ತದೆ</string>
+    <string name="stamp_first_blank_then">ಮೊದಲ ಪುಟ ಖಾಲಿ, ನಂತರ %1$d ರಿಂದ %2$d</string>
+    <string name="stamp_page_numbered">ಪುಟದ ಸಂಖ್ಯೆ %1$d</string>
+    <string name="stamp_numbers_run">ಸಂಖ್ಯೆಗಳು %1$d ರಿಂದ %2$d</string>
+    <string name="stamp_skip_first">ಮೊದಲ ಪುಟ ಖಾಲಿ ಬಿಡಿ</string>
+    <string name="stamp_skip_first_desc">ಮುಖಪುಟಕ್ಕಾಗಿ. ಇದೂ ಎಣಿಕೆಯಾಗುತ್ತದೆ, ಹಾಗಾಗಿ ಮುಂದಿನ ಪುಟ ಎರಡನೇ ಸಂಖ್ಯೆ ತೋರಿಸುತ್ತದೆ.</string>
+    <string name="watermark">ವಾಟರ್‌ಮಾರ್ಕ್</string>
+    <string name="text">ಪಠ್ಯ</string>
+    <string name="watermark_hint">ಉದಾ. CONFIDENTIAL, DRAFT, COPY, ಅಥವಾ \"For KYC only\"</string>
+    <string name="small">ಚಿಕ್ಕದು</string>
+    <string name="medium">ಮಧ್ಯಮ</string>
+    <string name="large">ದೊಡ್ಡದು</string>
+    <string name="strength">ತೀವ್ರತೆ</string>
+    <string name="light">ತಿಳಿ</string>
+    <string name="strong">ಗಾಢ</string>
+    <string name="direction">ದಿಕ್ಕು</string>
+    <string name="diagonal">ಅಡ್ಡಗೆರೆ</string>
+    <string name="straight">ನೇರ</string>
+    <string name="original_unchanged">ನಿಮ್ಮ ಮೂಲ ಫೈಲ್ ಬದಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="stamping">ಪುಟಗಳಿಗೆ ಮುದ್ರೆ ಹಾಕಲಾಗುತ್ತಿದೆ...</string>
+    <string name="stamp_added_both">ಪುಟ ಸಂಖ್ಯೆಗಳು ಮತ್ತು \"%1$s\" ವಾಟರ್‌ಮಾರ್ಕ್ ಸೇರಿಸಲಾಗಿದೆ.</string>
+    <string name="stamp_added_watermark">\"%1$s\" ವಾಟರ್‌ಮಾರ್ಕ್ ಸೇರಿಸಲಾಗಿದೆ.</string>
+    <string name="stamp_added_numbers">ಪುಟ ಸಂಖ್ಯೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.</string>
+    <string name="stamp_failed">PDF ಗೆ ಮುದ್ರೆ ಹಾಕಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="stamp_add_both">ಸಂಖ್ಯೆಗಳು &amp; ವಾಟರ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ</string>
+    <string name="stamp_add_watermark">ವಾಟರ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ</string>
+    <string name="stamp_add_numbers">ಪುಟ ಸಂಖ್ಯೆಗಳನ್ನು ಸೇರಿಸಿ</string>
+
+    <!-- feature/pdf/PdfSplitScreen.kt -->
+    <string name="split_mode_ranges">ಶ್ರೇಣಿಗಳು</string>
+    <string name="split_mode_every">ಪ್ರತಿ N</string>
+    <string name="split_mode_extract">ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="split_ranges_desc">ಪ್ರತಿ ಶ್ರೇಣಿಗೆ ಪ್ರತ್ಯೇಕ PDF ಫೈಲ್ ಮಾಡುತ್ತದೆ.</string>
+    <string name="split_every_desc">ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು N ಪುಟಗಳ ತುಂಡುಗಳಾಗಿ ವಿಭಜಿಸುತ್ತದೆ (ಒಂದೊಂದು ಪುಟದ PDF ಗೆ 1 ಬಳಸಿ).</string>
+    <string name="split_select">ವಿಭಜಿಸಲು PDF ಆರಿಸಿ</string>
+    <string name="split_strategy">ವಿಭಜನೆಯ ವಿಧಾನ</string>
+    <string name="split_ranges_label">ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ ಪುಟ ಶ್ರೇಣಿಗಳು</string>
+    <string name="split_pick_to_check">ಈ ಪುಟಗಳನ್ನು ಪರಿಶೀಲಿಸಲು PDF ಆರಿಸಿ.</string>
+    <string name="split_every_label">ಪ್ರತಿ PDF ತುಂಡಿನ ಪುಟಗಳು</string>
+    <string name="split_every_hint">ಉದಾ. ಒಂದೊಂದು ಪುಟದ PDF ಗೆ 1</string>
+    <string name="start_page">ಆರಂಭ ಪುಟ</string>
+    <string name="end_page">ಕೊನೆಯ ಪುಟ</string>
+    <string name="split_enter_valid">ಸರಿಯಾದ ಪುಟ ಶ್ರೇಣಿಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="split_splitting">PDF ವಿಭಜಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="split_done_no_password">%1$s (ಫಲಿತಾಂಶ ಫೈಲ್‌ಗಳಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ)</string>
+    <string name="split_no_files">ಯಾವುದೇ ಫೈಲ್ ತಯಾರಾಗಲಿಲ್ಲ</string>
+    <string name="split_failed">PDF ವಿಭಜಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="split_action">ಡಾಕ್ಯುಮೆಂಟ್ ವಿಭಜಿಸಿ</string>
+    <string name="share_all">ಎಲ್ಲಾ %1$d ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="split_err_need_range">ಕನಿಷ್ಠ ಒಂದು ಪುಟ ಶ್ರೇಣಿ ನಮೂದಿಸಿ (ಉದಾ. 1-3, 4-6)</string>
+    <string name="split_err_bad_range">ತಪ್ಪು ಶ್ರೇಣಿ \'%1$s\'. \'1-3\' ಅಥವಾ \'5\' ರೀತಿ ಬರೆಯಿರಿ</string>
+    <string name="split_err_bad_number_in">\'%2$s\' ಶ್ರೇಣಿಯಲ್ಲಿ ತಪ್ಪು ಸಂಖ್ಯೆ \'%1$s\'</string>
+    <string name="split_err_pages_min">ಪುಟ ಸಂಖ್ಯೆಗಳು 1 ಅಥವಾ ಹೆಚ್ಚು ಇರಬೇಕು</string>
+    <string name="split_err_range_order">ಶ್ರೇಣಿ \'%1$s\': ಆರಂಭ ಪುಟ (%2$d) ಕೊನೆಯ ಪುಟಕ್ಕಿಂತ (%3$d) ದೊಡ್ಡದಾಗಿರಬಾರದು</string>
+    <string name="split_err_range_too_long">ಶ್ರೇಣಿ \'%1$s\' ಡಾಕ್ಯುಮೆಂಟ್ ಉದ್ದ ಮೀರಿದೆ (%2$s)</string>
+    <string name="split_err_bad_page">ತಪ್ಪು ಪುಟ ಸಂಖ್ಯೆ \'%1$s\'</string>
+    <string name="split_err_page_min">ಪುಟ ಸಂಖ್ಯೆ 1 ಅಥವಾ ಹೆಚ್ಚು ಇರಬೇಕು</string>
+    <string name="split_err_page_too_far">%1$d ನೇ ಪುಟ ಡಾಕ್ಯುಮೆಂಟ್ ಉದ್ದ ಮೀರಿದೆ (%2$s)</string>
+    <string name="split_err_interval">ಸರಿಯಾದ ಅಂತರ ನಮೂದಿಸಿ (ಕನಿಷ್ಠ 1 ಪುಟ)</string>
+    <string name="split_chunks_of">ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು %1$s ತುಂಡುಗಳಾಗಿ ವಿಭಜಿಸುತ್ತದೆ</string>
+    <string name="split_err_start">ಸರಿಯಾದ ಆರಂಭ ಪುಟ ನಮೂದಿಸಿ</string>
+    <string name="split_err_end">ಸರಿಯಾದ ಕೊನೆಯ ಪುಟ ನಮೂದಿಸಿ</string>
+    <string name="split_err_start_min">ಆರಂಭ ಪುಟ 1 ಅಥವಾ ಹೆಚ್ಚು ಇರಬೇಕು</string>
+    <string name="split_err_end_min">ಕೊನೆಯ ಪುಟ 1 ಅಥವಾ ಹೆಚ್ಚು ಇರಬೇಕು</string>
+    <string name="split_err_start_after_end">ಆರಂಭ ಪುಟ (%1$d) ಕೊನೆಯ ಪುಟಕ್ಕಿಂತ (%2$d) ದೊಡ್ಡದಾಗಿರಬಾರದು</string>
+    <string name="split_err_exceeds">ಶ್ರೇಣಿ ಡಾಕ್ಯುಮೆಂಟ್ ಉದ್ದ ಮೀರಿದೆ (%1$s)</string>
+    <string name="split_extracts">%1$d ರಿಂದ %2$d ಪುಟಗಳನ್ನು ಹೊರತೆಗೆಯುತ್ತದೆ (%3$s)</string>
+    <plurals name="split_will_create">
+        <item quantity="one">%d PDF ಫೈಲ್ ಮಾಡುತ್ತದೆ</item>
+        <item quantity="other">%d PDF ಫೈಲ್‌ಗಳನ್ನು ಮಾಡುತ್ತದೆ</item>
+    </plurals>
+    <plurals name="split_done">
+        <item quantity="one">%d PDF ಫೈಲ್ ಆಗಿ ವಿಭಜಿಸಲಾಗಿದೆ!</item>
+        <item quantity="other">%d PDF ಫೈಲ್‌ಗಳಾಗಿ ವಿಭಜಿಸಲಾಗಿದೆ!</item>
+    </plurals>
+    <plurals name="split_files_made">
+        <item quantity="one">%d ವಿಭಜಿತ ಫೈಲ್ ತಯಾರಾಗಿದೆ</item>
+        <item quantity="other">%d ವಿಭಜಿತ ಫೈಲ್‌ಗಳು ತಯಾರಾಗಿವೆ</item>
+    </plurals>
+
+    <!-- feature/pdf/PdfToImagesScreen.kt -->
+    <string name="select_pdf_document">PDF ಡಾಕ್ಯುಮೆಂಟ್ ಆರಿಸಿ</string>
+    <string name="p2i_output_format">ಫಲಿತಾಂಶ ಚಿತ್ರದ ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="p2i_resolution">ರೆಂಡರಿಂಗ್ ರೆಸಲ್ಯೂಶನ್</string>
+    <string name="p2i_dpi_150">150 DPI (ಸಂಕ್ಷಿಪ್ತ)</string>
+    <string name="p2i_dpi_300">300 DPI (ಹೆಚ್ಚು ರೆಸಲ್ಯೂಶನ್)</string>
+    <string name="p2i_dpi_150_desc">150 DPI: ವೇಗದ ಹೊರತೆಗೆಯುವಿಕೆ, ಸಮಂಜಸ ಫೈಲ್ ಗಾತ್ರ (ಶಿಫಾರಸು)</string>
+    <string name="p2i_dpi_300_desc">300 DPI: ಮುದ್ರಣ ಗುಣಮಟ್ಟದ ಹೊರತೆಗೆಯುವಿಕೆ (ದೊಡ್ಡ ಫೈಲ್‌ಗಳು)</string>
+    <string name="p2i_page_selection">ಪುಟ ಆಯ್ಕೆ</string>
+    <string name="all_pages">ಎಲ್ಲಾ ಪುಟಗಳು</string>
+    <string name="custom_range">ನಿಮ್ಮ ಶ್ರೇಣಿ</string>
+    <string name="p2i_ranges_label">ಪುಟಗಳು / ಶ್ರೇಣಿಗಳು (ಉದಾ. 1-3, 5)</string>
+    <string name="p2i_action_all">ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="preparing_pdf">PDF ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="p2i_no_pages">PDF ನಲ್ಲಿ ಪುಟಗಳು ಸಿಗಲಿಲ್ಲ</string>
+    <string name="p2i_failed">PDF ರೆಂಡರ್ ಮಾಡಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="p2i_no_valid_pages">ಹೊರತೆಗೆಯಲು ಸರಿಯಾದ ಪುಟಗಳಿಲ್ಲ</string>
+    <string name="p2i_rendering_page">%1$d ನೇ ಪುಟ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ (%3$d ರಲ್ಲಿ %2$d)…</string>
+    <plurals name="p2i_will_extract">
+        <item quantity="one">%1$d ಪುಟ ಹೊರತೆಗೆಯುತ್ತದೆ (%2$s)</item>
+        <item quantity="other">%1$d ಪುಟಗಳನ್ನು ಹೊರತೆಗೆಯುತ್ತದೆ (%2$s)</item>
+    </plurals>
+    <plurals name="p2i_action_some">
+        <item quantity="one">%d ಪುಟವನ್ನು ಚಿತ್ರವಾಗಿ ಹೊರತೆಗೆಯಿರಿ</item>
+        <item quantity="other">%d ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ಹೊರತೆಗೆಯಿರಿ</item>
+    </plurals>
+    <plurals name="p2i_done">
+        <item quantity="one">%1$d ಪುಟವನ್ನು %2$s ಆಗಿ ಹೊರತೆಗೆಯಲಾಗಿದೆ (%3$d DPI)!</item>
+        <item quantity="other">%1$d ಪುಟಗಳನ್ನು %2$s ಆಗಿ ಹೊರತೆಗೆಯಲಾಗಿದೆ (%3$d DPI)!</item>
+    </plurals>
+    <plurals name="p2i_rendered">
+        <item quantity="one">%d ಪುಟ ರೆಂಡರ್ ಆಗಿದೆ</item>
+        <item quantity="other">%d ಪುಟಗಳು ರೆಂಡರ್ ಆಗಿವೆ</item>
+    </plurals>
+    <plurals name="p2i_extracted">
+        <item quantity="one">%d ಪುಟ ಹೊರತೆಗೆಯಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಪುಟಗಳನ್ನು ಹೊರತೆಗೆಯಲಾಗಿದೆ</item>
+    </plurals>
+
+    <!-- feature/image/PortalPhotoScreen.kt -->
+    <string name="portal_cant_open">ಈ ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
+    <string name="portal_select">ಫೋಟೋ ಅಥವಾ ಸಹಿ ಆರಿಸಿ</string>
+    <string name="portal_made_for">ಯಾವುದಕ್ಕಾಗಿ</string>
+    <string name="portal_custom">ನಿಮ್ಮದೇ</string>
+    <string name="portal_own_preset">ನಿಮ್ಮ ಪ್ರೀಸೆಟ್.</string>
+    <string name="portal_check_notice">ಪ್ರಕಟಣೆಗಳ ನಡುವೆ ಗಾತ್ರಗಳು ಬದಲಾಗುತ್ತವೆ: ಅಧಿಕೃತ ಪ್ರಕಟಣೆ ನೋಡಿ.</string>
+    <string name="portal_delete_preset">ಪ್ರೀಸೆಟ್ ಅಳಿಸಿ</string>
+    <string name="portal_err_name">ಪ್ರೀಸೆಟ್‌ಗೆ ಹೆಸರು ಕೊಡಿ</string>
+    <string name="portal_err_taken">ಆ ಹೆಸರು ಅಂತರ್ನಿರ್ಮಿತ ಪ್ರೀಸೆಟ್‌ಗೆ ಇದೆ</string>
+    <string name="portal_custom_preset">ನಿಮ್ಮ ಪ್ರೀಸೆಟ್</string>
+    <string name="portal_name_label">ಹೆಸರು (ಉದಾ. KPSC ಫೋಟೋ)</string>
+    <string name="portal_width">ಅಗಲ (px)</string>
+    <string name="portal_height">ಎತ್ತರ (px)</string>
+    <string name="portal_min_kb">ಕನಿಷ್ಠ KB</string>
+    <string name="portal_max_kb">ಗರಿಷ್ಠ KB</string>
+    <string name="portal_kb_hint">ಮಿತಿ ಬೇಡವಾದರೆ KB ಪೆಟ್ಟಿಗೆ ಖಾಲಿ ಬಿಡಿ.</string>
+    <string name="portal_save_preset">ಪ್ರೀಸೆಟ್ ಉಳಿಸಿ</string>
+    <string name="portal_frame_size">ಚೌಕಟ್ಟಿನ ಗಾತ್ರ: %1$d%%</string>
+    <string name="portal_drag_hint">ಸರಿಸಲು ಚೌಕಟ್ಟನ್ನು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಿಸಲು ಪಿಂಚ್ ಮಾಡಿ. ಒಳಗಿನ ಭಾಗ %1$d × %2$d ಫೋಟೋ ಆಗುತ್ತದೆ.</string>
+    <string name="portal_making">%1$s ತಯಾರಾಗುತ್ತಿದೆ...</string>
+    <string name="portal_done_size">%1$d × %2$d px, %3$s (%4$s ಬೈಟ್‌ಗಳು)</string>
+    <string name="portal_done_limit">%1$s, ಮಿತಿ %2$s.</string>
+    <string name="portal_padded">ಉತ್ತಮ ಗುಣಮಟ್ಟದಲ್ಲೂ ಫೋಟೋ %1$d KB ಗಿಂತ ಕಡಿಮೆ ಇತ್ತು, ಹಾಗಾಗಿ ಹೆಚ್ಚುವರಿ ಬೈಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಚಿತ್ರ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="portal_upscaled">ಚೌಕಟ್ಟು %1$d × %2$d ಗಿಂತ ಚಿಕ್ಕದಾಗಿತ್ತು, ಹಾಗಾಗಿ ಹಿಗ್ಗಿಸಲಾಗಿದೆ, ಸ್ವಲ್ಪ ಮಸುಕಾಗಿ ಕಾಣಬಹುದು.</string>
+    <string name="portal_failed">ಫೋಟೋ ತಯಾರಿಸಲಾಗಲಿಲ್ಲ</string>
+    <string name="portal_make">%1$s ಮಾಡಿ</string>
+    <string name="portal_crop_desc">ಕ್ರಾಪ್ ಚೌಕಟ್ಟು. ಸರಿಸಲು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಿಸಲು ಪಿಂಚ್ ಮಾಡಿ.</string>
+    <string name="portal_kb_range">%1$d–%2$d KB</string>
+    <string name="portal_kb_under">%1$d KB ಒಳಗೆ</string>
+    <string name="portal_kb_over">%1$d KB ಗಿಂತ ಹೆಚ್ಚು</string>
+    <string name="portal_err_sides">ಅಗಲ ಮತ್ತು ಎತ್ತರ %1$d–%2$d px ಇರಬೇಕು</string>
+    <string name="portal_err_kb">ಗಾತ್ರಗಳು 1–%1$d KB ಇರಬೇಕು</string>
+    <string name="portal_err_min_max">ಕನಿಷ್ಠವು ಗರಿಷ್ಠಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬೇಕು</string>
+    <string name="reset">ಮರುಹೊಂದಿಸಿ</string>
+
+    <!-- feature/image/ImageShrinkScreen.kt -->
+    <string name="original_word">ಮೂಲ</string>
+    <string name="cannot_modify_format">ಮೂಲವನ್ನು ಬದಲಿಸಲಾಗದು: ಫಾರ್ಮ್ಯಾಟ್ ಬೇರೆ ಇದೆ (%1$s → %2$s)</string>
+    <string name="shrink_select">ಕುಗ್ಗಿಸಲು ಫೋಟೋ ಆರಿಸಿ</string>
+    <string name="shrink_animated_note">ಗಮನಿಸಿ: ಅನಿಮೇಟೆಡ್ ಚಿತ್ರಗಳನ್ನು ಸ್ಥಿರ ಫ್ರೇಮ್ ಆಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="shrink_manual">ಕೈಯಾರೆ</string>
+    <string name="shrink_target_mode">ಗುರಿ ಗಾತ್ರ (KB)</string>
+    <string name="shrink_preset_compact">ಸಂಕ್ಷಿಪ್ತ (1000 px)</string>
+    <string name="shrink_preset_chat">WhatsApp / ಚಾಟ್</string>
+    <string name="shrink_preset_email">ಇಮೇಲ್ / ಸೋಶಿಯಲ್</string>
+    <string name="shrink_preset_max">ಗರಿಷ್ಠ ಗುಣಮಟ್ಟ</string>
+    <string name="shrink_quick_presets">ತ್ವರಿತ ಪ್ರೀಸೆಟ್‌ಗಳು</string>
+    <string name="shrink_portal_hint">ಪೋರ್ಟಲ್ ಮಿತಿ ಇದೆಯೇ? ಗುರಿ ಗಾತ್ರ ಬಳಸಿ</string>
+    <string name="shrink_to_under">ಇದರೊಳಗೆ ಕುಗ್ಗಿಸಿ</string>
+    <string name="kb_value">%1$d KB</string>
+    <string name="shrink_custom_kb">ನಿಮ್ಮ ಗಾತ್ರ (KB)</string>
+    <string name="shrink_kb_range">%1$d ರಿಂದ %2$d KB ರೊಳಗಿನ ಗಾತ್ರ ನಮೂದಿಸಿ</string>
+    <string name="shrink_target_explain">ಸಾಧ್ಯವಾದರೆ ಪೂರ್ಣ ರೆಸಲ್ಯೂಶನ್ ಉಳಿಸುತ್ತದೆ, ಗುಣಮಟ್ಟದಿಂದ ಮಾತ್ರ ಗಾತ್ರ ತಲುಪದಿದ್ದರೆ ಅಳತೆ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. JPEG ಆಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="quality_lossless_png">ಕುಗ್ಗಿಸುವ ಗುಣಮಟ್ಟ: ನಷ್ಟರಹಿತ (PNG)</string>
+    <string name="quality_lossless_webp" formatted="false">ಕುಗ್ಗಿಸುವ ಗುಣಮಟ್ಟ: 100% (ನಷ್ಟರಹಿತ WEBP)</string>
+    <string name="quality_percent">ಕುಗ್ಗಿಸುವ ಗುಣಮಟ್ಟ: %1$d%%</string>
+    <string name="shrink_max_dimension">ಗರಿಷ್ಠ ರೆಸಲ್ಯೂಶನ್ ಅಳತೆ: %1$dpx</string>
+    <string name="strip_exif_title">EXIF / ಸ್ಥಳ ತೆಗೆಯಿರಿ</string>
+    <string name="strip_exif_desc">GPS ನಿರ್ದೇಶಾಂಕಗಳು ಮತ್ತು ಸಾಧನ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ</string>
+    <string name="shrink_optimizing">ಫೋಟೋ ಉತ್ತಮಗೊಳಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="shrink_unreachable">%1$d KB ತಲುಪಲಾಗಲಿಲ್ಲ: ಈ ಫೋಟೋ ಕನಿಷ್ಠ %2$s ಆಗುತ್ತದೆ. ದೊಡ್ಡ ಗುರಿ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="shrink_already_under">ಈಗಾಗಲೇ %1$d KB ಒಳಗಿದೆ (%2$s): ಕುಗ್ಗಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.</string>
+    <string name="shrink_already_optimized">ಚಿತ್ರ ಈಗಾಗಲೇ ಉತ್ತಮಗೊಂಡಿದೆ (%1$s) — ಇನ್ನಷ್ಟು ಕುಗ್ಗಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="shrink_overwritten">ಮೂಲ ಫೋಟೋವನ್ನು ಅಲ್ಲೇ ಬದಲಿಸಲಾಗಿದೆ!</string>
+    <string name="original_read_only_processed">ಪೂರ್ಣಗೊಂಡಿದೆ! (ಮೂಲ ಓದಲು ಮಾತ್ರ — ಪ್ರತಿ ಉಳಿಸಲು ಕೆಳಗಿನ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ)</string>
+    <string name="shrink_done_limit">%1$s ಗೆ ಕುಗ್ಗಿಸಲಾಗಿದೆ (ಮಿತಿ %2$d KB).</string>
+    <string name="shrink_done">ಫೋಟೋ ಯಶಸ್ವಿಯಾಗಿ ಕುಗ್ಗಿಸಲಾಗಿದೆ!</string>
+    <string name="shrink_failed">ಫೋಟೋ ಕುಗ್ಗಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="shrink_button">ಫೋಟೋ ಕುಗ್ಗಿಸಿ</string>
+
+    <!-- feature/utilities/QrStudioScreen.kt -->
+    <string name="qr_tpl_text">ಪಠ್ಯ / URL</string>
+    <string name="qr_tpl_wifi">Wi-Fi</string>
+    <string name="qr_tpl_upi">UPI ಪಾವತಿ</string>
+    <string name="qr_tpl_contact">ಸಂಪರ್ಕ</string>
+    <string name="qr_too_long">QR ಕೋಡ್‌ಗೆ ಪಠ್ಯ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ</string>
+    <string name="qr_failed">QR ಕೋಡ್ ರಚಿಸಲು ವಿಫಲವಾಯಿತು: %1$s</string>
+    <string name="unknown_error">ಅಜ್ಞಾತ ದೋಷ</string>
+    <string name="qr_enter_text">ಪಠ್ಯ, URL ಅಥವಾ ಡೇಟಾ ನಮೂದಿಸಿ</string>
+    <string name="qr_ssid">ನೆಟ್‌ವರ್ಕ್ ಹೆಸರು (SSID)</string>
+    <string name="qr_wifi_password">Wi-Fi ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="qr_wifi_open">ತೆರೆದ (ಏನೂ ಇಲ್ಲ)</string>
+    <string name="qr_upi_id">UPI ID / VPA (ಉದಾ. merchant@okhdfcbank)</string>
+    <string name="qr_upi_invalid">UPI ID name@bank ರೀತಿ ಇರುತ್ತದೆ (ಅಂತರವಿಲ್ಲದೆ). ಸರಿಯಾಗುವವರೆಗೆ QR ಇಲ್ಲ.</string>
+    <string name="qr_payee">ಪಾವತಿ ಪಡೆಯುವವರ ಹೆಸರು (UPI ಆ್ಯಪ್‌ಗಳಿಗೆ ಅಗತ್ಯ)</string>
+    <string name="qr_amount">ಮೊತ್ತ (₹, ಐಚ್ಛಿಕ)</string>
+    <string name="qr_amount_invalid">ಅಂಕೆಗಳು ಮಾತ್ರ, 500 ಅಥವಾ 150.50 ರಂತೆ (ಅಲ್ಪವಿರಾಮ ಬೇಡ). ಸರಿಯಾಗುವವರೆಗೆ QR ಇಲ್ಲ.</string>
+    <string name="qr_note">ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)</string>
+    <string name="qr_full_name">ಪೂರ್ಣ ಹೆಸರು</string>
+    <string name="qr_phone">ಫೋನ್ ಸಂಖ್ಯೆ</string>
+    <string name="qr_email">ಇಮೇಲ್ ವಿಳಾಸ</string>
+    <string name="qr_generated_desc">ರಚಿಸಿದ QR ಕೋಡ್</string>
+    <string name="qr_generating">QR ಕೋಡ್ ರಚಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="qr_fill_fields">QR ಕೋಡ್ ರಚಿಸಲು ಮೇಲಿನ ಕ್ಷೇತ್ರಗಳನ್ನು ತುಂಬಿ</string>
+
+    <!-- feature/pdf/PdfShrinkScreen.kt -->
+    <string name="pdf_shrink_select">ಕುಗ್ಗಿಸಲು PDF ಆರಿಸಿ</string>
+    <string name="image_quality">ಚಿತ್ರದ ಗುಣಮಟ್ಟ</string>
+    <string name="target_file_size">ಗುರಿ ಫೈಲ್ ಗಾತ್ರ</string>
+    <string name="pdf_custom_kb">ನಿಮ್ಮ ಮಿತಿ (KB)</string>
+    <string name="pdf_enter_kb">ಗಾತ್ರವನ್ನು KB ಯಲ್ಲಿ ನಮೂದಿಸಿ (1000 KB = 1 MB)</string>
+    <string name="pdf_already_under">ಈ PDF ಈಗಾಗಲೇ %1$s ಒಳಗಿದೆ. ಕುಗ್ಗಿಸಲು ಏನೂ ಇಲ್ಲ.</string>
+    <string name="pdf_target_explain">ಒಳಗಿನ ಚಿತ್ರಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಕುಗ್ಗಿಸುತ್ತದೆ. ಸಾಕಾಗದಿದ್ದರೆ ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ಉಳಿಸುತ್ತದೆ, ಆಗ ಪಠ್ಯ ಆಯ್ಕೆ ಮಾಡಲಾಗದು.</string>
+    <string name="pdf_image_quality_percent">ಚಿತ್ರದ ಗುಣಮಟ್ಟ: %1$d%% (ಕಡಿಮೆ = ಚಿಕ್ಕ ಫೈಲ್)</string>
+    <string name="pdf_quality_explain">PDF ನೊಳಗಿನ ಫೋಟೋಗಳು ಮತ್ತು ಬಣ್ಣದ ಸ್ಕ್ಯಾನ್‌ಗಳನ್ನು ಸುಮಾರು 150 DPI ಯಲ್ಲಿ ಮರು-ಉಳಿಸಲಾಗುತ್ತದೆ. ಪಠ್ಯ, ಕಪ್ಪು-ಬಿಳುಪು ಸ್ಕ್ಯಾನ್‌ಗಳು ಮತ್ತು ಪಾರದರ್ಶಕ ಚಿತ್ರಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="pdf_shrinking_images">ಚಿತ್ರಗಳನ್ನು ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="pdf_no_saving">%1$s ಒಳಗೆ ತರಲಾಗಲಿಲ್ಲ. ಮೂಲಕ್ಕಿಂತ (%2$s) ಗಮನಾರ್ಹವಾಗಿ ಚಿಕ್ಕದಾಗಲಿಲ್ಲ.</string>
+    <string name="pdf_overwritten_with">ಮೂಲ PDF ಅನ್ನು ಅಲ್ಲೇ ಬದಲಿಸಲಾಗಿದೆ! %1$s</string>
+    <string name="pdf_read_only_with">%1$s ಮೂಲ ಓದಲು ಮಾತ್ರ — ಪ್ರತಿ ಉಳಿಸಲು ಕೆಳಗಿನ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="pdf_original_kept_with">%1$s ಮೂಲ ಹಾಗೆಯೇ ಇದೆ; ಈ ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಲು ಕೆಳಗಿನ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="pdf_compress_failed">PDF ಕುಗ್ಗಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="pdf_compressing_streams">PDF ಸ್ಟ್ರೀಮ್‌ಗಳನ್ನು ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="pdf_password_kept_paren">(ಮೂಲ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿದಿದೆ)</string>
+    <string name="pdf_already_optimized">PDF ಈಗಾಗಲೇ ಉತ್ತಮಗೊಂಡಿದೆ (%1$s) — ಇನ್ನಷ್ಟು ಕುಗ್ಗಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="pdf_overwritten">ಮೂಲ PDF ಅನ್ನು ಅಲ್ಲೇ ಬದಲಿಸಲಾಗಿದೆ!</string>
+    <string name="pdf_compressed">PDF ಯಶಸ್ವಿಯಾಗಿ ಕುಗ್ಗಿಸಲಾಗಿದೆ!</string>
+    <string name="pdf_compress_to">%1$s ಒಳಗೆ ಕುಗ್ಗಿಸಿ</string>
+
+    <!-- feature/pdf/PdfShrinkScreen.kt -->
+    <string name="pdf_target_under">%1$s ಒಳಗೆ: %2$s.</string>
+    <string name="pdf_target_missed">%1$s ಒಳಗೆ ತರಲಾಗಲಿಲ್ಲ. ಕನಿಷ್ಠ ಸಾಧ್ಯ: %2$s.</string>
+    <string name="pdf_target_rasterized">ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ಉಳಿಸಲಾಗಿದೆ, ಹಾಗಾಗಿ ಪಠ್ಯ ಆಯ್ಕೆ ಅಥವಾ ಹುಡುಕಾಟ ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="pdf_target_no_password">ಪ್ರತಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ.</string>
+    <string name="pdf_target_password_kept">ಮೂಲ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿದಿದೆ.</string>
+
+    <!-- feature/video/VideoShrinkScreen.kt -->
+    <string name="video_preset_discord">Discord / ಸೋಶಿಯಲ್ (ಸಂಕ್ಷಿಪ್ತ 720p)</string>
+    <string name="video_preset_whatsapp">WhatsApp / ಮೆಸೇಜಿಂಗ್ (480p)</string>
+    <string name="video_preset_light">ಸ್ವಲ್ಪ ಕುಗ್ಗಿಸಿ (1080p)</string>
+    <string name="video_preset_extreme">ಅತಿ ಹೆಚ್ಚು ಕುಗ್ಗಿಸಿ (360p)</string>
+    <string name="video_codec_h264">H.264 (ಎಲ್ಲೆಡೆ ಪ್ಲೇ ಆಗುತ್ತದೆ)</string>
+    <string name="video_codec_hevc">HEVC / H.265 (ಚಿಕ್ಕದು)</string>
+    <string name="video_codec_av1">AV1 (ಅತಿ ಚಿಕ್ಕದು, ಹೊಸ ಪ್ಲೇಯರ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ)</string>
+    <string name="cannot_modify_mp4">ಮೂಲವನ್ನು ಬದಲಿಸಲಾಗದು: ಫಲಿತಾಂಶ MP4, ಆದರೆ ಮೂಲ %1$s</string>
+    <string name="video_shrink_select">ಕುಗ್ಗಿಸಲು ವೀಡಿಯೊ ಆರಿಸಿ</string>
+    <string name="quality_preset">ಗುಣಮಟ್ಟ ಪ್ರೀಸೆಟ್</string>
+    <string name="target_file_size_mb">ಗುರಿ ಫೈಲ್ ಗಾತ್ರ (MB)</string>
+    <string name="video_custom_mb">ನಿಮ್ಮ ಗಾತ್ರ (MB)</string>
+    <string name="video_enter_mb">%1$d ರಿಂದ %2$d MB ರೊಳಗಿನ ಗಾತ್ರ ನಮೂದಿಸಿ</string>
+    <string name="video_already_under">ಈ ವೀಡಿಯೊ ಈಗಾಗಲೇ %1$d MB ಒಳಗಿದೆ. ಕುಗ್ಗಿಸಲು ಏನೂ ಇಲ್ಲ.</string>
+    <string name="video_target_explain">ಕ್ಲಿಪ್‌ನ ಉದ್ದದಿಂದ ಬಿಟ್‌ರೇಟ್ ಆರಿಸುತ್ತದೆ, ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ ರೆಸಲ್ಯೂಶನ್ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. ಆಡಿಯೊ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="video_preset_title">ಗುರಿ ಗಾತ್ರ / ರೆಸಲ್ಯೂಶನ್ ಪ್ರೀಸೆಟ್</string>
+    <string name="output_codec">ಫಲಿತಾಂಶದ ಕೋಡೆಕ್</string>
+    <string name="preparing_video">ವೀಡಿಯೊ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="video_codec_fallback">ಈ ಫೋನ್‌ನ %1$s ಎನ್‌ಕೋಡರ್ ವಿಫಲವಾದ್ದರಿಂದ H.264 ಆಗಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="video_already_optimized">ವೀಡಿಯೊ ಈಗಾಗಲೇ ಉತ್ತಮಗೊಂಡಿದೆ (%1$s) — ಇನ್ನಷ್ಟು ಕುಗ್ಗಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="video_overwritten">ಮೂಲ ವೀಡಿಯೊವನ್ನು ಅಲ್ಲೇ ಬದಲಿಸಲಾಗಿದೆ!</string>
+    <string name="video_now_under">ಈಗ %1$s, %2$s ಒಳಗೆ.</string>
+    <string name="video_compressed">ವೀಡಿಯೊ ಯಶಸ್ವಿಯಾಗಿ ಕುಗ್ಗಿಸಲಾಗಿದೆ!</string>
+    <string name="video_compress_failed">ವೀಡಿಯೊ ಕುಗ್ಗಿಸಲು ವಿಫಲವಾಯಿತು</string>
+
+    <!-- feature/video/VideoTrimMuteScreen.kt -->
+    <string name="trim_enter_start">ಸರಿಯಾದ ಆರಂಭ ಸಮಯ ನಮೂದಿಸಿ</string>
+    <string name="trim_start_negative">ಆರಂಭ ಸಮಯ ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು</string>
+    <string name="trim_start_exceeds">ಆರಂಭ ಸಮಯ ವೀಡಿಯೊ ಉದ್ದ ಮೀರಿದೆ (%1$ss)</string>
+    <string name="trim_enter_duration">ಸರಿಯಾದ ಅವಧಿ ನಮೂದಿಸಿ</string>
+    <string name="trim_duration_positive">ಅವಧಿ 0s ಗಿಂತ ಹೆಚ್ಚು ಇರಬೇಕು</string>
+    <string name="trim_end_exceeds">ಕತ್ತರಿಸುವ ಕೊನೆ (%1$ss) ವೀಡಿಯೊ ಉದ್ದ ಮೀರಿದೆ (%2$ss)</string>
+    <string name="trim_file_details">ಅವಧಿ: %1$ss • %2$s</string>
+    <string name="trim_select">ಕತ್ತರಿಸಲು ಅಥವಾ ಮ್ಯೂಟ್ ಮಾಡಲು ವೀಡಿಯೊ ಆರಿಸಿ</string>
+    <string name="trim_mute_only">ಆಡಿಯೊ ಮಾತ್ರ ಮ್ಯೂಟ್</string>
+    <string name="trim_mute_desc">ಕತ್ತರಿಸದೆ, ಮರು-ಎನ್‌ಕೋಡ್ ಮಾಡದೆ ಆಡಿಯೊ ಟ್ರ್ಯಾಕ್ ತೆಗೆಯಿರಿ.</string>
+    <string name="trim_range_title">ಕತ್ತರಿಸುವ ಶ್ರೇಣಿ (ಸೆಕೆಂಡುಗಳು)</string>
+    <string name="trim_total">ಒಟ್ಟು: %1$ss</string>
+    <string name="trim_start_label">ಆರಂಭ ಸಮಯ (s)</string>
+    <string name="trim_duration_label">ಅವಧಿ (s)</string>
+    <string name="processing">ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ...</string>
+    <string name="trim_muted_done">ಆಡಿಯೊ ಟ್ರ್ಯಾಕ್ ಯಶಸ್ವಿಯಾಗಿ ತೆಗೆಯಲಾಗಿದೆ!</string>
+    <string name="trim_done">ವೀಡಿಯೊ ಯಶಸ್ವಿಯಾಗಿ ಕತ್ತರಿಸಲಾಗಿದೆ!</string>
+    <string name="operation_failed">ಕಾರ್ಯ ವಿಫಲವಾಯಿತು</string>
+    <string name="trim_mute_button">ವೀಡಿಯೊ ಮ್ಯೂಟ್ ಮಾಡಿ</string>
+    <string name="trim_button">ಗುಣಮಟ್ಟ ಕೆಡದಂತೆ ವೀಡಿಯೊ ಕತ್ತರಿಸಿ</string>
+    <string name="chain_make_gif">GIF ಮಾಡಿ</string>
+
+    <!-- feature/video/VideoConvertScreen.kt -->
+    <string name="convert_select">ಪರಿವರ್ತಿಸಲು ವೀಡಿಯೊ ಆರಿಸಿ</string>
+    <string name="convert_accepts">MKV, WEBM, MOV, 3GP ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಪ್ಲೇ ಮಾಡಬಹುದಾದ ಇತರ ವೀಡಿಯೊಗಳು ಸರಿ. ಫಲಿತಾಂಶ MP4 (%1$s + AAC).</string>
+    <string name="convert_accepts_everywhere">MKV, WEBM, MOV, 3GP ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಪ್ಲೇ ಮಾಡಬಹುದಾದ ಇತರ ವೀಡಿಯೊಗಳು ಸರಿ. ಫಲಿತಾಂಶ ಎಲ್ಲೆಡೆ ಪ್ಲೇ ಆಗುವ MP4 (%1$s + AAC).</string>
+    <string name="converting_mp4">MP4 ಗೆ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="converted_mp4">MP4 ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ!</string>
+    <string name="convert_failed">ಪರಿವರ್ತನೆ ವಿಫಲವಾಯಿತು</string>
+    <string name="convert_button">MP4 ಗೆ ಪರಿವರ್ತಿಸಿ</string>
+
+    <!-- feature/video/AudioExtractScreen.kt -->
+    <string name="audio_job_running">ಇನ್ನೊಂದು ಫೈಲ್‌ನಲ್ಲಿ ಆಡಿಯೊ ಹೊರತೆಗೆಯುವಿಕೆ ನಡೆಯುತ್ತಿದೆ. ಈ ಹೊಸ ಫೈಲ್‌ಗೆ ಬದಲಿಸಿ ಅಥವಾ ಇದನ್ನು ಬಿಡಿ.</string>
+    <string name="audio_select">ಪರಿವರ್ತಿಸಲು ವೀಡಿಯೊ ಅಥವಾ ಆಡಿಯೊ ಆರಿಸಿ</string>
+    <string name="audio_output_format">ಫಲಿತಾಂಶ ಆಡಿಯೊ ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="audio_m4a_desc">ಚಿಕ್ಕ ಫೈಲ್. ಸಾಧ್ಯವಾದಾಗ AAC ಆಡಿಯೊವನ್ನು ಮರು-ಎನ್‌ಕೋಡ್ ಮಾಡದೆ ಹಾಗೆಯೇ ನಕಲಿಸುತ್ತದೆ.</string>
+    <string name="audio_wav_desc">ಕುಗ್ಗಿಸದ PCM WAV. ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟ, ಯಾವುದೇ ಆಡಿಯೊ ಎಡಿಟರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="extracting_audio">ಆಡಿಯೊ ಟ್ರ್ಯಾಕ್ ಹೊರತೆಗೆಯಲಾಗುತ್ತಿದೆ...</string>
+    <string name="audio_extracted">ಆಡಿಯೊವನ್ನು %1$s ಆಗಿ ಹೊರತೆಗೆಯಲಾಗಿದೆ!</string>
+    <string name="audio_failed">ಆಡಿಯೊ ಹೊರತೆಗೆಯಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="audio_extract_button">%1$s ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="chain_calc_hash">ಹ್ಯಾಶ್ ಲೆಕ್ಕ ಮಾಡಿ</string>
+
+    <!-- feature/video/TrimPreview.kt -->
+    <string name="trim_pause_preview">ಮುನ್ನೋಟ ವಿರಾಮಗೊಳಿಸಿ</string>
+    <string name="trim_play_selection">ಆಯ್ಕೆ ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="trim_range_summary">%1$s – %2$s · %3$s s</string>
+    <string name="trim_range_desc">ಕತ್ತರಿಸುವ ಶ್ರೇಣಿ</string>
+
+    <!-- feature/video/VideoToGifScreen.kt -->
+    <string name="gif_select">GIF ಮಾಡಲು ವೀಡಿಯೊ ಆರಿಸಿ</string>
+    <string name="gif_frame_rate">ಫ್ರೇಮ್ ದರ: %1$d FPS</string>
+    <string name="gif_width">ಫಲಿತಾಂಶದ ಅಗಲ: %1$dpx</string>
+    <string name="gif_start">ಆರಂಭ: %1$ss (%2$ss ರಲ್ಲಿ)</string>
+    <string name="gif_duration">GIF ಅವಧಿ: %1$ss</string>
+    <string name="gif_estimate">ಅಂದಾಜು ಫಲಿತಾಂಶ: %1$d ಫ್ರೇಮ್‌ಗಳು (~%2$s)</string>
+    <string name="gif_reading">ವೀಡಿಯೊ ಫ್ರೇಮ್‌ಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ...</string>
+    <string name="gif_created">ಅನಿಮೇಟೆಡ್ GIF ಸಿದ್ಧ!</string>
+    <string name="gif_failed">GIF ರಚಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="gif_button">ಮೃದುವಾದ GIF ರಚಿಸಿ</string>
+
+    <!-- feature/video/VideoCaptionScreen.kt -->
+    <string name="caption_select_video">ವೀಡಿಯೊ ಫೈಲ್ ಆರಿಸಿ</string>
+    <string name="caption_select_subs">ಉಪಶೀರ್ಷಿಕೆ ಆರಿಸಿ (.srt ಅಥವಾ .vtt)</string>
+    <string name="caption_text_size">ಉಪಶೀರ್ಷಿಕೆ ಅಕ್ಷರ ಗಾತ್ರ: %1$d</string>
+    <string name="caption_explain">ಉಪಶೀರ್ಷಿಕೆಗಳು ವೀಡಿಯೊ ಎತ್ತರಕ್ಕೆ ತಕ್ಕಂತೆ ಹೊಂದಿ, ಕೆಳಭಾಗದಲ್ಲಿ ಗಾಢ ಪೆಟ್ಟಿಗೆಯ ಮೇಲೆ ಕಾಣುತ್ತವೆ. ವೀಡಿಯೊ ಮರು-ಎನ್‌ಕೋಡ್ ಆಗುತ್ತದೆ.</string>
+    <string name="caption_burning">ವೀಡಿಯೊದಲ್ಲಿ ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="caption_done">ವೀಡಿಯೊದಲ್ಲಿ ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಲಾಗಿದೆ!</string>
+    <string name="caption_failed">ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="caption_button">ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಿ &amp; ರಫ್ತು ಮಾಡಿ</string>
+
+    <!-- shared -->
+    <string name="protect_select">ರಕ್ಷಿಸಲು PDF ಆರಿಸಿ</string>
+    <string name="protect_has_password">ಈ PDF ಗೆ ಈಗಾಗಲೇ ಪಾಸ್‌ವರ್ಡ್ ಇದೆ. ಹೊಸದು ಅದನ್ನು ಬದಲಿಸುತ್ತದೆ.</string>
+    <string name="protect_new_password">ಹೊಸ ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="hide_password">ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ</string>
+    <string name="show_password">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>
+    <string name="protect_min_chars">ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ</string>
+    <string name="protect_type_again">ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ</string>
+    <string name="protect_mismatch">ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ</string>
+    <string name="protect_allow_print">ಮುದ್ರಣ ಅನುಮತಿಸಿ</string>
+    <string name="protect_allow_copy">ಪಠ್ಯ ನಕಲು ಅನುಮತಿಸಿ</string>
+    <string name="protect_perm_note">ಹೆಚ್ಚಿನ PDF ರೀಡರ್‌ಗಳು ಇವನ್ನು ಪಾಲಿಸುತ್ತವೆ, ಆದರೆ ಎಲ್ಲವನ್ನೂ ತಡೆಯುವುದಿಲ್ಲ. ಫೈಲ್ ಅನ್ನು ಖಾಸಗಿಯಾಗಿ ಇಡುವುದು ಪಾಸ್‌ವರ್ಡ್ ಮಾತ್ರ.</string>
+    <string name="protect_write_down">ಪಾಸ್‌ವರ್ಡ್ ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ. ಅದಿಲ್ಲದೆ Apparat ಸೇರಿ ಯಾರೂ PDF ತೆರೆಯಲಾಗದು. ನಿಮ್ಮ ಮೂಲ ಫೈಲ್ ಬದಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="protect_encrypting">PDF ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ...</string>
+    <string name="protect_done">PDF ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ರಕ್ಷಿಸಲಾಗಿದೆ (AES-256).</string>
+    <string name="protect_failed">PDF ರಕ್ಷಿಸಲು ವಿಫಲವಾಯಿತು</string>
+
+    <!-- feature/pdf/PdfUnlockScreen.kt -->
+    <string name="unlock_select">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತ PDF ಆರಿಸಿ</string>
+    <string name="unlock_checking">PDF ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="unlock_no_password">ಈ PDF ಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ. ಇದು ಈಗಾಗಲೇ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ, ಡೀಕ್ರಿಪ್ಟ್ ಅಗತ್ಯವಿಲ್ಲ.</string>
+    <string name="unlock_restricted">ಈ PDF ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ತೆರೆಯುತ್ತದೆ, ಆದರೆ ನಿರ್ಬಂಧಗಳಿವೆ. ನಿರ್ಬಂಧವಿಲ್ಲದ ಪ್ರತಿ ಪಡೆಯಲು ಕೆಳಗಿನ ಅನ್‌ಲಾಕ್ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="unlock_removing_restrictions">ನಿರ್ಬಂಧಗಳನ್ನು ತೆಗೆಯಲಾಗುತ್ತಿದೆ...</string>
+    <string name="unlock_restrictions_done">ನಿರ್ಬಂಧಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ತೆಗೆಯಲಾಗಿದೆ!</string>
+    <string name="unlock_failed">PDF ಅನ್‌ಲಾಕ್ ಮಾಡಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="unlock_button">ಅನ್‌ಲಾಕ್ ಮಾಡಿ &amp; PDF ರಫ್ತು ಮಾಡಿ</string>
+    <string name="unlock_enter_password">PDF ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ</string>
+    <string name="unlock_explain">PDF ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಅನ್‌ಲಾಕ್ ಪ್ರತಿ ಪಡೆಯಲು ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್ ಒಮ್ಮೆ ನಮೂದಿಸಿ.</string>
+    <string name="unlock_need_password">ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ</string>
+    <string name="unlock_decrypting">ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಭದ್ರತೆ ತೆಗೆಯಲಾಗುತ್ತಿದೆ...</string>
+    <string name="unlock_done">ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ತೆಗೆಯಲಾಗಿದೆ!</string>
+
+    <!-- feature/utilities/HashVerifierScreen.kt -->
+    <string name="hash_calculating_pct">ಚೆಕ್‌ಸಮ್ ಲೆಕ್ಕ ಮಾಡಲಾಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="hash_calculating">ಚೆಕ್‌ಸಮ್ ಲೆಕ್ಕ ಮಾಡಲಾಗುತ್ತಿದೆ...</string>
+    <string name="hash_failed">ಚೆಕ್‌ಸಮ್ ಲೆಕ್ಕ ಮಾಡಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="hash_verify_file">ಫೈಲ್ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="hash_text">ಪಠ್ಯದ ಹ್ಯಾಶ್</string>
+    <string name="hash_select">ಹ್ಯಾಶ್ ಲೆಕ್ಕ ಮಾಡಲು ಯಾವುದೇ ಫೈಲ್ ಆರಿಸಿ</string>
+    <string name="hash_calc_button">ಚೆಕ್‌ಸಮ್ ಲೆಕ್ಕ ಮಾಡಿ</string>
+    <string name="hash_enter_text">ಹ್ಯಾಶ್ ಮಾಡಲು ಪಠ್ಯ ನಮೂದಿಸಿ ಅಥವಾ ಅಂಟಿಸಿ</string>
+    <string name="clipboard_empty">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಖಾಲಿ ಇದೆ</string>
+    <string name="paste">ಅಂಟಿಸಿ</string>
+    <string name="hash_text_stats">%1$d ಅಕ್ಷರಗಳು • %2$d UTF-8 ಬೈಟ್‌ಗಳು</string>
+    <string name="hash_checksum_title">%1$s ಚೆಕ್‌ಸಮ್</string>
+    <string name="hash_copied">%1$s ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="hash_paste_expected">ಪರಿಶೀಲಿಸಲು ನಿರೀಕ್ಷಿತ ಹ್ಯಾಶ್ ಅಂಟಿಸಿ</string>
+    <string name="paste_from_clipboard">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಅಂಟಿಸಿ</string>
+    <string name="hash_match">✓ ಚೆಕ್‌ಸಮ್ ಹೊಂದಿದೆ (%1$s): ಫೈಲ್ ಸಮಗ್ರತೆ ದೃಢಪಟ್ಟಿದೆ!</string>
+    <string name="hash_mismatch">✗ ಚೆಕ್‌ಸಮ್ ಹೊಂದುತ್ತಿಲ್ಲ: ಫೈಲ್ ಬದಲಾಗಿದೆ ಅಥವಾ ಹ್ಯಾಶ್ ತಪ್ಪು!</string>
+    <string name="copy">ನಕಲಿಸಿ</string>
+
+    <!-- feature/utilities/JsonToolScreen.kt -->
+    <string name="json_enter">ಕಚ್ಚಾ JSON ನಮೂದಿಸಿ</string>
+    <string name="json_invalid">JSON ಸಿಂಟ್ಯಾಕ್ಸ್ ತಪ್ಪು</string>
+    <string name="json_prettify">ಅಂದಗೊಳಿಸಿ</string>
+    <string name="json_minify">ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಿ</string>
+    <string name="json_formatted">ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ JSON</string>
+    <string name="json_copied">JSON ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
+
+    <!-- feature/utilities/Base64StudioScreen.kt -->
+    <string name="base64_decode_error">ಡೀಕೋಡಿಂಗ್ ದೋಷ: %1$s</string>
+    <string name="base64_encode_mode">Base64 ಗೆ ಎನ್‌ಕೋಡ್ ಮಾಡಿ</string>
+    <string name="base64_decode_mode">Base64 ನಿಂದ ಡೀಕೋಡ್ ಮಾಡಿ</string>
+    <string name="base64_url_safe">URL-ಸುರಕ್ಷಿತ (- ಮತ್ತು _)</string>
+    <string name="base64_url_safe_desc">URL-ಸುರಕ್ಷಿತ ಫಾರ್ಮ್ಯಾಟ್ (+ ಮತ್ತು / ಬದಲಿಗೆ - ಮತ್ತು _)</string>
+    <string name="base64_standard_desc">ಪ್ರಮಾಣಿತ Base64 ಫಾರ್ಮ್ಯಾಟ್ (+ ಮತ್ತು /)</string>
+    <string name="base64_input_text">ಇನ್‌ಪುಟ್ ಪಠ್ಯ</string>
+    <string name="base64_input_base64">ಇನ್‌ಪುಟ್ Base64</string>
+    <string name="pasted">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಅಂಟಿಸಲಾಗಿದೆ</string>
+    <string name="base64_hint_encode">ಎನ್‌ಕೋಡ್ ಮಾಡಲು ಪಠ್ಯ ನಮೂದಿಸಿ...</string>
+    <string name="base64_hint_decode">ಡೀಕೋಡ್ ಮಾಡಲು Base64 ಸ್ಟ್ರಿಂಗ್ ಅಂಟಿಸಿ...</string>
+    <string name="base64_invalid_input">ತಪ್ಪು Base64 ಇನ್‌ಪುಟ್</string>
+    <string name="base64_invalid">ತಪ್ಪು Base64 ಸ್ಟ್ರಿಂಗ್</string>
+    <string name="base64_encode">ಎನ್‌ಕೋಡ್</string>
+    <string name="base64_decode">ಡೀಕೋಡ್</string>
+    <string name="base64_file_info">%1$s • ಫಾರ್ಮ್ಯಾಟ್ %2$s</string>
+    <string name="result">ಫಲಿತಾಂಶ</string>
+    <string name="copied">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
+
+    <!-- shared -->
+    <string name="exif_select">ಪರಿಶೀಲಿಸಿ ತೆಗೆಯಲು ಫೋಟೋ ಆರಿಸಿ</string>
+    <string name="selected_photo_preview">ಆರಿಸಿದ ಫೋಟೋದ ಮುನ್ನೋಟ</string>
+    <string name="exif_detected">ಚಿತ್ರದಲ್ಲಿ ಸಿಕ್ಕ ಮೆಟಾಡೇಟಾ</string>
+    <string name="exif_camera">ಕ್ಯಾಮೆರಾ</string>
+    <string name="exif_timestamp">ಸಮಯದ ಮುದ್ರೆ</string>
+    <string name="exif_aperture">ಅಪರ್ಚರ್ / ಎಕ್ಸ್‌ಪೋಶರ್</string>
+    <string name="exif_gps_coords">GPS ನಿರ್ದೇಶಾಂಕಗಳು</string>
+    <string name="exif_no_location">ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="exif_none_found">EXIF ಮೆಟಾಡೇಟಾ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="exif_none_explain">ಈ ಫೋಟೋದಲ್ಲಿ ಈಗಾಗಲೇ ಕ್ಯಾಮೆರಾ ವಿವರ, ಸಮಯದ ಮುದ್ರೆ ಮತ್ತು GPS ನಿರ್ದೇಶಾಂಕಗಳಿಲ್ಲ. ತೆಗೆದರೆ ಖಾಸಗಿ ಟ್ಯಾಗ್‌ಗಳಿಲ್ಲದ ಸ್ವಚ್ಛ ಪ್ರತಿ ಸಿಗುತ್ತದೆ.</string>
+    <string name="exif_stripping">ಎಲ್ಲಾ ಮೆಟಾಡೇಟಾ ತೆಗೆಯಲಾಗುತ್ತಿದೆ...</string>
+    <string name="exif_done_overwrite">ಮೂಲ ಫೋಟೋದಿಂದ EXIF ಅಲ್ಲೇ ತೆಗೆಯಲಾಗಿದೆ!</string>
+    <string name="exif_done_read_only">ಮೆಟಾಡೇಟಾ ತೆಗೆಯಲಾಗಿದೆ! (ಮೂಲ ಓದಲು ಮಾತ್ರ — ಪ್ರತಿ ಉಳಿಸಲು ಕೆಳಗಿನ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ)</string>
+    <string name="exif_done">ಎಲ್ಲಾ EXIF &amp; ಸ್ಥಳ ಟ್ಯಾಗ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ!</string>
+    <string name="exif_failed">EXIF ತೆಗೆಯಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="exif_button">EXIF ತೆಗೆದು ಫೋಟೋ ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
+    <string name="reduced_resolution_note">ಫೋನ್‌ನಲ್ಲಿ ಮೆಮೊರಿ ಕಡಿಮೆಯಾದ್ದರಿಂದ ಸುಮಾರು 24 MP ಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+
+    <!-- feature/image/ImageConvertScreen.kt -->
+    <string name="imgconv_photo_select">ಪರಿವರ್ತಿಸಲು ಫೋಟೋ ಆರಿಸಿ</string>
+    <string name="imgconv_animated_note">ಗಮನಿಸಿ: ಅನಿಮೇಟೆಡ್ ಚಿತ್ರಗಳನ್ನು ಸ್ಥಿರ ಫ್ರೇಮ್ ಆಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="imgconv_target_format">ಗುರಿ ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="imgconv_quality_lossless" formatted="false">ಗುಣಮಟ್ಟ: 100% (ನಷ್ಟರಹಿತ WEBP)</string>
+    <string name="imgconv_quality">ಗುಣಮಟ್ಟ: %1$d%%</string>
+    <string name="imgconv_converting">ಫೋಟೋ ಫಾರ್ಮ್ಯಾಟ್ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="imgconv_done_overwrite">ಮೂಲವನ್ನು ಹೊಸ ಫಾರ್ಮ್ಯಾಟ್‌ನಿಂದ ಬದಲಿಸಲಾಗಿದೆ!</string>
+    <string name="imgconv_done_read_only">ಪರಿವರ್ತಿಸಲಾಗಿದೆ! (ಮೂಲ ಓದಲು ಮಾತ್ರ — ಪ್ರತಿ ಉಳಿಸಲು ಕೆಳಗಿನ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ)</string>
+    <string name="imgconv_done">%1$s ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ!</string>
+    <string name="imgconv_failed">ಪರಿವರ್ತಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="imgconv_button">%1$s ಗೆ ಪರಿವರ್ತಿಸಿ</string>
+
+    <!-- feature/image/ImageBatchShrinkScreen.kt -->
+    <string name="batch_max_toast">ಒಮ್ಮೆಗೆ %1$d ಫೋಟೋಗಳವರೆಗೆ</string>
+    <string name="batch_select">ಕುಗ್ಗಿಸಲು ಫೋಟೋಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="add_more_photos">ಇನ್ನಷ್ಟು ಫೋಟೋ ಸೇರಿಸಿ</string>
+    <string name="batch_pick_hint">%1$d ಫೋಟೋಗಳವರೆಗೆ ಆರಿಸಿ; ಪ್ರತಿಯೊಂದೂ ಒಂದೇ ಮಿತಿಗೆ ಕುಗ್ಗುತ್ತದೆ</string>
+    <string name="selected_tap_add_more">%1$d ಆಯ್ಕೆ • ಇನ್ನಷ್ಟು ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="clear_all">ಎಲ್ಲಾ ಅಳಿಸಿ</string>
+    <string name="batch_target">ಪ್ರತಿ ಫೋಟೋವನ್ನು ಇದರೊಳಗೆ ಕುಗ್ಗಿಸಿ</string>
+    <string name="batch_size_range">%1$d ರಿಂದ %2$d KB ರೊಳಗಿನ ಗಾತ್ರ ನಮೂದಿಸಿ</string>
+    <string name="batch_keeps_resolution">ಸಾಧ್ಯವಾದರೆ ಪೂರ್ಣ ರೆಸಲ್ಯೂಶನ್ ಉಳಿಸುತ್ತದೆ, ಗುಣಮಟ್ಟದಿಂದ ಮಾತ್ರ ಗಾತ್ರ ತಲುಪದಿದ್ದರೆ ಅಳತೆ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. JPEG ಆಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="batch_progress">%2$d ರಲ್ಲಿ %1$d ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="batch_unreadable">ಈ ಫೋಟೋ ಓದಲಾಗಲಿಲ್ಲ</string>
+    <string name="batch_shrink_n">%1$d ಫೋಟೋಗಳನ್ನು ಕುಗ್ಗಿಸಿ</string>
+    <string name="remove_item">%1$s ತೆಗೆಯಿರಿ</string>
+    <string name="batch_still_size">ಇನ್ನೂ %1$s: ಇನ್ನಷ್ಟು ಚಿಕ್ಕದಾಗದು</string>
+
+    <!-- feature/pdf/PdfMergeScreen.kt -->
+    <string name="skipped_file">%1$s ಬಿಡಲಾಗಿದೆ</string>
+    <string name="merge_select">ಜೋಡಿಸಲು PDF ಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="add_more_pdfs">ಇನ್ನಷ್ಟು PDF ಸೇರಿಸಿ</string>
+    <string name="merge_pick_hint">ಎರಡು ಅಥವಾ ಹೆಚ್ಚು PDF ಆರಿಸಿ</string>
+    <string name="merge_tap_add">ಕೆಳಗಿನ ಪಟ್ಟಿಗೆ ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="merge_order">ಜೋಡಣೆ ಕ್ರಮ: ಮೇಲಿನಿಂದ ಕೆಳಗೆ  •  %1$s</string>
+    <string name="merge_need_more">ಜೋಡಿಸಲು ಕನಿಷ್ಠ ಇನ್ನೊಂದು PDF ಸೇರಿಸಿ.</string>
+    <string name="merge_progress">%1$d PDF ಗಳನ್ನು ಜೋಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="merge_done">%1$d PDF ಗಳನ್ನು ಒಂದಾಗಿಸಲಾಗಿದೆ (%2$s)!</string>
+    <string name="merge_failed">PDF ಜೋಡಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="merge_n">%1$d PDF ಜೋಡಿಸಿ</string>
+    <string name="unlocked_with_password">ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="move_item_up">%1$s ಮೇಲಕ್ಕೆ ಸರಿಸಿ</string>
+    <string name="move_item_down">%1$s ಕೆಳಕ್ಕೆ ಸರಿಸಿ</string>
+    <plurals name="merge_unreadable">
+        <item quantity="one">%d ಫೈಲ್ ಓದಬಹುದಾದ PDF ಅಲ್ಲ, ಬಿಡಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಫೈಲ್‌ಗಳು ಓದಬಹುದಾದ PDF ಅಲ್ಲ, ಬಿಡಲಾಗಿದೆ</item>
+    </plurals>
+
+    <!-- feature/image/DocumentScanScreen.kt -->
+    <string name="incoming_shared_photo">ಹಂಚಿಕೊಂಡು ಬಂದ ಫೋಟೋ: %1$s</string>
+    <string name="scan_job_running">ಇನ್ನೊಂದು ಫೋಟೋದ ಸ್ಕ್ಯಾನ್ ನಡೆಯುತ್ತಿದೆ. ಈ ಹೊಸ ಫೈಲ್‌ಗೆ ಬದಲಿಸಿ ಅಥವಾ ಇದನ್ನು ಬಿಡಿ.</string>
+    <string name="scan_select">ಡಾಕ್ಯುಮೆಂಟ್ ಅಥವಾ ರಸೀದಿಯ ಫೋಟೋ ಆರಿಸಿ</string>
+    <string name="scan_preview">ಡಾಕ್ಯುಮೆಂಟ್ ಮುನ್ನೋಟ</string>
+    <string name="scan_progress">ಪುಟ ನೇರಗೊಳಿಸಿ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="scan_done">ಪುಟ ಸ್ಕ್ಯಾನ್ ಆಗಿದೆ</string>
+    <string name="scan_failed">ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗಲಿಲ್ಲ</string>
+    <string name="scan_button">ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="scan_take_photo">ಫೋಟೋ ತೆಗೆಯಿರಿ</string>
+    <string name="scan_no_camera">ಕ್ಯಾಮೆರಾ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="scan_crop_hint">ಮೂಲೆಗಳನ್ನು ಪುಟದ ಅಂಚುಗಳಿಗೆ ಎಳೆಯಿರಿ</string>
+    <string name="scan_edges_found">ಪುಟದ ಅಂಚುಗಳು ಸಿಕ್ಕಿವೆ. ಹೊಂದಿಸಲು ಮೂಲೆಯನ್ನು ಎಳೆಯಿರಿ</string>
+    <string name="scan_edges_not_found">ಪುಟ ಸಿಗಲಿಲ್ಲ. ಮೂಲೆಗಳನ್ನು ಅದರ ಅಂಚುಗಳಿಗೆ ಎಳೆಯಿರಿ</string>
+    <string name="scan_whole_photo">ಪೂರ್ಣ ಫೋಟೋ</string>
+    <string name="scan_reset_corners">ಮರುಹೊಂದಿಸಿ</string>
+    <string name="scan_bad_corners">ಮೂಲೆಗಳು ಅಡ್ಡಹಾಯುತ್ತಿವೆ ಅಥವಾ ತುಂಬಾ ಹತ್ತಿರವಿವೆ. ಅವುಗಳನ್ನು ಪುಟದ ನಾಲ್ಕು ಮೂಲೆಗಳಿಗೆ ಎಳೆಯಿರಿ.</string>
+    <string name="scan_preview_failed">ಈ ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
+    <string name="scan_style">ಸ್ಕ್ಯಾನ್ ಶೈಲಿ</string>
+    <string name="scan_mode_bw">ಕಪ್ಪು-ಬಿಳುಪು</string>
+    <string name="scan_mode_gray">ಬೂದು</string>
+    <string name="scan_mode_color">ಬಣ್ಣ</string>
+    <string name="scan_mode_bw_hint">ಬಿಳಿಯ ಮೇಲೆ ಶುದ್ಧ ಕಪ್ಪು ಅಕ್ಷರ. ಅತಿ ಚಿಕ್ಕ ಫೈಲ್; ಫಾರ್ಮ್‌ಗಳು ಮತ್ತು ಮುದ್ರಿತ ಪುಟಗಳಿಗೆ ಉತ್ತಮ.</string>
+    <string name="scan_mode_gray_hint">ನೆರಳು ತೆಗೆದು ಛಾಯೆ ಉಳಿಸುತ್ತದೆ. ಕೈಬರಹ ಮತ್ತು ಪೆನ್ಸಿಲ್‌ಗೆ ಉತ್ತಮ.</string>
+    <string name="scan_mode_color_hint">ನೆರಳು ತೆಗೆದು ಬಣ್ಣ ಉಳಿಸುತ್ತದೆ. ಮುದ್ರೆಗಳು, ನೀಲಿ ಶಾಯಿಯ ಸಹಿಗಳು ಮತ್ತು ಫೋಟೋಗಳಿಗೆ.</string>
+    <string name="scan_strength">ಸ್ವಚ್ಛತೆಯ ತೀವ್ರತೆ: %1$d%%</string>
+
+    <!-- feature/image/PaletteExtractorScreen.kt -->
+    <string name="incoming_shared_image">ಹಂಚಿಕೊಂಡು ಬಂದ ಚಿತ್ರ: %1$s</string>
+    <string name="palette_job_running">ಇನ್ನೊಂದು ಫೋಟೋದಲ್ಲಿ ಹೊರತೆಗೆಯುವಿಕೆ ನಡೆಯುತ್ತಿದೆ. ಈ ಹೊಸ ಚಿತ್ರಕ್ಕೆ ಬದಲಿಸಿ ಅಥವಾ ಇದನ್ನು ಬಿಡಿ.</string>
+    <string name="switch_to_new_image">ಹೊಸ ಚಿತ್ರಕ್ಕೆ ಬದಲಿಸಿ</string>
+    <string name="palette_select">ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್ ಪಡೆಯಲು ಫೋಟೋ ಆರಿಸಿ</string>
+    <string name="palette_extracted">ಹೊರತೆಗೆದ ಮುಖ್ಯ ಬಣ್ಣಗಳು</string>
+    <string name="palette_copied_all">ಪ್ಯಾಲೆಟ್‌ನ ಎಲ್ಲಾ ಬಣ್ಣಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="copy_all">ಎಲ್ಲಾ ನಕಲಿಸಿ</string>
+    <string name="copied_value">%1$s ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="copy_value">%1$s ನಕಲಿಸಿ</string>
+
+    <!-- feature/pdf/ImagesToPdfScreen.kt -->
+    <string name="i2p_select">ಜೋಡಿಸಲು ಫೋಟೋಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="i2p_tap_hint">ಒಂದು ಅಥವಾ ಹಲವು ಚಿತ್ರಗಳನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="page_order_top_bottom">ಪುಟದ ಕ್ರಮ: ಮೇಲಿನಿಂದ ಕೆಳಗೆ</string>
+    <string name="i2p_progress">ಫೋಟೋಗಳನ್ನು PDF ಆಗಿ ಜೋಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="i2p_done">%1$s ನೊಂದಿಗೆ PDF ಸಿದ್ಧ!</string>
+    <string name="i2p_failed">PDF ರಚಿಸಲು ವಿಫಲವಾಯಿತು</string>
+    <string name="i2p_button">PDF ರಚಿಸಿ</string>
+
+    <!-- shared -->
+    <string name="pw_named_prompt">\"%1$s\" ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತವಾಗಿದೆ. ಮುಂದುವರಿಯಲು ಅದರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
+    <string name="pw_wrong">ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="pw_prompt">ಈ PDF ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತವಾಗಿದೆ. ಮುಂದುವರಿಯಲು ಅದರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
+    <string name="pw_needed">ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು</string>
+    <string name="pw_dismissed">ಈ PDF ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತವಾಗಿದೆ. ಮತ್ತೆ ಆರಿಸಿ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
+
+    <!-- core/jobs/ToolJobService.kt -->
+    <string name="notif_working_n">%1$d ಕೆಲಸಗಳು ನಡೆಯುತ್ತಿವೆ</string>
+    <string name="notif_working_one">%1$s: ನಡೆಯುತ್ತಿದೆ…</string>
+    <string name="notif_working">ನಡೆಯುತ್ತಿದೆ…</string>
+    <string name="notif_channel_running">ನಡೆಯುತ್ತಿರುವ ಕೆಲಸಗಳು</string>
+    <string name="notif_channel_done">ಮುಗಿದ ಕೆಲಸಗಳು</string>
+    <string name="notif_failed_text">ವಿಫಲ: %1$s</string>
+    <string name="notif_success_text">%1$s ಉಳಿಸಲು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="notif_finished_text">ಮುಗಿದಿದೆ. ಫಲಿತಾಂಶ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="notif_title_failed">%1$s ವಿಫಲವಾಯಿತು</string>
+    <string name="notif_title_done">%1$s ಮುಗಿದಿದೆ</string>
+
+    <!-- shared -->
+    <string name="video_wait">ಇನ್ನೊಂದು ವೀಡಿಯೊ ಕೆಲಸ ಮುಗಿಯಲು ಕಾಯಲಾಗುತ್ತಿದೆ...</string>
+
+    <!-- core/util/FileUtils.kt -->
+    <string name="output_missing">ಫಲಿತಾಂಶ ಫೈಲ್ ಇಲ್ಲ</string>
+    <string name="share_output">ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_n_files">%1$d ಫೈಲ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="open_with">ಇದರಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="no_app_to_open">ಈ ಫೈಲ್ ತೆರೆಯಲು ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="file_open_denied">ಫೈಲ್ ತೆರೆಯಲು ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ</string>
+    <string name="file_open_failed">ಫೈಲ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ: %1$s</string>
+
+    <!-- engine/video/VideoEngine.kt -->
+    <string name="vid_compressing_start">ವೀಡಿಯೊ ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="vid_compressing_pct">ವೀಡಿಯೊ ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ (%1$s)... %2$d%%</string>
+    <string name="vid_label_pct">%1$s (%2$s)... %3$d%%</string>
+    <string name="vid_under_target">%1$s ಒಳಗೆ ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="vid_over_retry">ಸ್ವಲ್ಪ ಹೆಚ್ಚಾಗಿದೆ, ಮತ್ತೆ ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="vid_converting">MP4 ಗೆ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="vid_converting_pct">MP4 ಗೆ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ (%1$s)... %2$d%%</string>
+    <string name="vid_encoder_retry">%1$s ಎನ್‌ಕೋಡರ್ ವಿಫಲವಾಯಿತು, H.264 ಆಗಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="vid_burning">ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="vid_burning_pct">ಉಪಶೀರ್ಷಿಕೆ ಅಳವಡಿಸಲಾಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="vid_extracting">ಆಡಿಯೊ ಹೊರತೆಗೆಯಲಾಗುತ್ತಿದೆ...</string>
+    <string name="vid_extracting_pct">ಆಡಿಯೊ ಹೊರತೆಗೆಯಲಾಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="vid_decoding_pct">ಆಡಿಯೊ ಡೀಕೋಡ್ ಆಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="vid_removing_pct">ಆಡಿಯೊ ತೆಗೆಯಲಾಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="vid_trimming_pct">ಕತ್ತರಿಸಲಾಗುತ್ತಿದೆ... %1$d%%</string>
+    <string name="vid_gif_frame">GIF ಫ್ರೇಮ್ %2$d ರಲ್ಲಿ %1$d ಎನ್‌ಕೋಡ್ ಆಗುತ್ತಿದೆ...</string>
+
+    <!-- engine/pdf/PdfEngine.kt -->
+    <string name="pdf_target_recompress">ಚಿತ್ರಗಳನ್ನು %1$d dpi ಗೆ ಕುಗ್ಗಿಸಲಾಗುತ್ತಿದೆ (%3$d ರಲ್ಲಿ %2$d ನೇ ಪ್ರಯತ್ನ)…</string>
+    <string name="pdf_target_raster">ಪುಟಗಳನ್ನು %1$d dpi ಯಲ್ಲಿ ಚಿತ್ರಗಳಾಗಿ ಉಳಿಸಲಾಗುತ್ತಿದೆ: %3$d ರಲ್ಲಿ %2$d ನೇ ಪುಟ…</string>
+
+    <!-- feature/pdf/PdfOrganizeScreen.kt -->
+    <string name="organize_hint">ಆರಿಸಲು ಪುಟಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="select_all">ಎಲ್ಲಾ ಆರಿಸಿ</string>
+    <string name="rotate_left">ಎಡಕ್ಕೆ</string>
+    <string name="rotate_right">ಬಲಕ್ಕೆ</string>
+    <string name="move_earlier">ಹಿಂದಕ್ಕೆ</string>
+    <string name="move_later">ಮುಂದಕ್ಕೆ</string>
+    <string name="delete_pages">ತೆಗೆಯಿರಿ</string>
+    <string name="organize_start_over">ಮತ್ತೆ ಆರಂಭಿಸಿ</string>
+    <plurals name="organize_selected">
+        <item quantity="one">%d ಪುಟ ಆಯ್ಕೆ</item>
+        <item quantity="other">%d ಪುಟಗಳು ಆಯ್ಕೆ</item>
+    </plurals>
+    <plurals name="organized_pages">
+        <item quantity="one">%d ಪುಟದ PDF ಉಳಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಪುಟಗಳ PDF ಉಳಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <string name="organizing">ಪುಟಗಳನ್ನು ಮರುಜೋಡಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="organize_failed">ಪುಟಗಳನ್ನು ಮರುಜೋಡಿಸಲಾಗಲಿಲ್ಲ</string>
+    <string name="organize_original_unchanged">ಹೊಸ PDF ಉಳಿಸಲಾಗಿದೆ. ಮೂಲ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="organize_page_desc">ಮೂಲದ %1$d ನೇ ಪುಟ, ಈಗ %3$d ರಲ್ಲಿ %2$d ನೇ ಸ್ಥಾನ</string>
+</resources>
