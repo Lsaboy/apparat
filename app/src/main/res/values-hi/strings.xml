@@ -60,8 +60,8 @@
     <string name="tool_portal_photo">पोर्टल फ़ोटो मेकर</string>
     <string name="tool_portal_photo_desc">फ़ोटो या हस्ताक्षर को ठीक उसी पिक्सेल साइज़ और KB सीमा में काटें जो परीक्षा या KYC पोर्टल माँगता है।</string>
     <string name="tool_document_scan_short">दस्तावेज़ स्कैन</string>
-    <string name="tool_document_scan">दस्तावेज़ और रसीद सुधारें</string>
-    <string name="tool_document_scan_desc">दस्तावेज़ों और रसीदों की फ़ोटो को साफ़, गहरे कंट्रास्ट वाले स्कैन में बदलें।</string>
+    <string name="tool_document_scan">दस्तावेज़ स्कैनर</string>
+    <string name="tool_document_scan_desc">कैमरे या फ़ोटो से दस्तावेज़ स्कैन करें: पेज तक काटें, सीधा करें और परछाईं हटाएँ।</string>
     <string name="tool_palette_extractor_short">रंग पैलेट</string>
     <string name="tool_palette_extractor">रंग और पैलेट निकालें</string>
     <string name="tool_palette_extractor_desc">फ़ोटो से मुख्य रंग और उनके HEX कोड निकालें।</string>
@@ -803,15 +803,27 @@
 
     <!-- feature/image/DocumentScanScreen.kt -->
     <string name="incoming_shared_photo">शेयर की गई फ़ोटो आई: %1$s</string>
-    <string name="scan_job_running">दूसरी फ़ोटो पर अभी काम चल रहा है। इस नई फ़ाइल पर जाएँ या इसे हटा दें।</string>
+    <string name="scan_job_running">दूसरी फ़ोटो का स्कैन चल रहा है। इस नई फ़ाइल पर जाएँ या इसे हटा दें।</string>
     <string name="scan_select">दस्तावेज़ या रसीद की फ़ोटो चुनें</string>
     <string name="scan_preview">दस्तावेज़ की झलक</string>
-    <string name="scan_contrast">कंट्रास्ट बढ़ाएँ: %1$sx</string>
-    <string name="scan_mono">ब्लैक एंड व्हाइट मोड</string>
-    <string name="scan_progress">स्कैन का कंट्रास्ट बढ़ाया जा रहा है...</string>
-    <string name="scan_done">दस्तावेज़ साफ़ स्कैन में बदल गया!</string>
-    <string name="scan_failed">दस्तावेज़ साफ़ नहीं हो सका</string>
-    <string name="scan_button">दस्तावेज़ स्कैन साफ़ करें</string>
+    <string name="scan_progress">पेज सीधा और साफ़ किया जा रहा है…</string>
+    <string name="scan_done">पेज स्कैन हो गया</string>
+    <string name="scan_failed">दस्तावेज़ स्कैन नहीं हो सका</string>
+    <string name="scan_button">दस्तावेज़ स्कैन करें</string>
+    <string name="scan_take_photo">फ़ोटो खींचें</string>
+    <string name="scan_no_camera">कोई कैमरा ऐप नहीं मिला</string>
+    <string name="scan_crop_hint">कोनों को पेज के किनारों तक खींचें</string>
+    <string name="scan_reset_corners">रीसेट</string>
+    <string name="scan_bad_corners">कोने एक-दूसरे को काट रहे हैं या बहुत पास हैं। उन्हें पेज के चारों कोनों पर वापस खींचें।</string>
+    <string name="scan_preview_failed">यह फ़ोटो नहीं खुल सकी</string>
+    <string name="scan_style">स्कैन का प्रकार</string>
+    <string name="scan_mode_bw">ब्लैक एंड व्हाइट</string>
+    <string name="scan_mode_gray">ग्रे</string>
+    <string name="scan_mode_color">रंगीन</string>
+    <string name="scan_mode_bw_hint">सफ़ेद पर गहरा काला टेक्स्ट। सबसे छोटी फ़ाइल; फ़ॉर्म और छपे पेज के लिए सबसे अच्छा।</string>
+    <string name="scan_mode_gray_hint">परछाईं हटती है, शेडिंग बनी रहती है। हाथ की लिखावट और पेंसिल के लिए अच्छा।</string>
+    <string name="scan_mode_color_hint">परछाईं हटती है, रंग बने रहते हैं। मुहर, नीली स्याही के हस्ताक्षर और फ़ोटो के लिए।</string>
+    <string name="scan_strength">सफ़ाई की तीव्रता: %1$d%%</string>
 
     <!-- feature/image/PaletteExtractorScreen.kt -->
     <string name="incoming_shared_image">शेयर की गई इमेज आई: %1$s</string>

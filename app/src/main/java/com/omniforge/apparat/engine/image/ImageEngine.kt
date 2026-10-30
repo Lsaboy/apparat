@@ -555,46 +555,54 @@ object ImageEngine {
     }
 
     /**
-     * Enhances document photos (receipts, pages) into clean high-contrast black & white scans.
+     * Scans a page: cuts out the four [corners] (as fractions of the photo, TL, TR, BR, BL),
+     * straightens it into a rectangle and cleans it up with [DocScan.clean] in [mode].
      */
-    suspend fun enhanceDocumentScan(
+    suspend fun scanDocument(
         context: Context,
         inputUri: Uri,
-        contrastMultiplier: Float = 1.8f,
-        convertToMonochrome: Boolean = true
+        corners: List<ScanPoint> = DocScan.FULL_PAGE,
+        mode: ScanMode = ScanMode.BLACK_WHITE,
+        strength: Float = 0.5f,
+        onProgress: (Float) -> Unit = {}
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
-            // Input + output bitmap are alive together, so use a smaller budget.
+            require(DocScan.isValidQuad(corners)) { "The corners don't make a page" }
+            // The photo and the straightened page are alive together, so use a smaller budget.
             val original = BitmapDecoder.decode(context, inputUri, maxPixels = 16_000_000L)
+            val (w, h) = DocScan.outputSize(corners, original.width, original.height)
 
-            val outputBitmap = Bitmap.createBitmap(original.width, original.height, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(outputBitmap)
+            val page = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(page)
             canvas.drawColor(Color.WHITE) // transparent areas would turn black in the JPEG
-            val paint = Paint()
-
-            val cm = ColorMatrix()
-            if (convertToMonochrome) {
-                cm.setSaturation(0f)
+            val src = FloatArray(8)
+            corners.forEachIndexed { i, p ->
+                src[2 * i] = p.x * original.width
+                src[2 * i + 1] = p.y * original.height
             }
-            val scale = contrastMultiplier
-            val translate = (-0.5f * scale + 0.5f) * 255f
-            val contrastMatrix = ColorMatrix(floatArrayOf(
-                scale, 0f, 0f, 0f, translate,
-                0f, scale, 0f, 0f, translate,
-                0f, 0f, scale, 0f, translate,
-                0f, 0f, 0f, 1f, 0f
-            ))
-            cm.postConcat(contrastMatrix)
-            paint.colorFilter = ColorMatrixColorFilter(cm)
-
-            canvas.drawBitmap(original, 0f, 0f, paint)
+            val dst = floatArrayOf(0f, 0f, w.toFloat(), 0f, w.toFloat(), h.toFloat(), 0f, h.toFloat())
+            val matrix = Matrix()
+            check(matrix.setPolyToPoly(src, 0, dst, 0, 4)) { "The corners don't make a page" }
+            canvas.drawBitmap(original, matrix, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
             original.recycle()
+            onProgress(0.2f)
+
+            DocScan.clean(
+                width = w,
+                height = h,
+                mode = mode,
+                strength = strength,
+                readRow = { y, row -> page.getPixels(row, 0, w, 0, y, w, 1) },
+                writeRow = { y, row -> page.setPixels(row, 0, w, 0, y, w, 1) },
+                onProgress = { onProgress(0.2f + 0.7f * it) }
+            )
+            page.setHasAlpha(false)
 
             val outputFile = FileUtils.createTempOutputFile(context, "scanned_doc", ".jpg")
             FileOutputStream(outputFile).use { out ->
-                outputBitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
+                page.compress(Bitmap.CompressFormat.JPEG, 92, out)
             }
-            outputBitmap.recycle()
+            page.recycle()
             outputFile
         }
     }

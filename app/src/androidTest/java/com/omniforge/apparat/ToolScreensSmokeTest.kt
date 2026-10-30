@@ -54,7 +54,7 @@ class ToolScreensSmokeTest(private val route: String, private val title: String)
             "image_shrink" to "Shrink Image",
             "image_batch_shrink" to "Batch Photo Shrink",
             "portal_photo" to "Portal Photo Maker",
-            "document_scan" to "Document & Receipt Enhancer",
+            "document_scan" to "Document Scanner",
             "palette_extractor" to "Palette & Color Extractor",
             "image_convert" to "Convert Image",
             "exif_strip" to "EXIF Metadata Stripper",

@@ -61,8 +61,8 @@
     <string name="tool_portal_photo">Portal Photo Maker</string>
     <string name="tool_portal_photo_desc">Crop a photo or signature to the exact pixel size and KB range an exam or KYC portal asks for.</string>
     <string name="tool_document_scan_short">Scan Doc</string>
-    <string name="tool_document_scan">Document &amp; Receipt Enhancer</string>
-    <string name="tool_document_scan_desc">Turn photos of documents and receipts into clean, high-contrast scans.</string>
+    <string name="tool_document_scan">Document Scanner</string>
+    <string name="tool_document_scan_desc">Scan a document with the camera or a photo: crop to the page, straighten it and remove shadows.</string>
     <string name="tool_palette_extractor_short">Palette</string>
     <string name="tool_palette_extractor">Palette &amp; Color Extractor</string>
     <string name="tool_palette_extractor_desc">Extract dominant colors and HEX codes directly from photos.</string>
@@ -804,15 +804,27 @@
 
     <!-- feature/image/DocumentScanScreen.kt -->
     <string name="incoming_shared_photo">Incoming shared photo: %1$s</string>
-    <string name="scan_job_running">Enhancement is currently running on another photo. Switch to this new file or dismiss it.</string>
+    <string name="scan_job_running">A scan is running on another photo. Switch to this new file or dismiss it.</string>
     <string name="scan_select">Select Photo of Document or Receipt</string>
     <string name="scan_preview">Document Preview</string>
-    <string name="scan_contrast">Contrast Boost: %1$sx</string>
-    <string name="scan_mono">Monochrome / B&amp;W Mode</string>
-    <string name="scan_progress">Enhancing scan contrast...</string>
-    <string name="scan_done">Document enhanced into clean scan!</string>
-    <string name="scan_failed">Failed to enhance document</string>
-    <string name="scan_button">Enhance Document Scan</string>
+    <string name="scan_progress">Straightening and cleaning the page…</string>
+    <string name="scan_done">Page scanned</string>
+    <string name="scan_failed">Couldn\'t scan the document</string>
+    <string name="scan_button">Scan Document</string>
+    <string name="scan_take_photo">Take a Photo</string>
+    <string name="scan_no_camera">No camera app found</string>
+    <string name="scan_crop_hint">Drag the corners to the page edges</string>
+    <string name="scan_reset_corners">Reset</string>
+    <string name="scan_bad_corners">The corners cross over or are too close. Drag them back to the page\'s four corners.</string>
+    <string name="scan_preview_failed">Couldn\'t open this photo</string>
+    <string name="scan_style">Scan style</string>
+    <string name="scan_mode_bw">B&amp;W</string>
+    <string name="scan_mode_gray">Grey</string>
+    <string name="scan_mode_color">Colour</string>
+    <string name="scan_mode_bw_hint">Pure black text on white. Smallest file; best for forms and printed pages.</string>
+    <string name="scan_mode_gray_hint">Shadows removed, shading kept. Good for handwriting and pencil.</string>
+    <string name="scan_mode_color_hint">Shadows removed, colours kept. For stamps, signatures in blue ink and photos.</string>
+    <string name="scan_strength">Cleanup strength: %1$d%%</string>
 
     <!-- feature/image/PaletteExtractorScreen.kt -->
     <string name="incoming_shared_image">Incoming shared image: %1$s</string>

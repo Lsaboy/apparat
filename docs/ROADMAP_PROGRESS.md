@@ -42,7 +42,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 15 | Instrumented smoke tests | 7.10 | M | done |
 | 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | done |
 | 17 | Organize PDF pages | 7.4 | L | done |
-| 18 | Document scanner upgrade | 7.7 | L | todo |
+| 18 | Document scanner upgrade | 7.7 | L | done |
 
 Hindi UI sits last among the M items so features added before it get translated in one pass;
 the two L items after it add their strings in both languages.
@@ -208,3 +208,18 @@ the two L items after it add their strings in both languages.
   turned right gave 5 pages in the order 1, 2, 5, 3, 4 with page 2 at 90° (`pdfinfo`, `pdftotext`);
   the greyed-out buttons, Start over, dark mode and Hindi all checked, plus a screen recording of
   selecting and clearing.
+- **18 Document scanner upgrade:** the tool is now called Document Scanner. Corner handles have a
+  24dp touch margin, and while one is dragged a magnifier shows the area under the finger; near the
+  top edge it moves beside the corner instead of above it. Three scan styles: B&W (Bradley adaptive
+  threshold), Grey and Colour (divide by the local paper brightness, then darken ink), with a
+  Cleanup strength slider. Colour flattens each channel against its own local mean, so cream or
+  tinted paper comes out white while blue ink and stamps keep their colour. The maths lives in
+  `DocScan` (pure Kotlin, 13 unit tests, including a brute-force check of the sliding-window mean).
+  The result card's duplicate preview is gone, and "Continue with…" offers Photos to PDF and Shrink
+  Photo. Two app-wide fixes found while testing that, each in its own commit: a chain action's file
+  now goes only to the tool it opens (the source tool, still on screen during the slide, used to
+  take it), and going back from the chained tool keeps the source tool's file and result (its state
+  used to be cleared as soon as it left the screen, not only when it was closed). Checked on the
+  emulator: a tilted test page cropped and scanned in B&W came out 424 KB (93% smaller), sent to
+  Photos to PDF and Shrink Photo, with back keeping the scan both times and closing the tool still
+  clearing it.
