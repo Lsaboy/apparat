@@ -120,7 +120,7 @@ fun CustomizationScreen(
                         Text(
                             text = stringResource(R.string.settings_title),
                             style = MaterialTheme.typography.titleSmall.copy(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = LabelFont,
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 1.sp,
                                 color = MaterialTheme.colorScheme.onBackground
@@ -158,7 +158,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_appearance),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -201,7 +201,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_language),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -234,7 +234,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_accent),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -293,7 +293,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_launcher_icon),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -351,7 +351,7 @@ fun CustomizationScreen(
                                     Text(
                                         text = stringResource(variant.displayName),
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontFamily = FontFamily.Monospace,
+                                            fontFamily = LabelFont,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                         )
@@ -375,7 +375,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_save_files_to),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -384,7 +384,7 @@ fun CustomizationScreen(
                     Text(
                         text = destinationLabel,
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -433,7 +433,7 @@ fun CustomizationScreen(
                     Text(
                         text = stringResource(R.string.settings_original_mode),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -669,7 +669,7 @@ private fun SettingsGroupCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = LabelFont,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

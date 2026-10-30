@@ -4,9 +4,12 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.omniforge.apparat.core.settings.ThemeStyle
@@ -163,3 +166,12 @@ fun readableTextColor(accent: Color, background: Color, ink: Color): Color {
 @Composable
 fun accentText(accent: Color): Color =
     readableTextColor(accent, MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface)
+
+/**
+ * The monospace "industrial" label face. Devanagari has no monospace glyphs, so in Hindi the words
+ * fall back to a proportional font while the spaces stay monospace-wide, which leaves wide gaps
+ * between words; there the labels use the normal font instead.
+ */
+val LabelFont: FontFamily
+    @Composable @ReadOnlyComposable
+    get() = if (LocalConfiguration.current.locales[0].language == "hi") FontFamily.Default else FontFamily.Monospace

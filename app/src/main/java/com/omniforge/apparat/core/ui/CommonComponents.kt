@@ -232,7 +232,7 @@ fun <T> BraunSegmentedControl(
                         Text(
                             text = labelForOption(option),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = LabelFont,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                 letterSpacing = 0.5.sp,
@@ -326,7 +326,7 @@ fun FirstBootAppearanceDialog(
                 Text(
                     text = stringResource(R.string.select_appearance),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontFamily = FontFamily.Monospace,
+                        fontFamily = LabelFont,
                         letterSpacing = 1.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -371,7 +371,7 @@ fun FirstBootAppearanceDialog(
                                 Text(
                                     text = stringResource(style.displayName).uppercase(),
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontFamily = FontFamily.Monospace,
+                                        fontFamily = LabelFont,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -405,7 +405,7 @@ fun FirstBootAppearanceDialog(
                 Text(
                     text = stringResource(R.string.confirm_selection),
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontFamily = FontFamily.Monospace,
+                        fontFamily = LabelFont,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp
                     )

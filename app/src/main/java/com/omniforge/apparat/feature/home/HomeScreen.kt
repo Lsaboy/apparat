@@ -195,7 +195,7 @@ fun HomeScreen(
                         Text(
                             text = stringResource(R.string.home_model_line, ALL_TOOLS.size),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = LabelFont,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 11.sp
                             )
@@ -275,7 +275,7 @@ fun HomeScreen(
                                 Text(
                                     text = stringResource(R.string.home_search_hint),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                    fontFamily = FontFamily.Monospace,
+                                    fontFamily = LabelFont,
                                     fontSize = 11.5.sp
                                 )
                             }
@@ -285,7 +285,7 @@ fun HomeScreen(
                                 singleLine = true,
                                 textStyle = TextStyle(
                                     color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = FontFamily.Monospace,
+                                    fontFamily = LabelFont,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Normal
                                 ),
@@ -421,7 +421,7 @@ fun HomeScreen(
                         Text(
                             text = stringResource(R.string.home_quick_shortcuts),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = LabelFont,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 1.sp,
@@ -465,7 +465,7 @@ fun HomeScreen(
                             else -> stringResource(R.string.home_all_tools, filteredTools.size)
                         },
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             letterSpacing = 1.sp
@@ -475,7 +475,7 @@ fun HomeScreen(
                     Text(
                         text = stringResource(if (isGridView) R.string.home_grid else R.string.home_list),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp
                         )
@@ -533,7 +533,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
             Text(
                 text = stringResource(R.string.home_recent_results),
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = LabelFont,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,
@@ -545,7 +545,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                 modifier = Modifier.height(32.dp)
             ) {
-                Text(stringResource(R.string.home_clear_caps), fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.home_clear_caps), fontFamily = LabelFont, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -569,7 +569,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
                     Text(
                         text = if (expanded) stringResource(R.string.home_show_fewer) else stringResource(R.string.home_show_all, results.size),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = LabelFont,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp
@@ -625,7 +625,7 @@ private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit,
             Text(
                 text = "$ext · ${FileUtils.formatFileSize(file.length())} · ${LocalContext.current.let { c -> RecentResults.ago(result.at, now, c.getString(R.string.ago_just_now), { c.getString(R.string.ago_minutes, it) }, { c.getString(R.string.ago_hours, it) }) }}",
                 style = MaterialTheme.typography.bodySmall.copy(
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = LabelFont,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 ),
@@ -758,7 +758,7 @@ fun ToolGridCard(
                         Text(
                             text = stringResource(tool.badge).uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = LabelFont,
                                 color = accentText(tool.category.color),
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold
@@ -866,7 +866,7 @@ fun ToolListCard(
                             Text(
                                 text = stringResource(tool.badge).uppercase(),
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontFamily = FontFamily.Monospace,
+                                    fontFamily = LabelFont,
                                     color = tool.category.color,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold
