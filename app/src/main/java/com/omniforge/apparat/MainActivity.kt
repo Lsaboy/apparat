@@ -72,6 +72,8 @@ class MainActivity : ComponentActivity() {
         val uris: List<Uri> = emptyList(),
         val mimeType: String? = null,
         val text: String? = null,
+        /** The tool a chain action sent this to; null for a file shared from another app. */
+        val target: String? = null,
         val token: Long = System.currentTimeMillis()
     )
 
@@ -99,10 +101,10 @@ class MainActivity : ComponentActivity() {
             ) {
                 val navController = rememberNavController()
 
-                val payload = currentSharedPayload
-                val incomingUri = payload?.uri
-                val incomingMimeType = payload?.mimeType
-                val incomingText = payload?.text
+                // A chain action's file goes only to the tool it was sent to. The tool it came from
+                // is still on screen while the next one slides in, and would otherwise take it first.
+                fun payloadFor(route: String): SharedPayload? =
+                    currentSharedPayload?.takeIf { it.target == null || it.target == route }
 
                 // Handle deep links and notification taps via buffered events
                 LaunchedEffect(navController) {
@@ -123,7 +125,7 @@ class MainActivity : ComponentActivity() {
                         "hash_verifier" -> "*/*"
                         else -> null
                     }
-                    currentSharedPayload = SharedPayload(uri = uri, mimeType = mime)
+                    currentSharedPayload = SharedPayload(uri = uri, mimeType = mime, target = route)
                     navController.navigate(route)
                 }
 
@@ -154,10 +156,11 @@ class MainActivity : ComponentActivity() {
                     popExitTransition = { fadeOut(animationSpec = tween(180)) + slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, tween(220)) }
                 ) {
                     composable("home") {
+                        val payload = payloadFor("home")
                         HomeScreen(
                             appSettings = appSettings,
-                            sharedUri = incomingUri,
-                            sharedMimeType = incomingMimeType,
+                            sharedUri = payload?.uri,
+                            sharedMimeType = payload?.mimeType,
                             onNavigateToTool = { route -> navController.navigate(route) },
                             onNavigateToSettings = { navController.navigate("settings") },
                             onDismissSharedPayload = { currentSharedPayload = null },
@@ -176,7 +179,8 @@ class MainActivity : ComponentActivity() {
 
                     // PDF Tools
                     composable("pdf_unlock") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_unlock")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfUnlockScreen(
                             initialUri = targetUri,
@@ -184,7 +188,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_protect") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_protect")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfProtectScreen(
                             initialUri = targetUri,
@@ -192,7 +197,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_stamp") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_stamp")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfStampScreen(
                             initialUri = targetUri,
@@ -200,7 +206,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_sign") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_sign")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfSignScreen(
                             initialUri = targetUri,
@@ -208,7 +215,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_organize") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_organize")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfOrganizeScreen(
                             initialUri = targetUri,
@@ -216,7 +224,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_shrink") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_shrink")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfShrinkScreen(
                             initialUri = targetUri,
@@ -224,8 +233,9 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_merge") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
-                        val sharedPdfs = payload?.uris?.takeIf { incomingMimeType == "application/pdf" }.orEmpty()
+                        val payload = payloadFor("pdf_merge")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
+                        val sharedPdfs = payload?.uris?.takeIf { payload?.mimeType == "application/pdf" }.orEmpty()
                         ConsumeSharedPayloadEffect(targetUri ?: sharedPdfs.firstOrNull())
                         PdfMergeScreen(
                             initialUri = targetUri,
@@ -236,7 +246,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_split") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_split")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfSplitScreen(
                             initialUri = targetUri,
@@ -244,7 +255,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("pdf_to_images") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType == "application/pdf" }
+                        val payload = payloadFor("pdf_to_images")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType == "application/pdf" }
                         ConsumeSharedPayloadEffect(targetUri)
                         PdfToImagesScreen(
                             initialUri = targetUri,
@@ -252,10 +264,11 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("images_to_pdf") {
+                        val payload = payloadFor("images_to_pdf")
                         val sharedPhotos = when {
-                            payload?.uris?.isNotEmpty() == true && incomingMimeType == "image/*" -> payload.uris
+                            payload?.uris?.isNotEmpty() == true && payload?.mimeType == "image/*" -> payload.uris
                             // A single photo shared via the tool picker
-                            incomingUri != null && incomingMimeType?.startsWith("image/") == true -> listOf(incomingUri)
+                            payload?.uri != null && payload?.mimeType?.startsWith("image/") == true -> listOf(payload.uri)
                             else -> emptyList()
                         }
                         ConsumeSharedPayloadEffect(sharedPhotos.firstOrNull())
@@ -269,7 +282,8 @@ class MainActivity : ComponentActivity() {
 
                     // Video Tools
                     composable("video_shrink") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("video/") == true }
+                        val payload = payloadFor("video_shrink")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("video/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         VideoShrinkScreen(
                             initialUri = targetUri,
@@ -277,7 +291,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("video_trim") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("video/") == true }
+                        val payload = payloadFor("video_trim")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("video/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         VideoTrimMuteScreen(
                             initialUri = targetUri,
@@ -289,7 +304,8 @@ class MainActivity : ComponentActivity() {
                         VideoCaptionScreen(onBack = { navController.popBackStack() })
                     }
                     composable("video_to_gif") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("video/") == true }
+                        val payload = payloadFor("video_to_gif")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("video/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         VideoToGifScreen(
                             initialUri = targetUri,
@@ -298,7 +314,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("video_convert") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("video/") == true }
+                        val payload = payloadFor("video_convert")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("video/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         VideoConvertScreen(
                             initialUri = targetUri,
@@ -306,7 +323,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("audio_extract") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("video/") == true || incomingMimeType?.startsWith("audio/") == true }
+                        val payload = payloadFor("audio_extract")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("video/") == true || payload?.mimeType?.startsWith("audio/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         AudioExtractScreen(
                             initialUri = targetUri,
@@ -317,7 +335,8 @@ class MainActivity : ComponentActivity() {
 
                     // Image Tools
                     composable("image_shrink") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("image_shrink")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         ImageShrinkScreen(
                             initialUri = targetUri,
@@ -325,9 +344,10 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("image_batch_shrink") {
+                        val payload = payloadFor("image_batch_shrink")
                         val sharedPhotos = when {
-                            payload?.uris?.isNotEmpty() == true && incomingMimeType == "image/*" -> payload.uris
-                            incomingUri != null && incomingMimeType?.startsWith("image/") == true -> listOf(incomingUri)
+                            payload?.uris?.isNotEmpty() == true && payload?.mimeType == "image/*" -> payload.uris
+                            payload?.uri != null && payload?.mimeType?.startsWith("image/") == true -> listOf(payload.uri)
                             else -> emptyList()
                         }
                         ConsumeSharedPayloadEffect(sharedPhotos.firstOrNull())
@@ -338,7 +358,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("portal_photo") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("portal_photo")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         PortalPhotoScreen(
                             initialUri = targetUri,
@@ -346,7 +367,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("document_scan") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("document_scan")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         DocumentScanScreen(
                             initialUri = targetUri,
@@ -355,7 +377,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("palette_extractor") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("palette_extractor")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         PaletteExtractorScreen(
                             initialUri = targetUri,
@@ -363,7 +386,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("image_convert") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("image_convert")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         ImageConvertScreen(
                             initialUri = targetUri,
@@ -372,7 +396,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("exif_strip") {
-                        val targetUri = incomingUri?.takeIf { incomingMimeType?.startsWith("image/") == true }
+                        val payload = payloadFor("exif_strip")
+                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         ExifStripperScreen(
                             initialUri = targetUri,
@@ -382,35 +407,39 @@ class MainActivity : ComponentActivity() {
 
                     // Utility Tools
                     composable("qr_studio") {
-                        ConsumeSharedTextEffect(incomingText)
+                        val payload = payloadFor("qr_studio")
+                        ConsumeSharedTextEffect(payload?.text)
                         QrStudioScreen(
-                            initialText = incomingText,
+                            initialText = payload?.text,
                             onBack = { navController.popBackStack() }
                         )
                     }
                     composable("hash_verifier") {
-                        if (incomingUri != null) {
-                            ConsumeSharedPayloadEffect(incomingUri)
-                        } else if (!incomingText.isNullOrBlank()) {
-                            ConsumeSharedTextEffect(incomingText)
+                        val payload = payloadFor("hash_verifier")
+                        if (payload?.uri != null) {
+                            ConsumeSharedPayloadEffect(payload?.uri)
+                        } else if (!payload?.text.isNullOrBlank()) {
+                            ConsumeSharedTextEffect(payload?.text)
                         }
                         HashVerifierScreen(
-                            initialUri = incomingUri,
-                            initialText = incomingText,
+                            initialUri = payload?.uri,
+                            initialText = payload?.text,
                             onBack = { navController.popBackStack() }
                         )
                     }
                     composable("json_tool") {
-                        ConsumeSharedTextEffect(incomingText)
+                        val payload = payloadFor("json_tool")
+                        ConsumeSharedTextEffect(payload?.text)
                         JsonToolScreen(
-                            initialText = incomingText,
+                            initialText = payload?.text,
                             onBack = { navController.popBackStack() }
                         )
                     }
                     composable("base64_studio") {
-                        ConsumeSharedTextEffect(incomingText)
+                        val payload = payloadFor("base64_studio")
+                        ConsumeSharedTextEffect(payload?.text)
                         Base64StudioScreen(
-                            initialText = incomingText,
+                            initialText = payload?.text,
                             onBack = { navController.popBackStack() }
                         )
                     }
