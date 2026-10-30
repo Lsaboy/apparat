@@ -253,3 +253,11 @@ the two L items after it add their strings in both languages.
   the result card landed below the fold and the run looked like it did nothing. It now scrolls the
   card into view once per new result, the way Organize does. Checked with a recorded Grey scan of
   scan-test-tilted-page.png (882 KB, −87%).
+- **Test pass, new features (emulator, 2026-10-30):** Organize (reorder, rotate, remove, output
+  checked page by page), the scanner (B&W, Grey and Colour, cropped and uncropped, Reset, Save to
+  Downloads), portal presets, the signature pad, Trim and search were run again with screenshots
+  and screen recordings. Hindi: Home, Recent results, the scanner (recorded scan, 792 KB, −88%) and
+  Organize are all translated and the Organize toolbar fits. Dark mode: Home, Organize with the
+  page toolbar, and a recorded scanner run (corner loupe, Reset, Colour scan 651 KB, −90%) all read
+  well. No new bugs. Still open: the scanner has no automatic edge detection, and the red filled
+  info icon on PDF screens reads a little like an error badge.
