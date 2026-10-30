@@ -384,7 +384,9 @@ fun PdfShrinkScreen(
 
                                 val passwordSuffix = if (!pdfPassword.isNullOrEmpty()) " " + appContext.getString(R.string.pdf_password_kept_paren) else ""
 
-                                if (origBytes > 0L && newBytes >= origBytes) {
+                                // Under 1% smaller isn't worth calling a compression: the size on the
+                                // card would read the same as before.
+                                if (origBytes > 0L && newBytes * 100 >= origBytes * 99) {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
                                         message = appContext.getString(R.string.pdf_already_optimized, FileUtils.formatFileSize(newBytes)) + passwordSuffix
