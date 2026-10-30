@@ -237,3 +237,6 @@ the two L items after it add their strings in both languages.
   the other way). The stored title is only used for an id no tool has any more. Entries saved in the
   old three-field format are dropped once, which is fine before release. Checked on the emulator:
   Compress PDF on heavy.pdf in Hindi, then the app locale set to English.
+- **Custom preset form starts calm:** opening the form used to greet you with "Give the preset a
+  name" in red before anything was typed. An untouched form now shows the grey KB hint, with Save
+  still disabled; the error appears as soon as any box has text. Checked on the emulator.

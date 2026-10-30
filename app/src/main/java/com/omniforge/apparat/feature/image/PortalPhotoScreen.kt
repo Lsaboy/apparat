@@ -286,7 +286,10 @@ fun PortalPhotoScreen(
                 val minKb = customMin.toIntOrNull()
                 val maxKb = customMax.toIntOrNull()
                 val name = customName.trim()
+                // A blank form is not a mistake yet: keep the hint until something is typed.
+                val untouched = listOf(customName, customW, customH, customMin, customMax).all { it.isBlank() }
                 val formError = when {
+                    untouched -> null
                     name.isEmpty() -> stringResource(R.string.portal_err_name)
                     BUILT_IN_PORTAL_PRESETS.any { it.name.equals(name, ignoreCase = true) } -> stringResource(R.string.portal_err_taken)
                     else -> portalPresetError(w, h, minKb, maxKb)?.let { presetErrorText(it) }
@@ -339,7 +342,7 @@ fun PortalPhotoScreen(
                                     customMax = ""
                                     processState = ProcessState.Idle
                                 },
-                                enabled = formError == null,
+                                enabled = !untouched && formError == null,
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
                                 Text(stringResource(R.string.portal_save_preset), color = LocalContentColor.current, fontSize = 12.sp)
