@@ -19,6 +19,7 @@ object AppLanguage {
     val NATIVE_NAMES = linkedMapOf(
         "en" to "English",
         "hi" to "हिन्दी",
+        "bn" to "বাংলা",
         "ta" to "தமிழ்",
     )
     val TAGS = listOf(SYSTEM) + NATIVE_NAMES.keys
