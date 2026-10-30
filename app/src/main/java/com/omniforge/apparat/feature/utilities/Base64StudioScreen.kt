@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.utilities
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -89,7 +91,7 @@ fun Base64StudioScreen(
                             } else {
                                 val textResult = UtilityEngine.decodeBase64(clean, urlSafe)
                                 withContext(Dispatchers.Main) {
-                                    outputText = textResult.getOrElse { "Decoding error: ${it.localizedMessage}" }
+                                    outputText = textResult.getOrElse { context.getString(R.string.base64_decode_error, it.localizedMessage.orEmpty()) }
                                     detectedBinaryType = null
                                     decodedBinaryBytes = null
                                 }
@@ -97,7 +99,7 @@ fun Base64StudioScreen(
                         },
                         onFailure = { err ->
                             withContext(Dispatchers.Main) {
-                                outputText = "Decoding error: ${err.localizedMessage}"
+                                outputText = context.getString(R.string.base64_decode_error, err.localizedMessage.orEmpty())
                                 detectedBinaryType = null
                                 decodedBinaryBytes = null
                             }
@@ -109,8 +111,8 @@ fun Base64StudioScreen(
     }
 
     ToolScaffold(
-        title = "Base64 Studio",
-        categoryName = "Quick Utilities",
+        title = stringResource(R.string.tool_base64_studio),
+        categoryName = stringResource(R.string.category_utilities),
         accentColor = AccentUtility,
         onBack = onBack
     ) { padding ->
@@ -134,7 +136,7 @@ fun Base64StudioScreen(
                         detectedBinaryType = null
                         decodedBinaryBytes = null
                     },
-                    label = { Text("Encode to Base64") },
+                    label = { Text(stringResource(R.string.base64_encode_mode)) },
                     modifier = Modifier.weight(1f),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentUtility,
@@ -150,7 +152,7 @@ fun Base64StudioScreen(
                         detectedBinaryType = null
                         decodedBinaryBytes = null
                     },
-                    label = { Text("Decode from Base64") },
+                    label = { Text(stringResource(R.string.base64_decode_mode)) },
                     modifier = Modifier.weight(1f),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentUtility,
@@ -167,7 +169,7 @@ fun Base64StudioScreen(
                 FilterChip(
                     selected = urlSafe,
                     onClick = { urlSafe = !urlSafe },
-                    label = { Text("URL-Safe (- and _)") },
+                    label = { Text(stringResource(R.string.base64_url_safe)) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentUtility,
                         selectedLabelColor = onPrimaryForAccent(AccentUtility)
@@ -175,7 +177,7 @@ fun Base64StudioScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (urlSafe) "URL-safe format (- and _ instead of + and /)" else "Standard Base64 format (+ and /)",
+                    text = if (urlSafe) stringResource(R.string.base64_url_safe_desc) else stringResource(R.string.base64_standard_desc),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                     fontSize = 11.sp
                 )
@@ -188,7 +190,7 @@ fun Base64StudioScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (isEncoding) "Input Text" else "Input Base64",
+                    text = if (isEncoding) stringResource(R.string.base64_input_text) else stringResource(R.string.base64_input_base64),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -203,7 +205,7 @@ fun Base64StudioScreen(
                                     outputText = ""
                                     detectedBinaryType = null
                                     decodedBinaryBytes = null
-                                    Toast.makeText(context, "Pasted from clipboard", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, context.getString(R.string.pasted), Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },
@@ -211,7 +213,7 @@ fun Base64StudioScreen(
                     ) {
                         Icon(imageVector = Icons.Default.ContentPaste, contentDescription = null, tint = AccentUtility, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Paste", color = accentText(AccentUtility), fontSize = 12.sp)
+                        Text(stringResource(R.string.paste), color = accentText(AccentUtility), fontSize = 12.sp)
                     }
 
                     if (inputText.isNotEmpty()) {
@@ -226,7 +228,7 @@ fun Base64StudioScreen(
                         ) {
                             Icon(imageVector = Icons.Default.Clear, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Clear", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                            Text(stringResource(R.string.clear), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         }
                     }
                 }
@@ -242,7 +244,7 @@ fun Base64StudioScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp),
-                placeholder = { Text(if (isEncoding) "Enter text to encode..." else "Paste Base64 string to decode...", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                placeholder = { Text(if (isEncoding) stringResource(R.string.base64_hint_encode) else stringResource(R.string.base64_hint_decode), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = AccentUtility,
                     unfocusedBorderColor = MaterialTheme.colorScheme.outline,
@@ -268,7 +270,7 @@ fun Base64StudioScreen(
                             val bytesResult = UtilityEngine.decodeBase64ToBytes(clean, urlSafe = urlSafe)
                             if (bytesResult.isFailure) {
                                 withContext(Dispatchers.Main) {
-                                    outputText = "Invalid Base64 input"
+                                    outputText = context.getString(R.string.base64_invalid_input)
                                     detectedBinaryType = null
                                     decodedBinaryBytes = null
                                 }
@@ -287,7 +289,7 @@ fun Base64StudioScreen(
                                     withContext(Dispatchers.Main) {
                                         detectedBinaryType = null
                                         decodedBinaryBytes = null
-                                        outputText = textResult.getOrElse { it.localizedMessage ?: "Invalid Base64 string" }
+                                        outputText = textResult.getOrElse { it.localizedMessage ?: context.getString(R.string.base64_invalid) }
                                     }
                                 }
                             }
@@ -303,7 +305,7 @@ fun Base64StudioScreen(
             ) {
                 Icon(imageVector = Icons.Default.Transform, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (isEncoding) "Encode" else "Decode", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(if (isEncoding) stringResource(R.string.base64_encode) else stringResource(R.string.base64_decode), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             // Detected Binary File Card
@@ -338,7 +340,7 @@ fun Base64StudioScreen(
                                     )
                                 )
                                 Text(
-                                    text = "${FileUtils.formatFileSize(bytes.size.toLong())} • Format $ext",
+                                    text = stringResource(R.string.base64_file_info, FileUtils.formatFileSize(bytes.size.toLong()), ext),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 )
                             }
@@ -378,7 +380,7 @@ fun Base64StudioScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Result",
+                                text = stringResource(R.string.result),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -387,9 +389,9 @@ fun Base64StudioScreen(
                             IconButton(onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 clipboard.setPrimaryClip(ClipData.newPlainText("Base64 Result", outputText))
-                                Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.copied), Toast.LENGTH_SHORT).show()
                             }) {
-                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Copy", tint = AccentUtility)
+                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.copy), tint = AccentUtility)
                             }
                         }
                         Text(

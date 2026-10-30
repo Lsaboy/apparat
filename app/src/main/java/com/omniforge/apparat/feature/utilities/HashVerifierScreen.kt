@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.utilities
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -71,15 +73,15 @@ fun HashVerifierScreen(
     var processState by retained(JOB_KEY, "processState") { mutableStateOf<ProcessState>(ProcessState.Idle) }
 
     val startCalculation: (Uri) -> Unit = { uri ->
-        ToolJobs.launch(context, JOB_KEY, "Hash Verifier") { appContext ->
-            processState = ProcessState.Processing(0f, "Calculating checksums...")
+        ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_hash_verifier_short)) { appContext ->
+            processState = ProcessState.Processing(0f, appContext.getString(R.string.hash_calculating))
             val result = UtilityEngine.calculateChecksums(
                 context = appContext,
                 uri = uri,
                 algorithms = listOf("SHA-256", "SHA-512", "SHA-1", "MD5"),
                 onProgress = { p ->
                     val percent = (p * 100).toInt()
-                    val msg = if (p > 0f) "Calculating checksums... $percent%" else "Calculating checksums..."
+                    val msg = if (p > 0f) appContext.getString(R.string.hash_calculating_pct, percent) else appContext.getString(R.string.hash_calculating)
                     processState = ProcessState.Processing(p, msg)
                 }
             )
@@ -89,7 +91,7 @@ fun HashVerifierScreen(
                     processState = ProcessState.Idle
                 },
                 onFailure = { err ->
-                    processState = ProcessState.Error(err.localizedMessage ?: "Failed to calculate checksums")
+                    processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.hash_failed))
                 }
             )
         }
@@ -136,8 +138,8 @@ fun HashVerifierScreen(
     }
 
     ToolScaffold(
-        title = "Checksum & Hash Verifier",
-        categoryName = "Quick Utilities",
+        title = stringResource(R.string.tool_hash_verifier),
+        categoryName = stringResource(R.string.category_utilities),
         accentColor = AccentUtility,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -168,7 +170,7 @@ fun HashVerifierScreen(
                             selectedUri?.let { startCalculation(it) }
                         }
                     },
-                    label = { Text("Verify File") },
+                    label = { Text(stringResource(R.string.hash_verify_file)) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentUtility,
                         selectedLabelColor = onPrimaryForAccent(AccentUtility)
@@ -188,7 +190,7 @@ fun HashVerifierScreen(
                             }
                         }
                     },
-                    label = { Text("Hash Text") },
+                    label = { Text(stringResource(R.string.hash_text)) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentUtility,
                         selectedLabelColor = onPrimaryForAccent(AccentUtility)
@@ -208,12 +210,12 @@ fun HashVerifierScreen(
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "Incoming shared file: $pendingName",
+                                text = stringResource(R.string.incoming_shared_file, pendingName),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                                text = stringResource(R.string.job_running_switch),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -231,7 +233,7 @@ fun HashVerifierScreen(
                                     },
                                     colors = ButtonDefaults.buttonColors(containerColor = AccentUtility, contentColor = onPrimaryForAccent(AccentUtility))
                                 ) {
-                                    Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                    Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -239,7 +241,7 @@ fun HashVerifierScreen(
                                         pendingShareUri = null
                                     }
                                 ) {
-                                    Text("Dismiss", fontSize = 12.sp)
+                                    Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                                 }
                             }
                         }
@@ -249,7 +251,7 @@ fun HashVerifierScreen(
                 FileSelectionCard(
                     fileName = fileName,
                     fileSize = fileSize,
-                    placeholderText = "Select Any File to Calculate Hash",
+                    placeholderText = stringResource(R.string.hash_select),
                     icon = Icons.Default.Fingerprint,
                     accentColor = AccentUtility,
                     onClick = { picker.launch(arrayOf("*/*")) }
@@ -268,7 +270,7 @@ fun HashVerifierScreen(
                     ) {
                         Icon(imageVector = Icons.Default.Fingerprint, contentDescription = null, tint = LocalContentColor.current)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Calculate Checksums", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.hash_calc_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
                     }
                 }
             } else {
@@ -284,7 +286,7 @@ fun HashVerifierScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Enter or paste text to hash", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    label = { Text(stringResource(R.string.hash_enter_text), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     minLines = 3,
                     maxLines = 8,
                     colors = OutlinedTextFieldDefaults.colors(
@@ -300,7 +302,7 @@ fun HashVerifierScreen(
                                 textInput = ""
                                 calculatedHashes = emptyMap()
                             }) {
-                                Icon(imageVector = Icons.Default.Close, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         } else {
                             IconButton(onClick = {
@@ -310,10 +312,10 @@ fun HashVerifierScreen(
                                     textInput = clip
                                     calculatedHashes = UtilityEngine.calculateTextChecksums(clip)
                                 } else {
-                                    Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, context.getString(R.string.clipboard_empty), Toast.LENGTH_SHORT).show()
                                 }
                             }) {
-                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Paste", tint = AccentUtility)
+                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.paste), tint = AccentUtility)
                             }
                         }
                     }
@@ -322,7 +324,7 @@ fun HashVerifierScreen(
                 if (textInput.isNotEmpty()) {
                     val byteCount = remember(textInput) { textInput.toByteArray(Charsets.UTF_8).size }
                     Text(
-                        text = "${textInput.length} characters • $byteCount UTF-8 bytes",
+                        text = stringResource(R.string.hash_text_stats, textInput.length, byteCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -333,11 +335,11 @@ fun HashVerifierScreen(
                 listOf("SHA-256", "SHA-512", "SHA-1", "MD5").forEach { algo ->
                     calculatedHashes[algo]?.let { hash ->
                         HashCard(
-                            title = "$algo Checksum",
+                            title = stringResource(R.string.hash_checksum_title, algo),
                             hash = hash,
                             onCopy = {
                                 copyToClipboard(context, algo, hash)
-                                Toast.makeText(context, "Copied $algo", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.hash_copied, algo), Toast.LENGTH_SHORT).show()
                             }
                         )
                     }
@@ -355,7 +357,7 @@ fun HashVerifierScreen(
                     value = compareHash,
                     onValueChange = { compareHash = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Paste Expected Hash to Verify", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    label = { Text(stringResource(R.string.hash_paste_expected), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = AccentUtility,
                         unfocusedBorderColor = MaterialTheme.colorScheme.outline,
@@ -372,7 +374,7 @@ fun HashVerifierScreen(
                                     tint = if (matchedAlgo != null) SuccessGreen else ErrorRed
                                 )
                                 IconButton(onClick = { compareHash = "" }) {
-                                    Icon(imageVector = Icons.Default.Close, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         } else {
@@ -382,10 +384,10 @@ fun HashVerifierScreen(
                                 if (!clip.isNullOrBlank()) {
                                     compareHash = clip
                                 } else {
-                                    Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, context.getString(R.string.clipboard_empty), Toast.LENGTH_SHORT).show()
                                 }
                             }) {
-                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Paste from clipboard", tint = AccentUtility)
+                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.paste_from_clipboard), tint = AccentUtility)
                             }
                         }
                     }
@@ -393,7 +395,7 @@ fun HashVerifierScreen(
 
                 if (cleanCompare.isNotEmpty()) {
                     Text(
-                        text = if (matchedAlgo != null) "✓ Checksum Match ($matchedAlgo): File integrity confirmed!" else "✗ Checksum Mismatch: File altered or invalid hash!",
+                        text = if (matchedAlgo != null) stringResource(R.string.hash_match, matchedAlgo) else stringResource(R.string.hash_mismatch),
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = if (matchedAlgo != null) SuccessGreen else ErrorRed,
                             fontWeight = FontWeight.Bold
@@ -427,7 +429,7 @@ private fun HashCard(title: String, hash: String, onCopy: () -> Unit) {
                     )
                 )
                 IconButton(onClick = onCopy) {
-                    Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Copy", tint = AccentUtility)
+                    Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.copy), tint = AccentUtility)
                 }
             }
             Text(

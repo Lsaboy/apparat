@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -96,8 +98,8 @@ fun VideoConvertScreen(
     }
 
     ToolScaffold(
-        title = "Convert to MP4",
-        categoryName = "Video & Audio",
+        title = stringResource(R.string.tool_video_convert),
+        categoryName = stringResource(R.string.category_video),
         accentColor = AccentVideo,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -121,12 +123,12 @@ fun VideoConvertScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -143,7 +145,7 @@ fun VideoConvertScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentVideo, contentColor = onPrimaryForAccent(AccentVideo))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -151,7 +153,7 @@ fun VideoConvertScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -162,15 +164,17 @@ fun VideoConvertScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = fileDetails,
-                placeholderText = "Select Video to Convert",
+                placeholderText = stringResource(R.string.convert_select),
                 icon = Icons.Default.VideoFile,
                 accentColor = AccentVideo,
                 onClick = { picker.launch(arrayOf("video/*")) }
             )
 
             Text(
-                text = "Accepts MKV, WEBM, MOV, 3GP and other videos your phone can play. Output is an MP4 (${selectedCodec.shortName} + AAC)" +
-                    if (selectedCodec == VideoCodecChoice.H264) " that plays everywhere." else ".",
+                text = stringResource(
+                    if (selectedCodec == VideoCodecChoice.H264) R.string.convert_accepts_everywhere else R.string.convert_accepts,
+                    selectedCodec.shortName
+                ),
                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
             )
 
@@ -183,7 +187,7 @@ fun VideoConvertScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Output Codec",
+                            text = stringResource(R.string.output_codec),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -205,7 +209,7 @@ fun VideoConvertScreen(
                                 border = BorderStroke(1.dp, if (isSelected) AccentVideo else MaterialTheme.colorScheme.outline)
                             ) {
                                 Text(
-                                    text = codec.label,
+                                    text = stringResource(codec.labelRes),
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                 )
                             }
@@ -218,9 +222,9 @@ fun VideoConvertScreen(
                 onClick = {
                     val uri = selectedUri ?: return@Button
                     val codec = selectedCodec.takeIf { it in codecs } ?: VideoCodecChoice.H264
-                    ToolJobs.launch(context, JOB_KEY, "Convert to MP4") { appContext ->
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_video_convert)) { appContext ->
                         var usedCodec = codec
-                        processState = ProcessState.Processing(0f, "Converting to MP4...")
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.converting_mp4))
                         val result = VideoEngine.convertToMp4(
                             context = appContext,
                             inputUri = uri,
@@ -231,15 +235,15 @@ fun VideoConvertScreen(
                         result.fold(
                             onSuccess = { outputFile ->
                                 val fallbackNote = if (usedCodec != codec) {
-                                    " Saved as H.264 because this phone's ${codec.shortName} encoder failed."
+                                    " " + appContext.getString(R.string.video_codec_fallback, codec.shortName)
                                 } else ""
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Converted to MP4!$fallbackNote"
+                                    message = appContext.getString(R.string.converted_mp4) + fallbackNote
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to transcode")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.convert_failed))
                             }
                         )
                     }
@@ -253,7 +257,7 @@ fun VideoConvertScreen(
             ) {
                 Icon(imageVector = Icons.Default.Transform, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Convert to MP4", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.convert_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentVideo)

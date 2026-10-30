@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -67,8 +69,8 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
     }
 
     ToolScaffold(
-        title = "Burn Subtitles & Captions",
-        categoryName = "Video & Audio",
+        title = stringResource(R.string.tool_video_caption),
+        categoryName = stringResource(R.string.category_video),
         accentColor = AccentVideo,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -87,7 +89,7 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
             FileSelectionCard(
                 fileName = videoName,
                 fileSize = videoSize,
-                placeholderText = "Select Video File",
+                placeholderText = stringResource(R.string.caption_select_video),
                 icon = Icons.Default.VideoFile,
                 accentColor = AccentVideo,
                 onClick = { videoPicker.launch(arrayOf("video/*")) }
@@ -97,7 +99,7 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
             FileSelectionCard(
                 fileName = subtitleName,
                 fileSize = null,
-                placeholderText = "Select Subtitles (.srt or .vtt)",
+                placeholderText = stringResource(R.string.caption_select_subs),
                 icon = Icons.Default.Subtitles,
                 accentColor = AccentVideo,
                 onClick = { subPicker.launch(arrayOf("*/*")) }
@@ -111,7 +113,7 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Subtitle Text Size: ${fontSize.toInt()}",
+                        text = stringResource(R.string.caption_text_size, fontSize.toInt()),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -131,7 +133,7 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
                         )
                     )
                     Text(
-                        text = "Subtitles are scaled to video height and drawn near the bottom on a dark box. The video is re-encoded.",
+                        text = stringResource(R.string.caption_explain),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
@@ -141,8 +143,8 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
                 onClick = {
                     val vUri = videoUri ?: return@Button
                     val sUri = subtitleUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Burn Subtitles") { appContext ->
-                        processState = ProcessState.Processing(0f, "Burning subtitles into video...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_video_caption)) { appContext ->
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.caption_burning))
                         val result = VideoEngine.burnSubtitles(
                             context = appContext,
                             videoUri = vUri,
@@ -156,11 +158,11 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Subtitles burned into video!"
+                                    message = appContext.getString(R.string.caption_done)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to burn subtitles")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.caption_failed))
                             }
                         )
                     }
@@ -174,7 +176,7 @@ fun VideoCaptionScreen(onBack: () -> Unit) {
             ) {
                 Icon(imageVector = Icons.Default.Subtitles, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Burn Subtitles & Export", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.caption_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentVideo)

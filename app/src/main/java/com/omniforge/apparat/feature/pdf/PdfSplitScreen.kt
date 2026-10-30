@@ -1,6 +1,12 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
+import android.content.res.Resources
 import android.net.Uri
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,10 +38,10 @@ import com.omniforge.apparat.engine.pdf.PdfEngine
 import kotlinx.coroutines.launch
 import java.io.File
 
-enum class SplitMode(val label: String) {
-    CUSTOM_RANGES("Ranges"),
-    EVERY_N_PAGES("Every N"),
-    SINGLE_RANGE("Extract")
+enum class SplitMode(@StringRes val label: Int) {
+    CUSTOM_RANGES(R.string.split_mode_ranges),
+    EVERY_N_PAGES(R.string.split_mode_every),
+    SINGLE_RANGE(R.string.split_mode_extract)
 }
 
 /** Nav route; also the key for this tool's background job and retained state. */
@@ -80,7 +86,7 @@ fun PdfSplitScreen(
                 fileSize = FileUtils.getFileSize(context, initialUri)
                 pdfPassword = null
                 pageCount = null
-                processState = ProcessState.Processing(0f, "Opening PDF...")
+                processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
                 generatedFiles = emptyList()
             }
         }
@@ -96,7 +102,7 @@ fun PdfSplitScreen(
             pendingShareUri = null
             pdfPassword = null
             pageCount = null
-            processState = ProcessState.Processing(0f, "Opening PDF...")
+            processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
             generatedFiles = emptyList()
         }
     }
@@ -108,8 +114,8 @@ fun PdfSplitScreen(
     }
 
     ToolScaffold(
-        title = "Split PDF",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_split),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -135,12 +141,12 @@ fun PdfSplitScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -155,12 +161,12 @@ fun PdfSplitScreen(
                                     pendingShareUri = null
                                     pdfPassword = null
                                     pageCount = null
-                                    processState = ProcessState.Processing(0f, "Opening PDF...")
+                                    processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
                                     generatedFiles = emptyList()
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -168,7 +174,7 @@ fun PdfSplitScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -200,8 +206,8 @@ fun PdfSplitScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -210,7 +216,7 @@ fun PdfSplitScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF Document to Split",
+                placeholderText = stringResource(R.string.split_select),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -224,7 +230,7 @@ fun PdfSplitScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Split Strategy",
+                        text = stringResource(R.string.split_strategy),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -248,7 +254,7 @@ fun PdfSplitScreen(
                                 border = BorderStroke(1.dp, if (isSelected) AccentPdf else MaterialTheme.colorScheme.outline)
                             ) {
                                 Text(
-                                    text = mode.label,
+                                    text = stringResource(mode.label),
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                     fontSize = 11.sp,
                                     maxLines = 1
@@ -265,7 +271,7 @@ fun PdfSplitScreen(
                                 value = customRangesText,
                                 onValueChange = { customRangesText = it },
                                 modifier = Modifier.fillMaxWidth(),
-                                label = { Text("Comma-separated page ranges", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.split_ranges_label), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 placeholder = { Text("e.g. 1-2, 3-5, 6-10", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 isError = pageCount != null && currentValidation is RangeValidation.Invalid,
                                 shape = RoundedCornerShape(8.dp),
@@ -280,18 +286,18 @@ fun PdfSplitScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             when (val shown = currentValidation.takeIf { pageCount != null }) {
                                 null -> Text(
-                                    text = "Pick a PDF to check these pages against it.",
+                                    text = stringResource(R.string.split_pick_to_check),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                                 )
                                 is RangeValidation.Invalid -> {
                                     Text(
-                                        text = shown.errorMessage,
+                                        text = shown.errorMessage(LocalContext.current.resources.asStrings()),
                                         style = MaterialTheme.typography.bodySmall.copy(color = ErrorRed, fontSize = 11.sp)
                                     )
                                 }
                                 is RangeValidation.Valid -> {
                                     Text(
-                                        text = if (pageCount != null) shown.previewText else "Creates a distinct PDF file for each specified range.",
+                                        text = if (pageCount != null) shown.previewText(LocalContext.current.resources.asStrings()) else stringResource(R.string.split_ranges_desc),
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = if (pageCount != null) accentText(SuccessGreen) else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontSize = 11.sp
@@ -305,8 +311,8 @@ fun PdfSplitScreen(
                                 value = intervalPagesText,
                                 onValueChange = { intervalPagesText = it.filter { c -> c.isDigit() } },
                                 modifier = Modifier.fillMaxWidth(),
-                                label = { Text("Pages per PDF chunk", color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                placeholder = { Text("e.g. 1 for single-page PDFs", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.split_every_label), color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                placeholder = { Text(stringResource(R.string.split_every_hint), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 isError = pageCount != null && currentValidation is RangeValidation.Invalid,
                                 shape = RoundedCornerShape(8.dp),
@@ -321,18 +327,18 @@ fun PdfSplitScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             when (val shown = currentValidation.takeIf { pageCount != null }) {
                                 null -> Text(
-                                    text = "Pick a PDF to check these pages against it.",
+                                    text = stringResource(R.string.split_pick_to_check),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                                 )
                                 is RangeValidation.Invalid -> {
                                     Text(
-                                        text = shown.errorMessage,
+                                        text = shown.errorMessage(LocalContext.current.resources.asStrings()),
                                         style = MaterialTheme.typography.bodySmall.copy(color = ErrorRed, fontSize = 11.sp)
                                     )
                                 }
                                 is RangeValidation.Valid -> {
                                     Text(
-                                        text = if (pageCount != null) shown.previewText else "Splits document into chunks of N pages (use 1 for single-page PDFs).",
+                                        text = if (pageCount != null) shown.previewText(LocalContext.current.resources.asStrings()) else stringResource(R.string.split_every_desc),
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = if (pageCount != null) accentText(SuccessGreen) else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontSize = 11.sp
@@ -350,7 +356,7 @@ fun PdfSplitScreen(
                                     value = startPageText,
                                     onValueChange = { startPageText = it.filter { c -> c.isDigit() } },
                                     modifier = Modifier.weight(1f),
-                                    label = { Text("Start Page", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    label = { Text(stringResource(R.string.start_page), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     isError = pageCount != null && currentValidation is RangeValidation.Invalid,
                                     shape = RoundedCornerShape(8.dp),
@@ -367,7 +373,7 @@ fun PdfSplitScreen(
                                     value = endPageText,
                                     onValueChange = { endPageText = it.filter { c -> c.isDigit() } },
                                     modifier = Modifier.weight(1f),
-                                    label = { Text("End Page", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    label = { Text(stringResource(R.string.end_page), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     isError = pageCount != null && currentValidation is RangeValidation.Invalid,
                                     shape = RoundedCornerShape(8.dp),
@@ -383,18 +389,18 @@ fun PdfSplitScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             when (val shown = currentValidation.takeIf { pageCount != null }) {
                                 null -> Text(
-                                    text = "Pick a PDF to check these pages against it.",
+                                    text = stringResource(R.string.split_pick_to_check),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                                 )
                                 is RangeValidation.Invalid -> {
                                     Text(
-                                        text = shown.errorMessage,
+                                        text = shown.errorMessage(LocalContext.current.resources.asStrings()),
                                         style = MaterialTheme.typography.bodySmall.copy(color = ErrorRed, fontSize = 11.sp)
                                     )
                                 }
                                 is RangeValidation.Valid -> {
                                     Text(
-                                        text = shown.previewText,
+                                        text = shown.previewText(LocalContext.current.resources.asStrings()),
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = if (pageCount != null) accentText(SuccessGreen) else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontSize = 11.sp
@@ -412,32 +418,33 @@ fun PdfSplitScreen(
                     val uri = selectedUri ?: return@Button
                     val validRanges = (currentValidation as? RangeValidation.Valid)?.ranges ?: emptyList()
                     if (validRanges.isEmpty()) {
-                        processState = ProcessState.Error("Please enter valid page ranges")
+                        processState = ProcessState.Error(context.getString(R.string.split_enter_valid))
                         return@Button
                     }
 
-                    ToolJobs.launch(context, JOB_KEY, "Split PDF") { appContext ->
-                        processState = ProcessState.Processing(0.3f, "Splitting PDF document...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_split)) { appContext ->
+                        processState = ProcessState.Processing(0.3f, appContext.getString(R.string.split_splitting))
                         val result = PdfEngine.multiSplitPdf(appContext, uri, validRanges, password = pdfPassword ?: "")
                         result.fold(
                             onSuccess = { files ->
                                 generatedFiles = files
                                 if (files.isNotEmpty()) {
+                                    val done = appContext.resources.getQuantityString(R.plurals.split_done, files.size, files.size)
                                     val msg = if (!pdfPassword.isNullOrEmpty()) {
-                                        "Split into ${files.size} PDF files! (Output files have no password)"
+                                        appContext.getString(R.string.split_done_no_password, done)
                                     } else {
-                                        "Split into ${files.size} PDF files successfully!"
+                                        done
                                     }
                                     processState = ProcessState.Success(
                                         outputFile = files.first(),
                                         message = msg
                                     )
                                 } else {
-                                    processState = ProcessState.Error("No files generated")
+                                    processState = ProcessState.Error(appContext.getString(R.string.split_no_files))
                                 }
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to split PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.split_failed))
                             }
                         )
                     }
@@ -451,7 +458,7 @@ fun PdfSplitScreen(
             ) {
                 Icon(imageVector = Icons.AutoMirrored.Filled.CallSplit, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Split Document", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.split_action), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentPdf)
@@ -464,7 +471,7 @@ fun PdfSplitScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "${generatedFiles.size} Split Files Generated",
+                            text = pluralStringResource(R.plurals.split_files_made, generatedFiles.size, generatedFiles.size),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = accentText(SuccessGreen)
@@ -475,7 +482,7 @@ fun PdfSplitScreen(
                             items = remember(generatedFiles) {
                                 generatedFiles.mapIndexed { idx, f -> SaveItem(f, "application/pdf", splitPartName(fileName, f, idx)) }
                             },
-                            noun = if (generatedFiles.size == 1) "PDF" else "PDFs"
+                            noun = if (generatedFiles.size == 1) stringResource(R.string.noun_pdf) else stringResource(R.string.noun_pdfs)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
@@ -483,7 +490,7 @@ fun PdfSplitScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(6.dp)
                         ) {
-                            Text(if (generatedFiles.size == 1) "Share" else "Share all ${generatedFiles.size}", color = MaterialTheme.colorScheme.onSurface)
+                            Text(if (generatedFiles.size == 1) stringResource(R.string.share) else stringResource(R.string.share_all, generatedFiles.size), color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }
@@ -494,68 +501,85 @@ fun PdfSplitScreen(
     }
 }
 
+/** Where a [Phrase] gets its text: [Resources] on screen, the English strings.xml in unit tests. */
+interface Strings {
+    fun get(@StringRes id: Int, vararg args: Any): String
+    fun plural(@PluralsRes id: Int, count: Int, vararg args: Any): String
+}
+
+fun Resources.asStrings(): Strings = object : Strings {
+    override fun get(id: Int, vararg args: Any) = getString(id, *args)
+    override fun plural(id: Int, count: Int, vararg args: Any) = getQuantityString(id, count, *args)
+}
+
+/** Text looked up when it's shown, so the checks below stay testable without Android resources. */
+typealias Phrase = (Strings) -> String
+
+private fun phrase(@StringRes id: Int, vararg args: Any): Phrase = { it.get(id, *args) }
+
+private fun pages(n: Int): Phrase = { it.plural(R.plurals.pages_count, n, n) }
+
 sealed interface RangeValidation {
-    data class Valid(val ranges: List<IntRange>, val previewText: String) : RangeValidation
-    data class Invalid(val errorMessage: String) : RangeValidation
+    data class Valid(val ranges: List<IntRange>, val previewText: Phrase) : RangeValidation
+    data class Invalid(val errorMessage: Phrase) : RangeValidation
 }
 
 internal fun validateCustomRanges(text: String, totalPages: Int?): RangeValidation {
     val tokens = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
     if (tokens.isEmpty()) {
-        return RangeValidation.Invalid("Enter at least one page range (e.g. 1-3, 4-6)")
+        return RangeValidation.Invalid(phrase(R.string.split_err_need_range))
     }
     val ranges = mutableListOf<IntRange>()
     for (token in tokens) {
         if (token.contains("-")) {
             val parts = token.split("-").map { it.trim() }
             if (parts.size != 2) {
-                return RangeValidation.Invalid("Invalid range '$token'. Use format like '1-3' or '5'")
+                return RangeValidation.Invalid(phrase(R.string.split_err_bad_range, token))
             }
             val s = parts[0].toIntOrNull()
-                ?: return RangeValidation.Invalid("Invalid number '${parts[0]}' in range '$token'")
+                ?: return RangeValidation.Invalid(phrase(R.string.split_err_bad_number_in, parts[0], token))
             val e = parts[1].toIntOrNull()
-                ?: return RangeValidation.Invalid("Invalid number '${parts[1]}' in range '$token'")
+                ?: return RangeValidation.Invalid(phrase(R.string.split_err_bad_number_in, parts[1], token))
             if (s < 1) {
-                return RangeValidation.Invalid("Page numbers must be 1 or greater")
+                return RangeValidation.Invalid(phrase(R.string.split_err_pages_min))
             }
             if (s > e) {
-                return RangeValidation.Invalid("Range '$token': start page ($s) cannot be greater than end page ($e)")
+                return RangeValidation.Invalid(phrase(R.string.split_err_range_order, token, s, e))
             }
             if (totalPages != null && (s > totalPages || e > totalPages)) {
-                return RangeValidation.Invalid("Range '$token' exceeds document length ($totalPages ${if (totalPages == 1) "page" else "pages"})")
+                return RangeValidation.Invalid { it.get(R.string.split_err_range_too_long, token, pages(totalPages)(it)) }
             }
             ranges.add(s..e)
         } else {
             val p = token.toIntOrNull()
-                ?: return RangeValidation.Invalid("Invalid page number '$token'")
+                ?: return RangeValidation.Invalid(phrase(R.string.split_err_bad_page, token))
             if (p < 1) {
-                return RangeValidation.Invalid("Page number must be 1 or greater")
+                return RangeValidation.Invalid(phrase(R.string.split_err_page_min))
             }
             if (totalPages != null && p > totalPages) {
-                return RangeValidation.Invalid("Page $p exceeds document length ($totalPages ${if (totalPages == 1) "page" else "pages"})")
+                return RangeValidation.Invalid { it.get(R.string.split_err_page_too_far, p, pages(totalPages)(it)) }
             }
             ranges.add(p..p)
         }
     }
     val count = ranges.size
-    val preview = "Will create $count PDF ${if (count == 1) "file" else "files"}"
-    return RangeValidation.Valid(ranges, preview)
+    return RangeValidation.Valid(ranges) { it.plural(R.plurals.split_will_create, count, count) }
 }
 
 internal fun validateEveryN(intervalText: String, totalPages: Int?): RangeValidation {
     val n = intervalText.toIntOrNull()
     if (n == null || n < 1) {
-        return RangeValidation.Invalid("Enter a valid interval (minimum 1 page)")
+        return RangeValidation.Invalid(phrase(R.string.split_err_interval))
     }
     val count = if (totalPages != null && totalPages > 0) {
         (totalPages + n - 1) / n
     } else {
         null
     }
-    val preview = if (count != null) {
-        "Will create $count PDF ${if (count == 1) "file" else "files"}"
+    val preview: Phrase = if (count != null) {
+        { it.plural(R.plurals.split_will_create, count, count) }
     } else {
-        "Splits document into chunks of $n ${if (n == 1) "page" else "pages"}"
+        { it.get(R.string.split_chunks_of, pages(n)(it)) }
     }
     val ranges = if (totalPages != null && totalPages > 0) {
         PdfEngine.computeEveryNChunks(totalPages, n)
@@ -567,24 +591,23 @@ internal fun validateEveryN(intervalText: String, totalPages: Int?): RangeValida
 
 internal fun validateSingleRange(startText: String, endText: String, totalPages: Int?): RangeValidation {
     val s = startText.toIntOrNull()
-        ?: return RangeValidation.Invalid("Enter a valid start page")
+        ?: return RangeValidation.Invalid(phrase(R.string.split_err_start))
     val e = endText.toIntOrNull()
-        ?: return RangeValidation.Invalid("Enter a valid end page")
+        ?: return RangeValidation.Invalid(phrase(R.string.split_err_end))
     if (s < 1) {
-        return RangeValidation.Invalid("Start page must be 1 or greater")
+        return RangeValidation.Invalid(phrase(R.string.split_err_start_min))
     }
     if (e < 1) {
-        return RangeValidation.Invalid("End page must be 1 or greater")
+        return RangeValidation.Invalid(phrase(R.string.split_err_end_min))
     }
     if (s > e) {
-        return RangeValidation.Invalid("Start page ($s) cannot be greater than end page ($e)")
+        return RangeValidation.Invalid(phrase(R.string.split_err_start_after_end, s, e))
     }
     if (totalPages != null && (s > totalPages || e > totalPages)) {
-        return RangeValidation.Invalid("Range exceeds document length ($totalPages ${if (totalPages == 1) "page" else "pages"})")
+        return RangeValidation.Invalid { it.get(R.string.split_err_exceeds, pages(totalPages)(it)) }
     }
     val pageCount = e - s + 1
-    val preview = "Extracts pages $s to $e ($pageCount ${if (pageCount == 1) "page" else "pages"})"
-    return RangeValidation.Valid(listOf(s..e), preview)
+    return RangeValidation.Valid(listOf(s..e)) { it.get(R.string.split_extracts, s, e, pages(pageCount)(it)) }
 }
 
 /** "report_pages_1-3.pdf" from the engine's part file name (part_<n>_p<first>_p<last>_<time>.pdf). */

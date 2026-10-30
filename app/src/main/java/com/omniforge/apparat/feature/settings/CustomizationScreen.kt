@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.settings
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -37,6 +39,7 @@ import com.omniforge.apparat.core.ui.BraunSegmentedControl
 import com.omniforge.apparat.core.util.CrashLog
 import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.core.util.OutputSaver
+import android.app.Activity
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,6 +55,7 @@ fun CustomizationScreen(
     var currentTheme by remember { mutableStateOf(appSettings.themeStyle) }
     var currentAccentIndex by remember { mutableIntStateOf(appSettings.accentIndex) }
     var currentSaveMode by remember { mutableStateOf(appSettings.defaultSaveMode) }
+    var currentLanguage by remember { mutableStateOf(AppLanguage.current(context)) }
 
     // Default save destination (see OutputSaver)
     var destinationLabel by remember { mutableStateOf(OutputSaver.destination(context).label) }
@@ -67,7 +71,7 @@ fun CustomizationScreen(
     val pickDefaultFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         if (tree != null) {
             val ok = OutputSaver.setDefaultTree(context, tree)
-            if (!ok) Toast.makeText(context, "Apparat can't save to that folder. Pick another one.", Toast.LENGTH_LONG).show()
+            if (!ok) Toast.makeText(context, context.getString(R.string.settings_folder_unusable), Toast.LENGTH_LONG).show()
             refreshDestination()
         }
     }
@@ -75,17 +79,17 @@ fun CustomizationScreen(
         val preview = OutputSaver.sanitizeFolderName(renameDraft)
         AlertDialog(
             onDismissRequest = { showRenameDialog = false },
-            title = { Text("Folder in Downloads") },
+            title = { Text(stringResource(R.string.settings_folder_in_downloads)) },
             text = {
                 Column {
                     OutlinedTextField(
                         value = renameDraft,
                         onValueChange = { renameDraft = it.take(80) },
                         singleLine = true,
-                        label = { Text("Folder name") }
+                        label = { Text(stringResource(R.string.settings_folder_name)) }
                     )
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text("Files will be saved to Downloads/$preview", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.settings_files_saved_to, preview), style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
@@ -93,9 +97,9 @@ fun CustomizationScreen(
                     OutputSaver.useDownloads(context, renameDraft)
                     refreshDestination()
                     showRenameDialog = false
-                }) { Text("Save") }
+                }) { Text(stringResource(R.string.save)) }
             },
-            dismissButton = { TextButton(onClick = { showRenameDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showRenameDialog = false }) { Text(stringResource(R.string.cancel)) } }
         )
     }
     var enabledShortcuts by remember { mutableStateOf(appSettings.enabledShortcuts) }
@@ -114,7 +118,7 @@ fun CustomizationScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "APPARAT // CONFIGURATION",
+                            text = stringResource(R.string.settings_title),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
@@ -128,7 +132,7 @@ fun CustomizationScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = MaterialTheme.colorScheme.onBackground
                         )
                     }
@@ -150,9 +154,9 @@ fun CustomizationScreen(
 
             // 1. APPEARANCE & THEME ENGINE CARD
             item {
-                SettingsGroupCard(title = "01 // THEME & APPEARANCE") {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_theme)) {
                     Text(
-                        text = "APPEARANCE",
+                        text = stringResource(R.string.settings_appearance),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -172,9 +176,9 @@ fun CustomizationScreen(
                         },
                         labelForOption = { mode ->
                             when (mode) {
-                                ThemeStyle.SYSTEM -> "SYSTEM"
-                                ThemeStyle.LIGHT -> "LIGHT"
-                                ThemeStyle.DARK -> "DARK"
+                                ThemeStyle.SYSTEM -> context.getString(R.string.settings_theme_system)
+                                ThemeStyle.LIGHT -> context.getString(R.string.settings_theme_light)
+                                ThemeStyle.DARK -> context.getString(R.string.settings_theme_dark)
                             }
                         }
                     )
@@ -183,9 +187,9 @@ fun CustomizationScreen(
 
                     Text(
                         text = when (currentTheme) {
-                            ThemeStyle.SYSTEM -> "Following system appearance automatically."
-                            ThemeStyle.LIGHT -> "Classic Ivory mode locked. Optimal daylight legibility."
-                            ThemeStyle.DARK -> "Atelier Charcoal mode locked. Low-glare studio finish."
+                            ThemeStyle.SYSTEM -> stringResource(R.string.settings_theme_system_desc)
+                            ThemeStyle.LIGHT -> stringResource(R.string.settings_theme_light_desc)
+                            ThemeStyle.DARK -> stringResource(R.string.settings_theme_dark_desc)
                         },
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -194,9 +198,41 @@ fun CustomizationScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
+                    Text(
+                        text = stringResource(R.string.settings_language),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    BraunSegmentedControl(
+                        options = AppLanguage.TAGS,
+                        selectedOption = currentLanguage,
+                        onOptionSelected = { tag ->
+                            if (tag != currentLanguage) {
+                                currentLanguage = tag
+                                AppLanguage.set(context, tag)
+                                // Android 13+ recreates the screen itself.
+                                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? Activity)?.recreate()
+                            }
+                        },
+                        // Each language is named in itself, so it can be found from either one.
+                        labelForOption = { tag ->
+                            when (tag) {
+                                "en" -> "English"
+                                "hi" -> "हिन्दी"
+                                else -> context.getString(R.string.settings_language_system)
+                            }
+                        }
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
                     // Accent Colors
                     Text(
-                        text = "ACCENT COLOUR",
+                        text = stringResource(R.string.settings_accent),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -211,6 +247,7 @@ fun CustomizationScreen(
                     ) {
                         itemsIndexed(AppAccentSwatches) { index, swatch ->
                             val isSelected = currentAccentIndex == index
+                            val swatchName = stringResource(swatch.name)
                             Box(
                                 modifier = Modifier
                                     .size(38.dp)
@@ -222,7 +259,7 @@ fun CustomizationScreen(
                                         shape = RoundedCornerShape(6.dp)
                                     )
                                     .semantics {
-                                        contentDescription = swatch.name
+                                        contentDescription = swatchName
                                         selected = isSelected
                                         role = Role.RadioButton
                                     }
@@ -246,7 +283,7 @@ fun CustomizationScreen(
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "${AppAccentSwatches[currentAccentIndex].name}: used for Home, Settings, the Save buttons and dialogs. Each tool keeps its category colour (red PDF, blue video, green photo, amber utilities) so you can tell them apart.",
+                        text = stringResource(R.string.settings_accent_desc, stringResource(AppAccentSwatches[currentAccentIndex].name)),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
 
@@ -254,7 +291,7 @@ fun CustomizationScreen(
 
                     // App Launcher Icon (Bento Caliper Matrix)
                     Text(
-                        text = "LAUNCHER ICON // BENTO CALIPER",
+                        text = stringResource(R.string.settings_launcher_icon),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -287,7 +324,7 @@ fun CustomizationScreen(
                                     .clickable {
                                         currentIconVariant = variant
                                         appSettings.applyIconVariant(context, variant)
-                                        Toast.makeText(context, "Launcher icon set to ${variant.displayName}", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, context.getString(R.string.settings_icon_set, context.getString(variant.displayName)), Toast.LENGTH_SHORT).show()
                                     },
                                 shape = RoundedCornerShape(8.dp),
                                 color = MaterialTheme.colorScheme.surface
@@ -312,7 +349,7 @@ fun CustomizationScreen(
                                     }
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = variant.displayName,
+                                        text = stringResource(variant.displayName),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontFamily = FontFamily.Monospace,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -326,7 +363,7 @@ fun CustomizationScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "The Bento Caliper Matrix encodes Apparat's 4 instrument pillars (Docs, Video, Graphics, Utility). Supports Android 13+ dynamic themed icons.",
+                        text = stringResource(R.string.settings_icon_desc),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
@@ -334,9 +371,9 @@ fun CustomizationScreen(
 
             // 2. OUTPUT DESTINATION & FILE BEHAVIOR
             item {
-                SettingsGroupCard(title = "02 // OUTPUT & STORAGE") {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_output)) {
                     Text(
-                        text = "SAVE FILES TO",
+                        text = stringResource(R.string.settings_save_files_to),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -354,15 +391,15 @@ fun CustomizationScreen(
                     )
                     if (pickedFolderUnavailable) {
                         Text(
-                            text = "The folder you chose isn't available any more (moved, deleted or permission removed). Files will be saved to Downloads/${appSettings.saveFolderName} until you choose another.",
+                            text = stringResource(R.string.settings_folder_gone, appSettings.saveFolderName),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.error)
                         )
                     }
                     Text(
                         text = if (usingPickedFolder) {
-                            "A folder you chose. If it's removed or the permission is revoked, files go to Downloads/${OutputSaver.DEFAULT_FOLDER} instead."
+                            stringResource(R.string.settings_folder_picked, OutputSaver.DEFAULT_FOLDER)
                         } else {
-                            "Every tool saves here with one tap. Use \"Save as…\" on a result to pick another place just once."
+                            stringResource(R.string.settings_folder_default)
                         },
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
@@ -373,7 +410,7 @@ fun CustomizationScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (!usingPickedFolder) {
                             OutlinedButton(onClick = { renameDraft = appSettings.saveFolderName; showRenameDialog = true }, shape = RoundedCornerShape(6.dp), colors = storageButtonColors, border = storageButtonBorder) {
-                                Text("Rename folder", fontSize = 12.sp)
+                                Text(stringResource(R.string.settings_rename_folder), fontSize = 12.sp)
                             }
                         } else {
                             OutlinedButton(
@@ -384,17 +421,17 @@ fun CustomizationScreen(
                                 shape = RoundedCornerShape(6.dp),
                                 colors = storageButtonColors,
                                 border = storageButtonBorder
-                            ) { Text("Use Downloads", fontSize = 12.sp) }
+                            ) { Text(stringResource(R.string.settings_use_downloads), fontSize = 12.sp) }
                         }
                         OutlinedButton(onClick = { runCatching { pickDefaultFolder.launch(null) } }, shape = RoundedCornerShape(6.dp), colors = storageButtonColors, border = storageButtonBorder) {
-                            Text("Choose folder…", fontSize = 12.sp)
+                            Text(stringResource(R.string.settings_choose_folder), fontSize = 12.sp)
                         }
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        text = "WHEN A TOOL CAN CHANGE THE ORIGINAL",
+                        text = stringResource(R.string.settings_original_mode),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -440,14 +477,14 @@ fun CustomizationScreen(
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(
-                                        text = mode.label,
+                                        text = stringResource(mode.label),
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                     )
                                     Text(
-                                        text = mode.description,
+                                        text = stringResource(mode.description),
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -461,7 +498,7 @@ fun CustomizationScreen(
 
             // 3. DIETER RAMS DESIGN PHILOSOPHY
             item {
-                SettingsGroupCard(title = "03 // PHILOSOPHY") {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_philosophy)) {
                     Text(
                         text = "“WENIGER, ABER BESSER”",
                         style = MaterialTheme.typography.labelMedium.copy(
@@ -472,7 +509,7 @@ fun CustomizationScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Less, but better. Apparat is designed according to the functionalist principles of Dieter Rams: honest, unobtrusive, aesthetic, and down to the absolute essential minimum.",
+                        text = stringResource(R.string.settings_philosophy),
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp
@@ -483,16 +520,16 @@ fun CustomizationScreen(
 
             // 4. QUICK ACTIONS & LAUNCHER SHORTCUTS
             item {
-                SettingsGroupCard(title = "04 // QUICK ACTIONS & LAUNCHER SHORTCUTS") {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_shortcuts)) {
                     Text(
-                        text = "Choose which tools appear as pinned Quick Actions on the Home screen and in your launcher long-press menu (up to 4):",
+                        text = stringResource(R.string.settings_shortcuts_desc),
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     )
                     val chosenCount = ALL_TOOLS.count { it.id in enabledShortcuts }
                     Text(
-                        text = "$chosenCount of 4 chosen",
+                        text = stringResource(R.string.settings_chosen_count, chosenCount),
                         style = MaterialTheme.typography.labelMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -539,14 +576,14 @@ fun CustomizationScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = tool.title,
+                                    text = stringResource(tool.title),
                                     style = MaterialTheme.typography.bodyMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                 )
                                 Text(
-                                    text = tool.category.displayName,
+                                    text = stringResource(tool.category.displayName),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = tool.category.color,
                                         fontSize = 11.sp
@@ -562,13 +599,14 @@ fun CustomizationScreen(
             item {
                 var crashLog by remember { mutableStateOf(CrashLog.read(context)) }
                 val crashCount = CrashLog.countEntries(crashLog)
-                SettingsGroupCard(title = "05 // CRASH LOG") {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_crash)) {
                     Text(
                         text = if (crashCount == 0) {
-                            "No crashes recorded."
+                            stringResource(R.string.settings_no_crashes)
                         } else {
-                            val times = if (crashCount == 1) "1 crash" else "$crashCount crashes"
-                            "$times recorded. Last one: ${CrashLog.lastEntryTime(crashLog)?.let(CrashLog::friendlyTime)}."
+                            val last = CrashLog.lastEntryTime(crashLog)?.let(CrashLog::friendlyTime).orEmpty()
+                            if (crashCount == 1) stringResource(R.string.settings_crash_one, last)
+                            else stringResource(R.string.settings_crash_many, crashCount, last)
                         },
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = FontWeight.SemiBold,
@@ -577,7 +615,7 @@ fun CustomizationScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "If Apparat closes by itself, the error is saved here on your phone. Nothing is sent anywhere unless you share it.",
+                        text = stringResource(R.string.settings_crash_desc),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -594,7 +632,7 @@ fun CustomizationScreen(
                             shape = RoundedCornerShape(6.dp),
                             colors = logButtonColors,
                             border = logButtonBorder
-                        ) { Text("Share crash log", fontSize = 12.sp) }
+                        ) { Text(stringResource(R.string.settings_share_crash), fontSize = 12.sp) }
                         OutlinedButton(
                             onClick = {
                                 CrashLog.clear(context)
@@ -604,7 +642,7 @@ fun CustomizationScreen(
                             shape = RoundedCornerShape(6.dp),
                             colors = logButtonColors,
                             border = logButtonBorder
-                        ) { Text("Clear", fontSize = 12.sp) }
+                        ) { Text(stringResource(R.string.clear), fontSize = 12.sp) }
                     }
                 }
             }

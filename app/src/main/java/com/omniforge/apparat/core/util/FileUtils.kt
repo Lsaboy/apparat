@@ -1,5 +1,6 @@
 package com.omniforge.apparat.core.util
 
+import com.omniforge.apparat.R
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ContentValues
@@ -122,7 +123,7 @@ object FileUtils {
 
     fun shareFile(context: Context, file: File, mimeType: String = "*/*") {
         if (!file.exists() || file.length() == 0L) {
-            Toast.makeText(context, "Output file does not exist", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.output_missing), Toast.LENGTH_SHORT).show()
             return
         }
         val authority = "${context.packageName}.fileprovider"
@@ -133,7 +134,7 @@ object FileUtils {
             clipData = ClipData.newRawUri("Shared File", contentUri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        val chooser = Intent.createChooser(shareIntent, "Share output").apply {
+        val chooser = Intent.createChooser(shareIntent, context.getString(R.string.share_output)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(chooser)
@@ -143,7 +144,7 @@ object FileUtils {
     fun shareFiles(context: Context, files: List<File>, mimeType: String) {
         val existing = files.filter { it.exists() && it.length() > 0L }
         if (existing.isEmpty()) {
-            Toast.makeText(context, "Output file does not exist", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.output_missing), Toast.LENGTH_SHORT).show()
             return
         }
         if (existing.size == 1) return shareFile(context, existing.first(), mimeType)
@@ -154,12 +155,12 @@ object FileUtils {
             clipData = ClipData.newRawUri("Shared files", uris.first()).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share ${existing.size} files").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_n_files, existing.size)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     fun openFile(context: Context, file: File, mimeType: String? = null) {
         if (!file.exists() || file.length() == 0L) {
-            Toast.makeText(context, "Output file does not exist", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.output_missing), Toast.LENGTH_SHORT).show()
             return
         }
         try {
@@ -188,16 +189,16 @@ object FileUtils {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 clipData = ClipData.newRawUri("Output File", contentUri)
             }
-            val chooser = Intent.createChooser(viewIntent, "Open with").apply {
+            val chooser = Intent.createChooser(viewIntent, context.getString(R.string.open_with)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(chooser)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, "No app found to open this file", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.no_app_to_open), Toast.LENGTH_SHORT).show()
         } catch (_: SecurityException) {
-            Toast.makeText(context, "Permission denied opening file", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.file_open_denied), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(context, "Could not open file: ${e.localizedMessage ?: "Unknown error"}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.file_open_failed, e.localizedMessage ?: context.getString(R.string.unknown_error)), Toast.LENGTH_SHORT).show()
         }
     }
 

@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -113,13 +115,13 @@ fun ImageShrinkScreen(
     val isFormatMismatch = selectedUri != null && !FileUtils.isImageFormatMatching(context, selectedUri!!, effectiveFormat)
     val allowOverwrite = !isFormatMismatch
     val disallowedReason = if (isFormatMismatch) {
-        val inputExt = fileName?.substringAfterLast('.', "")?.uppercase() ?: "original"
-        "Cannot modify original: format differs ($inputExt → ${effectiveFormat.name})"
+        val inputExt = fileName?.substringAfterLast('.', "")?.uppercase() ?: stringResource(R.string.original_word)
+        stringResource(R.string.cannot_modify_format, inputExt, effectiveFormat.name)
     } else null
 
     ToolScaffold(
-        title = "Shrink Image",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_image_shrink),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -143,12 +145,12 @@ fun ImageShrinkScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -165,7 +167,7 @@ fun ImageShrinkScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -173,7 +175,7 @@ fun ImageShrinkScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -183,7 +185,7 @@ fun ImageShrinkScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo to Shrink",
+                placeholderText = stringResource(R.string.shrink_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -207,7 +209,7 @@ fun ImageShrinkScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Note: Animated images are processed as a still frame.",
+                            text = stringResource(R.string.shrink_animated_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -220,7 +222,7 @@ fun ImageShrinkScreen(
                 FilterChip(
                     selected = !targetMode,
                     onClick = { targetMode = false },
-                    label = { Text("Manual", fontSize = 12.sp) },
+                    label = { Text(stringResource(R.string.shrink_manual), fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentImage,
                         selectedLabelColor = onPrimaryForAccent(AccentImage)
@@ -229,7 +231,7 @@ fun ImageShrinkScreen(
                 FilterChip(
                     selected = targetMode,
                     onClick = { targetMode = true },
-                    label = { Text("Target size (KB)", fontSize = 12.sp) },
+                    label = { Text(stringResource(R.string.shrink_target_mode), fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentImage,
                         selectedLabelColor = onPrimaryForAccent(AccentImage)
@@ -239,18 +241,16 @@ fun ImageShrinkScreen(
 
             if (!targetMode) {
             // Quick Presets
-            val presets = remember {
-                listOf(
-                    Triple("Compact (1000 px)", 1000f, Pair(70f, ImageOutputFormat.JPEG)),
-                    Triple("WhatsApp / Chat", 1600f, Pair(80f, ImageOutputFormat.WEBP)),
-                    Triple("Email / Social", 1920f, Pair(85f, ImageOutputFormat.JPEG)),
-                    Triple("Max Quality", 3840f, Pair(95f, ImageOutputFormat.JPEG))
-                )
-            }
+            val presets = listOf(
+                Triple(stringResource(R.string.shrink_preset_compact), 1000f, Pair(70f, ImageOutputFormat.JPEG)),
+                Triple(stringResource(R.string.shrink_preset_chat), 1600f, Pair(80f, ImageOutputFormat.WEBP)),
+                Triple(stringResource(R.string.shrink_preset_email), 1920f, Pair(85f, ImageOutputFormat.JPEG)),
+                Triple(stringResource(R.string.shrink_preset_max), 3840f, Pair(95f, ImageOutputFormat.JPEG))
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Quick Presets",
+                    text = stringResource(R.string.shrink_quick_presets),
                     style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.SemiBold
@@ -264,7 +264,7 @@ fun ImageShrinkScreen(
                 ) {
                     AssistChip(
                         onClick = { targetMode = true; if (targetKb == null) targetKbText = "100" },
-                        label = { Text("Portal limit? Use Target size", fontSize = 12.sp) }
+                        label = { Text(stringResource(R.string.shrink_portal_hint), fontSize = 12.sp) }
                     )
                     presets.forEach { (name, dim, settings) ->
                         val (q, fmt) = settings
@@ -288,7 +288,7 @@ fun ImageShrinkScreen(
 
             // Format Selection Row
             FormatSelectorRow(
-                title = "Output Format",
+                title = stringResource(R.string.output_format),
                 // HEIC is listed only on phones that can encode it (CodecSupport); AVIF has no Android encoder.
                 formats = listOf(ImageOutputFormat.JPEG, ImageOutputFormat.WEBP, ImageOutputFormat.PNG, ImageOutputFormat.HEIC)
                     .filter { it in ImageOutputFormat.available() }
@@ -318,7 +318,7 @@ fun ImageShrinkScreen(
                 Column(modifier = Modifier.padding(16.dp)) {
                     if (targetMode) {
                         Text(
-                            text = "Shrink to under",
+                            text = stringResource(R.string.shrink_to_under),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold
@@ -335,7 +335,7 @@ fun ImageShrinkScreen(
                                 FilterChip(
                                     selected = targetKb == kb,
                                     onClick = { targetKbText = kb.toString() },
-                                    label = { Text("$kb KB", fontSize = 12.sp) },
+                                    label = { Text(stringResource(R.string.kb_value, kb), fontSize = 12.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = AccentImage,
                                         selectedLabelColor = onPrimaryForAccent(AccentImage)
@@ -348,13 +348,13 @@ fun ImageShrinkScreen(
                             value = targetKbText,
                             onValueChange = { targetKbText = it.filter(Char::isDigit).take(5) },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Custom size (KB)") },
+                            label = { Text(stringResource(R.string.shrink_custom_kb)) },
                             singleLine = true,
                             isError = targetKb == null,
                             supportingText = {
                                 Text(
-                                    if (targetKb == null) "Enter a size from $MIN_TARGET_KB to $MAX_TARGET_KB KB"
-                                    else "Keeps full resolution when it can and only reduces dimensions if quality alone can't reach the size. Saved as JPEG.",
+                                    if (targetKb == null) stringResource(R.string.shrink_kb_range, MIN_TARGET_KB, MAX_TARGET_KB)
+                                    else stringResource(R.string.shrink_target_explain),
                                     color = if (targetKb == null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             },
@@ -365,9 +365,9 @@ fun ImageShrinkScreen(
                     val isLosslessPng = outputFormat == ImageOutputFormat.PNG
                     val isLosslessWebp = outputFormat == ImageOutputFormat.WEBP && quality >= 100f
                     val qualityLabel = when {
-                        isLosslessPng -> "Compression Quality: Lossless (PNG)"
-                        isLosslessWebp -> "Compression Quality: 100% (Lossless WEBP)"
-                        else -> "Compression Quality: ${quality.toInt()}%"
+                        isLosslessPng -> stringResource(R.string.quality_lossless_png)
+                        isLosslessWebp -> stringResource(R.string.quality_lossless_webp)
+                        else -> stringResource(R.string.quality_percent, quality.toInt())
                     }
                     Text(
                         text = qualityLabel,
@@ -394,7 +394,7 @@ fun ImageShrinkScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = "Max Resolution Dimension: ${maxDimension.toInt()}px",
+                        text = stringResource(R.string.shrink_max_dimension, maxDimension.toInt()),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -425,14 +425,14 @@ fun ImageShrinkScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Strip EXIF / Location",
+                                text = stringResource(R.string.strip_exif_title),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                             Text(
-                                text = "Wipes GPS coords and device tags",
+                                text = stringResource(R.string.strip_exif_desc),
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
@@ -454,8 +454,8 @@ fun ImageShrinkScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Shrink Image") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Optimizing photo...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_image_shrink)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.shrink_optimizing))
                         val limitKb = if (targetMode) targetKb else null
                         val result = if (limitKb != null) {
                             ImageEngine.shrinkToTargetKb(
@@ -485,15 +485,15 @@ fun ImageShrinkScreen(
                                 if (limitKb != null && newBytes > limitKb * 1000L) {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "Could not reach $limitKb KB: the smallest this photo gets is ${FileUtils.formatFileSize(newBytes)}. Try a bigger target."
+                                        message = appContext.getString(R.string.shrink_unreachable, limitKb, FileUtils.formatFileSize(newBytes))
                                     )
                                 } else if (origBytes > 0L && newBytes >= origBytes) {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
                                         message = if (limitKb != null) {
-                                            "Already under $limitKb KB (${FileUtils.formatFileSize(origBytes)}): no shrinking needed."
+                                            appContext.getString(R.string.shrink_already_under, limitKb, FileUtils.formatFileSize(origBytes))
                                         } else {
-                                            "Image is already optimized (${FileUtils.formatFileSize(newBytes)}) — could not reduce size further."
+                                            appContext.getString(R.string.shrink_already_optimized, FileUtils.formatFileSize(newBytes))
                                         }
                                     )
                                 } else if (saveMode == SaveMode.OVERWRITE_ORIGINAL && allowOverwrite) {
@@ -501,27 +501,27 @@ fun ImageShrinkScreen(
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Original photo overwritten in-place!"
+                                            message = appContext.getString(R.string.shrink_overwritten)
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Processed! (Original is read-only — tap Save below to save copy)"
+                                            message = appContext.getString(R.string.original_read_only_processed)
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
                                         message = if (limitKb != null) {
-                                            "Shrunk to ${FileUtils.formatFileSize(newBytes)} (limit $limitKb KB)."
+                                            appContext.getString(R.string.shrink_done_limit, FileUtils.formatFileSize(newBytes), limitKb)
                                         } else {
-                                            "Photo shrunk successfully!"
+                                            appContext.getString(R.string.shrink_done)
                                         }
                                     )
                                 }
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to shrink photo")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.shrink_failed))
                             }
                         )
                     }
@@ -535,7 +535,7 @@ fun ImageShrinkScreen(
             ) {
                 Icon(imageVector = Icons.Default.Compress, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Shrink Photo", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.shrink_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)

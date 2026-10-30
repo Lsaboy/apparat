@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -102,7 +105,7 @@ fun PdfMergeScreen(
         if (unreadable > 0) {
             Toast.makeText(
                 context,
-                if (unreadable == 1) "1 file isn't a readable PDF and was skipped" else "$unreadable files aren't readable PDFs and were skipped",
+                context.resources.getQuantityString(R.plurals.merge_unreadable, unreadable, unreadable),
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -157,7 +160,7 @@ fun PdfMergeScreen(
                     }
                 },
                 onDismiss = {
-                    Toast.makeText(context, "Skipped ${FileUtils.getFileName(context, current)}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.skipped_file, FileUtils.getFileName(context, current)), Toast.LENGTH_SHORT).show()
                     passwordQueue = passwordQueue.drop(1)
                     wrongPassword = false
                 }
@@ -166,8 +169,8 @@ fun PdfMergeScreen(
     }
 
     ToolScaffold(
-        title = "Merge PDFs",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_merge),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -201,14 +204,14 @@ fun PdfMergeScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = if (entries.isEmpty()) "Select PDFs to Merge" else "Add More PDFs",
+                            text = if (entries.isEmpty()) stringResource(R.string.merge_select) else stringResource(R.string.add_more_pdfs),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         )
                         Text(
-                            text = if (entries.isEmpty()) "Pick two or more PDFs" else "Tap to add to the list below",
+                            text = if (entries.isEmpty()) stringResource(R.string.merge_pick_hint) else stringResource(R.string.merge_tap_add),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                     }
@@ -219,7 +222,7 @@ fun PdfMergeScreen(
                 val totalPages = entries.sumOf { it.pageCount }
                 val totalSize = entries.sumOf { it.size.coerceAtLeast(0L) }
                 Text(
-                    text = "Merge order: top to bottom  •  $totalPages pages" +
+                    text = stringResource(R.string.merge_order, pluralStringResource(R.plurals.pages_count, totalPages, totalPages)) +
                         if (totalSize > 0) "  •  ${FileUtils.formatFileSize(totalSize)}" else "",
                     style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -245,7 +248,7 @@ fun PdfMergeScreen(
 
             if (entries.size == 1) {
                 Text(
-                    text = "Add at least one more PDF to merge.",
+                    text = stringResource(R.string.merge_need_more),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
@@ -255,17 +258,17 @@ fun PdfMergeScreen(
                     val inputs = entries.map { PdfMergeInput(it.uri, it.password) }
                     val pages = entries.sumOf { it.pageCount }
                     if (inputs.size < 2) return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Merge PDFs") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Merging ${inputs.size} PDFs...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_merge)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.merge_progress, inputs.size))
                         PdfEngine.mergePdfs(appContext, inputs).fold(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Merged ${inputs.size} PDFs into one ($pages pages)!"
+                                    message = appContext.getString(R.string.merge_done, inputs.size, appContext.resources.getQuantityString(R.plurals.pages_count, pages, pages))
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to merge PDFs")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.merge_failed))
                             }
                         )
                     }
@@ -280,7 +283,7 @@ fun PdfMergeScreen(
                 Icon(imageVector = Icons.AutoMirrored.Filled.MergeType, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (entries.size >= 2) "Merge ${entries.size} PDFs" else "Merge PDFs",
+                    text = if (entries.size >= 2) stringResource(R.string.merge_n, entries.size) else stringResource(R.string.tool_pdf_merge),
                     color = LocalContentColor.current,
                     fontWeight = FontWeight.Bold
                 )
@@ -299,7 +302,7 @@ fun PdfMergeScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Compress PDF",
+                                label = stringResource(R.string.tool_pdf_shrink),
                                 icon = Icons.Default.Compress,
                                 onClick = {
                                     onNavigateToTool("pdf_shrink", FileUtils.getContentUri(context, success.outputFile))
@@ -358,27 +361,27 @@ private fun MergeEntryRow(
                     if (entry.password.isNotEmpty()) {
                         Icon(
                             imageVector = Icons.Default.Lock,
-                            contentDescription = "Unlocked with a password",
+                            contentDescription = stringResource(R.string.unlocked_with_password),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(12.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                     }
                     Text(
-                        text = "${entry.pageCount} ${if (entry.pageCount == 1) "page" else "pages"}" +
+                        text = pluralStringResource(R.plurals.pages_count, entry.pageCount, entry.pageCount) +
                             if (entry.size > 0) " • ${FileUtils.formatFileSize(entry.size)}" else "",
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
             }
             IconButton(onClick = onMoveUp, enabled = canMoveUp) {
-                Icon(Icons.Default.ArrowUpward, contentDescription = "Move ${entry.name} up")
+                Icon(Icons.Default.ArrowUpward, contentDescription = stringResource(R.string.move_item_up, entry.name))
             }
             IconButton(onClick = onMoveDown, enabled = canMoveDown) {
-                Icon(Icons.Default.ArrowDownward, contentDescription = "Move ${entry.name} down")
+                Icon(Icons.Default.ArrowDownward, contentDescription = stringResource(R.string.move_item_down, entry.name))
             }
             IconButton(onClick = onRemove, enabled = canRemove) {
-                Icon(Icons.Default.Close, contentDescription = "Remove ${entry.name}")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_item, entry.name))
             }
         }
     }

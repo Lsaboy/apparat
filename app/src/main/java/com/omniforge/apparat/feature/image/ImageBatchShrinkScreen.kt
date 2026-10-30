@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -78,7 +80,7 @@ fun ImageBatchShrinkScreen(
     fun addPhotos(uris: List<Uri>) {
         val merged = (selectedUris + uris).distinct()
         if (merged.size > BATCH_SHRINK_MAX_PHOTOS) {
-            Toast.makeText(context, "Up to $BATCH_SHRINK_MAX_PHOTOS photos at a time", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.batch_max_toast, BATCH_SHRINK_MAX_PHOTOS), Toast.LENGTH_SHORT).show()
         }
         selectedUris = merged.take(BATCH_SHRINK_MAX_PHOTOS)
         results = emptyList()
@@ -102,8 +104,8 @@ fun ImageBatchShrinkScreen(
     val busy = processState is ProcessState.Processing
 
     ToolScaffold(
-        title = "Batch Photo Shrink",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_image_batch_shrink),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -140,15 +142,15 @@ fun ImageBatchShrinkScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = if (selectedUris.isEmpty()) "Select Photos to Shrink" else "Add More Photos",
+                            text = if (selectedUris.isEmpty()) stringResource(R.string.batch_select) else stringResource(R.string.add_more_photos),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         )
                         Text(
-                            text = if (selectedUris.isEmpty()) "Pick up to $BATCH_SHRINK_MAX_PHOTOS photos; each one is shrunk to the same limit"
-                            else "${selectedUris.size} selected • tap to add more",
+                            text = if (selectedUris.isEmpty()) stringResource(R.string.batch_pick_hint, BATCH_SHRINK_MAX_PHOTOS)
+                            else stringResource(R.string.selected_tap_add_more, selectedUris.size),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                     }
@@ -178,7 +180,7 @@ fun ImageBatchShrinkScreen(
                             onClick = { selectedUris = emptyList(); results = emptyList(); processState = ProcessState.Idle },
                             enabled = !busy
                         ) {
-                            Text("Clear all", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.clear_all), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -191,7 +193,7 @@ fun ImageBatchShrinkScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Shrink each photo to under",
+                        text = stringResource(R.string.batch_target),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -227,13 +229,13 @@ fun ImageBatchShrinkScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = !busy,
-                        label = { Text("Custom size (KB)") },
+                        label = { Text(stringResource(R.string.shrink_custom_kb)) },
                         singleLine = true,
                         isError = targetKb == null,
                         supportingText = {
                             Text(
-                                if (targetKb == null) "Enter a size from $MIN_TARGET_KB to $MAX_TARGET_KB KB"
-                                else "Keeps full resolution when it can and only reduces dimensions if quality alone can't reach the size. Saved as JPEG.",
+                                if (targetKb == null) stringResource(R.string.batch_size_range, MIN_TARGET_KB, MAX_TARGET_KB)
+                                else stringResource(R.string.batch_keeps_resolution),
                                 color = if (targetKb == null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         },
@@ -250,14 +252,14 @@ fun ImageBatchShrinkScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Strip EXIF / Location",
+                                text = stringResource(R.string.strip_exif_title),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                             Text(
-                                text = "Wipes GPS coords and device tags",
+                                text = stringResource(R.string.strip_exif_desc),
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
@@ -283,10 +285,10 @@ fun ImageBatchShrinkScreen(
                     val uris = selectedUris
                     if (uris.isEmpty()) return@Button
                     results = emptyList()
-                    ToolJobs.launch(context, JOB_KEY, "Batch Photo Shrink") { appContext ->
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_image_batch_shrink)) { appContext ->
                         val done = mutableListOf<BatchShrinkResult>()
                         uris.forEachIndexed { index, uri ->
-                            processState = ProcessState.Processing(index.toFloat() / uris.size, "Shrinking ${index + 1} of ${uris.size}…")
+                            processState = ProcessState.Processing(index.toFloat() / uris.size, appContext.getString(R.string.batch_progress, index + 1, uris.size))
                             val name = FileUtils.getFileName(appContext, uri)
                             val originalBytes = FileUtils.getFileSize(appContext, uri)
                             val result = ImageEngine.shrinkToTargetKb(
@@ -300,7 +302,7 @@ fun ImageBatchShrinkScreen(
                                 onSuccess = { file -> BatchShrinkResult(name, originalBytes, file, fits = file.length() <= limitKb * 1000L) },
                                 onFailure = { err ->
                                     if (err is kotlinx.coroutines.CancellationException) throw err
-                                    BatchShrinkResult(name, originalBytes, null, fits = false, error = err.localizedMessage ?: "Couldn't read this photo")
+                                    BatchShrinkResult(name, originalBytes, null, fits = false, error = err.localizedMessage ?: appContext.getString(R.string.batch_unreadable))
                                 }
                             )
                         }
@@ -329,7 +331,7 @@ fun ImageBatchShrinkScreen(
                 Icon(imageVector = Icons.Default.Compress, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (selectedUris.size > 1) "Shrink ${selectedUris.size} Photos" else "Shrink Photo",
+                    text = if (selectedUris.size > 1) stringResource(R.string.batch_shrink_n, selectedUris.size) else stringResource(R.string.tool_image_shrink_short),
                     color = LocalContentColor.current,
                     fontWeight = FontWeight.Bold
                 )
@@ -355,7 +357,7 @@ fun ImageBatchShrinkScreen(
                                 items = remember(results) {
                                     produced.mapIndexed { i, r -> SaveItem(r.file!!, "image/jpeg", saveNames[i]) }
                                 },
-                                noun = if (produced.size == 1) "photo" else "photos"
+                                noun = if (produced.size == 1) stringResource(R.string.noun_photo) else stringResource(R.string.noun_photos)
                             )
                             OutlinedButton(
                                 onClick = { FileUtils.shareFiles(context, produced.mapNotNull { it.file }, "image/jpeg") },
@@ -363,7 +365,7 @@ fun ImageBatchShrinkScreen(
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
-                                    if (produced.size == 1) "Share" else "Share all ${produced.size}",
+                                    if (produced.size == 1) stringResource(R.string.share) else stringResource(R.string.share_all, produced.size),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
@@ -402,7 +404,7 @@ private fun PhotoRow(name: String, detail: String, canRemove: Boolean, onRemove:
                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
             )
             IconButton(onClick = onRemove, enabled = canRemove) {
-                Icon(Icons.Default.Close, contentDescription = "Remove $name")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_item, name))
             }
         }
     }
@@ -411,9 +413,9 @@ private fun PhotoRow(name: String, detail: String, canRemove: Boolean, onRemove:
 @Composable
 private fun ResultRow(r: BatchShrinkResult) {
     val (detail, color) = when {
-        r.file == null -> (r.error ?: "Couldn't read this photo") to ErrorRed
+        r.file == null -> (r.error ?: stringResource(R.string.batch_unreadable)) to ErrorRed
         r.fits -> "${FileUtils.formatFileSize(r.originalBytes)} → ${FileUtils.formatFileSize(r.file.length())}" to accentText(SuccessGreen)
-        else -> "Still ${FileUtils.formatFileSize(r.file.length())}: can't get smaller" to ErrorRed
+        else -> stringResource(R.string.batch_still_size, FileUtils.formatFileSize(r.file.length())) to ErrorRed
     }
     Column {
         Text(

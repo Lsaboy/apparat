@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -87,8 +89,8 @@ fun DocumentScanScreen(
     }
 
     ToolScaffold(
-        title = "Document & Receipt Enhancer",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_document_scan),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -112,12 +114,12 @@ fun DocumentScanScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared photo: $pendingName",
+                            text = stringResource(R.string.incoming_shared_photo, pendingName ?: ""),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Enhancement is currently running on another photo. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.scan_job_running),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -134,7 +136,7 @@ fun DocumentScanScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -142,7 +144,7 @@ fun DocumentScanScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -152,7 +154,7 @@ fun DocumentScanScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo of Document or Receipt",
+                placeholderText = stringResource(R.string.scan_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -175,7 +177,7 @@ fun DocumentScanScreen(
                             .crossfade(true)
                             .size(coil3.size.Size(512, 512))
                             .build(),
-                        contentDescription = "Document Preview",
+                        contentDescription = stringResource(R.string.scan_preview),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -189,7 +191,7 @@ fun DocumentScanScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Contrast Boost: ${String.format(java.util.Locale.US, "%.1f", contrast)}x",
+                        text = stringResource(R.string.scan_contrast, String.format(java.util.Locale.US, "%.1f", contrast)),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -217,7 +219,7 @@ fun DocumentScanScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Monochrome / B&W Mode",
+                            text = stringResource(R.string.scan_mono),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -241,8 +243,8 @@ fun DocumentScanScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Document Enhancer") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Enhancing scan contrast...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_document_scan)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.scan_progress))
                         val result = ImageEngine.enhanceDocumentScan(
                             context = appContext,
                             inputUri = uri,
@@ -253,11 +255,11 @@ fun DocumentScanScreen(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Document enhanced into clean scan!"
+                                    message = appContext.getString(R.string.scan_done)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to enhance document")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.scan_failed))
                             }
                         )
                     }
@@ -271,7 +273,7 @@ fun DocumentScanScreen(
             ) {
                 Icon(imageVector = Icons.Default.DocumentScanner, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Enhance Document Scan", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.scan_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)
@@ -290,7 +292,7 @@ fun DocumentScanScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Shrink Photo",
+                                label = stringResource(R.string.tool_image_shrink_short),
                                 icon = Icons.Default.Compress,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)

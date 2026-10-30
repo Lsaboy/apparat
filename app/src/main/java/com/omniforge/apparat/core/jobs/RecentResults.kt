@@ -82,12 +82,13 @@ object RecentResults {
     }.toList()
 
     /** "just now", "5 min ago", "3 h ago". */
-    fun ago(at: Long, now: Long): String {
-        val minutes = (now - at).coerceAtLeast(0L) / 60_000L
+    /** [justNow], [minutes] or [hours] since [at], in whatever words the caller passes. */
+    fun ago(at: Long, now: Long, justNow: String, minutes: (Long) -> String, hours: (Long) -> String): String {
+        val m = (now - at).coerceAtLeast(0L) / 60_000L
         return when {
-            minutes < 1 -> "just now"
-            minutes < 60 -> "$minutes min ago"
-            else -> "${minutes / 60} h ago"
+            m < 1 -> justNow
+            m < 60 -> minutes(m)
+            else -> hours(m / 60)
         }
     }
 }

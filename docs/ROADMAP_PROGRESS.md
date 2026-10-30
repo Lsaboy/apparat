@@ -40,7 +40,7 @@ then the matching §7 section of the guide, then carry on with the first item no
 | 13 | Portal photo presets (exam/KYC photo maker) | 7.2 | M | done |
 | 14 | Sign a PDF | 7.10 | M | done |
 | 15 | Instrumented smoke tests | 7.10 | M | done |
-| 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | todo |
+| 16 | Hindi UI (strings.xml + values-hi) | 7.10 | M | done |
 | 17 | Organize PDF pages | 7.4 | L | todo |
 | 18 | Document scanner upgrade | 7.7 | L | todo |
 
@@ -181,3 +181,15 @@ the two L items after it add their strings in both languages.
   photo under 50 KB. 34 tests, all passing on the Pixel 7 API 34 emulator. They need a device, so
   CI doesn't run them: `./gradlew :app:connectedDebugAndroidTest` (it uninstalls the debug app
   afterwards).
+- **16 Hindi UI:** every screen's text moved to `values/strings.xml` (plus plurals for counts) with a
+  full `values-hi` translation in everyday Hindi (PDF, KB, MB and tool words people already use are
+  kept in English). Settings has a Language choice (System / English / हिन्दी) in `AppLanguage`: on
+  Android 13+ it's the system's per-app language (`LocaleManager`, `localeConfig` in the manifest);
+  below that it's kept in prefs and applied by wrapping each context. Messages built away from the screen (range errors,
+  previews) take a small `Strings` interface so unit tests can check them in English. Engine error
+  text, PDF metadata and file names stay English on purpose. Search matches both the Hindi and the
+  English names and keywords, so "merge" still finds PDF जोड़ें. Checked on the emulator in Hindi:
+  Home, the theme dialog, Settings, Split PDF (hint, both range errors, "1 PDF फ़ाइल बनेगी", result
+  card) and search. Not checked: switching language on Android 10–12. Known cosmetic issue: the
+  letter-spaced labels and the brand font leave wide gaps between Hindi words (e.g. "खोज के नतीजे");
+  letter spacing should be zero for non-Latin text.

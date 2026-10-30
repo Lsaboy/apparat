@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.content.Context
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -125,6 +127,7 @@ fun TrimPreview(
         }
     }
 
+    val playDescription = stringResource(if (isPlaying) R.string.trim_pause_preview else R.string.trim_play_selection)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(
             modifier = Modifier
@@ -150,7 +153,7 @@ fun TrimPreview(
                 modifier = Modifier
                     .fillMaxSize()
                     .clickable(onClick = togglePlay)
-                    .semantics { contentDescription = if (isPlaying) "Pause preview" else "Play selection" },
+                    .semantics { contentDescription = playDescription },
                 contentAlignment = Alignment.Center
             ) {
                 if (!isPlaying) {
@@ -175,7 +178,7 @@ fun TrimPreview(
             IconButton(onClick = togglePlay, modifier = Modifier.size(36.dp)) {
                 Icon(
                     imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (isPlaying) "Pause preview" else "Play selection",
+                    contentDescription = playDescription,
                     tint = accentColor
                 )
             }
@@ -186,7 +189,7 @@ fun TrimPreview(
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = "${trimClock(range.start)} – ${trimClock(range.endInclusive)} · ${trimFieldText(range.endInclusive - range.start)} s",
+                text = stringResource(R.string.trim_range_summary, trimClock(range.start), trimClock(range.endInclusive), trimFieldText(range.endInclusive - range.start)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -200,6 +203,7 @@ fun TrimPreview(
             accentColor = accentColor
         )
 
+        val trimRangeDescription = stringResource(R.string.trim_range_desc)
         RangeSlider(
             value = range,
             onValueChange = onRangeChange,
@@ -209,7 +213,7 @@ fun TrimPreview(
                 activeTrackColor = accentColor,
                 inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant
             ),
-            modifier = Modifier.semantics { contentDescription = "Trim range" }
+            modifier = Modifier.semantics { contentDescription = trimRangeDescription }
         )
     }
 }

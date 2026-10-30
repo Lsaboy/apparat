@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.utilities
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.graphics.Bitmap
 import android.widget.Toast
@@ -21,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.annotation.StringRes
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,11 +43,11 @@ import kotlinx.coroutines.withContext
 
 private const val JOB_KEY = "qr_studio"
 
-enum class QrTemplate(val label: String) {
-    TEXT_URL("Text / URL"),
-    WIFI("Wi-Fi"),
-    UPI("UPI Pay"),
-    VCARD("Contact")
+enum class QrTemplate(@StringRes val label: Int) {
+    TEXT_URL(R.string.qr_tpl_text),
+    WIFI(R.string.qr_tpl_wifi),
+    UPI(R.string.qr_tpl_upi),
+    VCARD(R.string.qr_tpl_contact)
 }
 
 @Composable
@@ -122,9 +125,9 @@ fun QrStudioScreen(
                 qrBitmap = null
                 val msg = e.message ?: ""
                 qrErrorMessage = if (e is com.google.zxing.WriterException || msg.contains("Data too big", ignoreCase = true) || msg.contains("too large", ignoreCase = true)) {
-                    "Text is too long for a QR code"
+                    context.getString(R.string.qr_too_long)
                 } else {
-                    "Failed to generate QR code: ${e.localizedMessage ?: "Unknown error"}"
+                    context.getString(R.string.qr_failed, e.localizedMessage ?: context.getString(R.string.unknown_error))
                 }
             }
         } else {
@@ -134,8 +137,8 @@ fun QrStudioScreen(
     }
 
     ToolScaffold(
-        title = "QR Code Studio",
-        categoryName = "Quick Utilities",
+        title = stringResource(R.string.tool_qr_studio),
+        categoryName = stringResource(R.string.category_utilities),
         accentColor = AccentUtility,
         onBack = onBack
     ) { padding ->
@@ -159,7 +162,7 @@ fun QrStudioScreen(
                     FilterChip(
                         selected = selectedTemplate == template,
                         onClick = { selectedTemplate = template },
-                        label = { Text(template.label, fontSize = 12.sp) },
+                        label = { Text(stringResource(template.label), fontSize = 12.sp) },
                         modifier = Modifier.weight(1f),
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = AccentUtility,
@@ -176,7 +179,7 @@ fun QrStudioScreen(
                         value = rawText,
                         onValueChange = { rawText = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Enter Text, URL, or data", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        label = { Text(stringResource(R.string.qr_enter_text), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = AccentUtility,
                             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
@@ -198,7 +201,7 @@ fun QrStudioScreen(
                             value = wifiSsid,
                             onValueChange = { wifiSsid = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Network Name (SSID)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_ssid), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = AccentUtility,
@@ -215,7 +218,7 @@ fun QrStudioScreen(
                                 value = wifiPassword,
                                 onValueChange = { wifiPassword = it },
                                 modifier = Modifier.fillMaxWidth(),
-                                label = { Text("Wi-Fi Password", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.qr_wifi_password), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 singleLine = true,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = AccentUtility,
@@ -233,7 +236,7 @@ fun QrStudioScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            listOf("WPA" to "WPA/WPA2", "WEP" to "WEP", "nopass" to "Open (None)").forEach { (key, label) ->
+                            listOf("WPA" to "WPA/WPA2", "WEP" to "WEP", "nopass" to stringResource(R.string.qr_wifi_open)).forEach { (key, label) ->
                                 FilterChip(
                                     selected = wifiSecurity == key,
                                     onClick = { wifiSecurity = key },
@@ -259,11 +262,11 @@ fun QrStudioScreen(
                             value = upiVpa,
                             onValueChange = { upiVpa = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("UPI ID / VPA (e.g. merchant@okhdfcbank)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_upi_id), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             isError = isVpaInvalid,
                             supportingText = if (isVpaInvalid) {
-                                { Text("A UPI ID looks like name@bank (no spaces). No QR until it's valid.") }
+                                { Text(stringResource(R.string.qr_upi_invalid)) }
                             } else null,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = AccentUtility,
@@ -279,7 +282,7 @@ fun QrStudioScreen(
                             value = upiName,
                             onValueChange = { upiName = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Payee Name (Required by UPI apps)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_payee), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = AccentUtility,
@@ -300,10 +303,10 @@ fun QrStudioScreen(
                                 value = upiAmount,
                                 onValueChange = { upiAmount = it },
                                 modifier = Modifier.weight(1f),
-                                label = { Text("Amount (₹, opt.)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.qr_amount), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 isError = isAmountInvalid,
                                 supportingText = if (isAmountInvalid) {
-                                    { Text("Digits only, like 500 or 150.50 (no commas). No QR until it's valid.", color = MaterialTheme.colorScheme.error, fontSize = 11.sp) }
+                                    { Text(stringResource(R.string.qr_amount_invalid), color = MaterialTheme.colorScheme.error, fontSize = 11.sp) }
                                 } else null,
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -322,7 +325,7 @@ fun QrStudioScreen(
                                 value = upiNote,
                                 onValueChange = { upiNote = it },
                                 modifier = Modifier.weight(1f),
-                                label = { Text("Note (opt.)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.qr_note), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 singleLine = true,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = AccentUtility,
@@ -346,7 +349,7 @@ fun QrStudioScreen(
                             value = vcardName,
                             onValueChange = { vcardName = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Full Name", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_full_name), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = AccentUtility,
@@ -362,7 +365,7 @@ fun QrStudioScreen(
                             value = vcardPhone,
                             onValueChange = { vcardPhone = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Phone Number", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_phone), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -379,7 +382,7 @@ fun QrStudioScreen(
                             value = vcardEmail,
                             onValueChange = { vcardEmail = it },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Email Address", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            label = { Text(stringResource(R.string.qr_email), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -407,7 +410,7 @@ fun QrStudioScreen(
                 ) {
                     Image(
                         bitmap = qrBitmap!!.asImageBitmap(),
-                        contentDescription = "Generated QR Code",
+                        contentDescription = stringResource(R.string.qr_generated_desc),
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -425,7 +428,7 @@ fun QrStudioScreen(
                     ) {
                         Icon(imageVector = Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.share), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                     }
                 }
             } else if (qrErrorMessage != null) {
@@ -455,12 +458,12 @@ fun QrStudioScreen(
                 }
             } else if (activePayload.isNotBlank()) {
                 Text(
-                    text = "Generating QR code...",
+                    text = stringResource(R.string.qr_generating),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             } else {
                 Text(
-                    text = "Fill in the fields above to generate a QR code",
+                    text = stringResource(R.string.qr_fill_fields),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }

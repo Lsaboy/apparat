@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -99,8 +101,8 @@ fun ExifStripperScreen(
     }
 
     ToolScaffold(
-        title = "EXIF Metadata Stripper",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_exif_strip),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -124,12 +126,12 @@ fun ExifStripperScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -149,7 +151,7 @@ fun ExifStripperScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -157,7 +159,7 @@ fun ExifStripperScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -167,7 +169,7 @@ fun ExifStripperScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo to Inspect & Strip",
+                placeholderText = stringResource(R.string.exif_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -194,7 +196,7 @@ fun ExifStripperScreen(
                             .crossfade(true)
                             .size(coil3.size.Size(512, 512))
                             .build(),
-                        contentDescription = "Selected photo preview",
+                        contentDescription = stringResource(R.string.selected_photo_preview),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -219,21 +221,21 @@ fun ExifStripperScreen(
                     Column(modifier = Modifier.padding(16.dp)) {
                         if (info.hasAnyMetadata()) {
                             Text(
-                                text = "Detected Metadata in Image",
+                                text = stringResource(R.string.exif_detected),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            MetaItem(label = "Camera", value = listOfNotNull(info.cameraMake, info.cameraModel).joinToString(" "))
-                            MetaItem(label = "Timestamp", value = info.dateTime)
+                            MetaItem(label = stringResource(R.string.exif_camera), value = listOfNotNull(info.cameraMake, info.cameraModel).joinToString(" "))
+                            MetaItem(label = stringResource(R.string.exif_timestamp), value = info.dateTime)
                             MetaItem(label = "ISO", value = info.iso)
-                            MetaItem(label = "Aperture / Exposure", value = listOfNotNull(info.fNumber?.let { "f/$it" }, info.exposureTime).joinToString(" • "))
+                            MetaItem(label = stringResource(R.string.exif_aperture), value = listOfNotNull(info.fNumber?.let { "f/$it" }, info.exposureTime).joinToString(" • "))
                             if (info.latitude != null && info.longitude != null) {
-                                MetaItem(label = "GPS Coordinates", value = "${info.latitude}, ${info.longitude}", isWarning = true)
+                                MetaItem(label = stringResource(R.string.exif_gps_coords), value = "${info.latitude}, ${info.longitude}", isWarning = true)
                             } else {
-                                MetaItem(label = "GPS", value = "No location found")
+                                MetaItem(label = "GPS", value = stringResource(R.string.exif_no_location))
                             }
                         } else {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -245,7 +247,7 @@ fun ExifStripperScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "No EXIF Metadata Found",
+                                    text = stringResource(R.string.exif_none_found),
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
                                         color = accentText(SuccessGreen)
@@ -254,7 +256,7 @@ fun ExifStripperScreen(
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "This photo is already free of camera details, timestamps, and GPS coordinates. Stripping will produce a clean copy without private tags.",
+                                text = stringResource(R.string.exif_none_explain),
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
@@ -265,8 +267,8 @@ fun ExifStripperScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "EXIF Stripper") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Stripping all metadata...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_exif_strip)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.exif_stripping))
                         var reduced = false
                         val result = ImageEngine.stripExif(appContext, uri, onReducedResolution = { reduced = true })
                         result.fold(
@@ -276,23 +278,23 @@ fun ExifStripperScreen(
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = withNote("Original photo stripped of EXIF in-place!", reduced)
+                                            message = withNote(appContext, appContext.getString(R.string.exif_done_overwrite), reduced)
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = withNote("Metadata stripped! (Original is read-only — tap Save below to save copy)", reduced)
+                                            message = withNote(appContext, appContext.getString(R.string.exif_done_read_only), reduced)
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = withNote("All EXIF & Location tags removed!", reduced)
+                                        message = withNote(appContext, appContext.getString(R.string.exif_done), reduced)
                                     )
                                 }
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to strip EXIF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.exif_failed))
                             }
                         )
                     }
@@ -306,7 +308,7 @@ fun ExifStripperScreen(
             ) {
                 Icon(imageVector = Icons.Default.CleaningServices, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Strip EXIF & Clean Photo", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.exif_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)
@@ -351,5 +353,5 @@ private fun MetaItem(label: String, value: String?, isWarning: Boolean = false) 
     }
 }
 
-private fun withNote(message: String, reduced: Boolean): String =
-    if (reduced) "$message ${ImageEngine.REDUCED_RESOLUTION_NOTE}" else message
+private fun withNote(context: android.content.Context, message: String, reduced: Boolean): String =
+    if (reduced) "$message ${context.getString(R.string.reduced_resolution_note)}" else message

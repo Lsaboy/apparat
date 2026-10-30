@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -84,7 +87,7 @@ fun PdfToImagesScreen(
                 fileSize = FileUtils.getFileSize(context, initialUri)
                 pdfPassword = null
                 pageCount = null
-                processState = ProcessState.Processing(0f, "Opening PDF...")
+                processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
                 renderedPages = emptyList()
             }
         }
@@ -100,14 +103,14 @@ fun PdfToImagesScreen(
             pendingShareUri = null
             pdfPassword = null
             pageCount = null
-            processState = ProcessState.Processing(0f, "Opening PDF...")
+            processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
             renderedPages = emptyList()
         }
     }
 
     ToolScaffold(
-        title = "PDF to Images",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_to_images),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -133,12 +136,12 @@ fun PdfToImagesScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -153,12 +156,12 @@ fun PdfToImagesScreen(
                                     pendingShareUri = null
                                     pdfPassword = null
                                     pageCount = null
-                                    processState = ProcessState.Processing(0f, "Opening PDF...")
+                                    processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
                                     renderedPages = emptyList()
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -166,7 +169,7 @@ fun PdfToImagesScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -194,8 +197,8 @@ fun PdfToImagesScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -204,14 +207,14 @@ fun PdfToImagesScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF Document",
+                placeholderText = stringResource(R.string.select_pdf_document),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
             )
 
             FormatSelectorRow(
-                title = "Output Image Format",
+                title = stringResource(R.string.p2i_output_format),
                 formats = listOf("JPEG", "PNG"),
                 selectedFormat = imageFormat,
                 onFormatSelect = { imageFormat = it },
@@ -225,7 +228,7 @@ fun PdfToImagesScreen(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "Rendering Resolution",
+                        text = stringResource(R.string.p2i_resolution),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -236,7 +239,7 @@ fun PdfToImagesScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        listOf(150 to "150 DPI (Compact)", 300 to "300 DPI (High Res)").forEach { (dpi, label) ->
+                        listOf(150 to stringResource(R.string.p2i_dpi_150), 300 to stringResource(R.string.p2i_dpi_300)).forEach { (dpi, label) ->
                             val isSelected = dpiSelection == dpi
                             OutlinedButton(
                                 onClick = { dpiSelection = dpi },
@@ -258,7 +261,7 @@ fun PdfToImagesScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = if (dpiSelection == 150) "150 DPI: Fast extraction, reasonable file sizes (recommended)" else "300 DPI: Print-quality high-res extraction (larger file sizes)",
+                        text = if (dpiSelection == 150) stringResource(R.string.p2i_dpi_150_desc) else stringResource(R.string.p2i_dpi_300_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp
@@ -277,7 +280,7 @@ fun PdfToImagesScreen(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "Page Selection",
+                        text = stringResource(R.string.p2i_page_selection),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -288,7 +291,7 @@ fun PdfToImagesScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        listOf(true to "All Pages", false to "Custom Range").forEach { (all, label) ->
+                        listOf(true to stringResource(R.string.all_pages), false to stringResource(R.string.custom_range)).forEach { (all, label) ->
                             val isSelected = isAllPages == all
                             OutlinedButton(
                                 onClick = { isAllPages = all },
@@ -314,7 +317,7 @@ fun PdfToImagesScreen(
                         OutlinedTextField(
                             value = customRangeText,
                             onValueChange = { customRangeText = it },
-                            label = { Text("Pages / Ranges (e.g. 1-3, 5)") },
+                            label = { Text(stringResource(R.string.p2i_ranges_label)) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                             isError = rangeValidation is RangeValidation.Invalid
@@ -323,7 +326,7 @@ fun PdfToImagesScreen(
                         when (rangeValidation) {
                             is RangeValidation.Invalid -> {
                                 Text(
-                                    text = rangeValidation.errorMessage,
+                                    text = rangeValidation.errorMessage(LocalContext.current.resources.asStrings()),
                                     color = ErrorRed,
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 11.sp
@@ -332,7 +335,7 @@ fun PdfToImagesScreen(
                             is RangeValidation.Valid -> {
                                 val distinctPages = rangeValidation.ranges.flatMap { it.toList() }.distinct().sorted()
                                 Text(
-                                    text = "Will extract ${distinctPages.size} ${if (distinctPages.size == 1) "page" else "pages"} (${distinctPages.joinToString(", ")})",
+                                    text = pluralStringResource(R.plurals.p2i_will_extract, distinctPages.size, distinctPages.size, distinctPages.joinToString(", ")),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 11.sp
@@ -350,10 +353,10 @@ fun PdfToImagesScreen(
                     (isAllPages || rangeValidation is RangeValidation.Valid)
 
             val actionButtonText = if (isAllPages) {
-                "Extract All Pages to Images"
+                stringResource(R.string.p2i_action_all)
             } else {
                 val count = (rangeValidation as? RangeValidation.Valid)?.ranges?.flatMap { it.toList() }?.distinct()?.size ?: 0
-                "Extract $count ${if (count == 1) "Page" else "Pages"} to Images"
+                pluralStringResource(R.plurals.p2i_action_some, count, count)
             }
 
             Button(
@@ -364,8 +367,8 @@ fun PdfToImagesScreen(
                     val dpi = dpiSelection
                     val selectedPages = if (isAllPages) null else (rangeValidation as? RangeValidation.Valid)?.ranges?.flatMap { it.toList() }?.distinct()?.sorted()
 
-                    ToolJobs.launch(context, JOB_KEY, "PDF to Images") { appContext ->
-                        processState = ProcessState.Processing(0f, "Preparing PDF...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_to_images)) { appContext ->
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.preparing_pdf))
                         try {
                             val files = renderPdfPagesToImages(
                                 context = appContext,
@@ -383,15 +386,15 @@ fun PdfToImagesScreen(
                                 val formatLabel = if (format.equals("PNG", ignoreCase = true)) "PNG" else "JPEG"
                                 processState = ProcessState.Success(
                                     outputFile = files.first(),
-                                    message = "Extracted ${files.size} ${if (files.size == 1) "page" else "pages"} as $formatLabel ($dpi DPI)!"
+                                    message = appContext.resources.getQuantityString(R.plurals.p2i_done, files.size, files.size, formatLabel, dpi)
                                 )
                             } else {
-                                processState = ProcessState.Error("No pages found in PDF")
+                                processState = ProcessState.Error(appContext.getString(R.string.p2i_no_pages))
                             }
                         } catch (e: kotlinx.coroutines.CancellationException) {
                             throw e // stopped by the user: ToolJobs resets the screen
                         } catch (e: Exception) {
-                            processState = ProcessState.Error(e.localizedMessage ?: "Failed to render PDF")
+                            processState = ProcessState.Error(e.localizedMessage ?: appContext.getString(R.string.p2i_failed))
                         }
                     }
                 },
@@ -417,7 +420,7 @@ fun PdfToImagesScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "${renderedPages.size} Pages Rendered Successfully",
+                            text = pluralStringResource(R.plurals.p2i_rendered, renderedPages.size, renderedPages.size),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = accentText(SuccessGreen)
@@ -432,7 +435,7 @@ fun PdfToImagesScreen(
                                     SaveItem(f, pageMime, FileUtils.outputName(fileName, "document", "_page_$page", f))
                                 }
                             },
-                            noun = if (renderedPages.size == 1) "image" else "images"
+                            noun = if (renderedPages.size == 1) stringResource(R.string.noun_image) else stringResource(R.string.noun_images)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
@@ -440,7 +443,7 @@ fun PdfToImagesScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(6.dp)
                         ) {
-                            Text(if (renderedPages.size == 1) "Share" else "Share all ${renderedPages.size}", color = MaterialTheme.colorScheme.onSurface)
+                            Text(if (renderedPages.size == 1) stringResource(R.string.share) else stringResource(R.string.share_all, renderedPages.size), color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }
@@ -501,7 +504,7 @@ private suspend fun renderPdfPagesToImages(
         }
 
         if (pages.isEmpty()) {
-            throw IllegalArgumentException("No valid pages to extract")
+            throw IllegalArgumentException(context.getString(R.string.p2i_no_valid_pages))
         }
 
         val isPng = format.equals("PNG", ignoreCase = true)
@@ -511,7 +514,7 @@ private suspend fun renderPdfPagesToImages(
         for ((idx, pageNum) in pages.withIndex()) {
             ensureActive()
             val progress = idx.toFloat() / pages.size.toFloat()
-            val msg = "Rendering page $pageNum (${idx + 1} of ${pages.size})…"
+            val msg = context.getString(R.string.p2i_rendering_page, pageNum, idx + 1, pages.size)
             onProgress(progress, msg)
 
             val page = renderer.openPage(pageNum - 1)
@@ -545,7 +548,7 @@ private suspend fun renderPdfPagesToImages(
             }
         }
 
-        onProgress(1f, "Extracted ${renderedFiles.size} pages")
+        onProgress(1f, context.resources.getQuantityString(R.plurals.p2i_extracted, renderedFiles.size, renderedFiles.size))
         renderedFiles
     } catch (t: Throwable) {
         renderedFiles.forEach { it.delete() }

@@ -5,6 +5,10 @@ import org.junit.Test
 
 class RecentResultsTest {
 
+    private fun ago(at: Long, now: Long) =
+        RecentResults.ago(at, now, "just now", { "$it min ago" }, { "$it h ago" })
+
+
     private fun result(path: String, at: Long = 0L, title: String = "Compress PDF") = RecentResult(path, title, at)
 
     @Test
@@ -42,8 +46,8 @@ class RecentResultsTest {
 
     @Test
     fun `age reads in minutes then hours`() {
-        assertEquals("just now", RecentResults.ago(0L, 30_000L))
-        assertEquals("5 min ago", RecentResults.ago(0L, 5 * 60_000L))
-        assertEquals("3 h ago", RecentResults.ago(0L, 3 * 3_600_000L + 120_000L))
+        assertEquals("just now", ago(0L, 30_000L))
+        assertEquals("5 min ago", ago(0L, 5 * 60_000L))
+        assertEquals("3 h ago", ago(0L, 3 * 3_600_000L + 120_000L))
     }
 }

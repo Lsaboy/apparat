@@ -1,5 +1,9 @@
 package com.omniforge.apparat.feature.pdf
 
+import android.content.Context
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -32,6 +36,7 @@ import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.pdf.PDF_TARGET_PRESETS_KB
 import com.omniforge.apparat.engine.pdf.PdfEngine
 import com.omniforge.apparat.engine.pdf.pdfTargetBytes
+import com.omniforge.apparat.engine.pdf.PdfTargetWords
 import com.omniforge.apparat.engine.pdf.pdfTargetLabel
 import com.omniforge.apparat.engine.pdf.pdfTargetMessage
 import com.omniforge.apparat.engine.pdf.pdfTargetSavingWorthKeeping
@@ -68,7 +73,7 @@ fun PdfShrinkScreen(
     val alreadyUnderTarget = targetMode && targetKb != null && (fileSize ?: 0L) in 1..pdfTargetBytes(targetKb)
     var saveMode by retained(JOB_KEY, "saveMode") { mutableStateOf(AppSettings(context).defaultSaveMode) }
     var processState by retained(JOB_KEY, "processState") {
-        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, "Opening PDF...") else ProcessState.Idle)
+        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, context.getString(R.string.opening_pdf)) else ProcessState.Idle)
     }
 
     LaunchedEffect(initialUri) {
@@ -83,7 +88,7 @@ fun PdfShrinkScreen(
                 pendingShareUri = null
                 pdfPassword = null
                 pageCount = null
-                processState = ProcessState.Processing(0f, "Opening PDF...")
+                processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
             }
         }
     }
@@ -98,13 +103,13 @@ fun PdfShrinkScreen(
             pendingShareUri = null
             pdfPassword = null
             pageCount = null
-            processState = ProcessState.Processing(0f, "Opening PDF...")
+            processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
         }
     }
 
     ToolScaffold(
-        title = "Compress PDF",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_shrink),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -128,12 +133,12 @@ fun PdfShrinkScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -148,11 +153,11 @@ fun PdfShrinkScreen(
                                     pendingShareUri = null
                                     pdfPassword = null
                                     pageCount = null
-                                    processState = ProcessState.Processing(0f, "Opening PDF...")
+                                    processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -160,7 +165,7 @@ fun PdfShrinkScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -188,8 +193,8 @@ fun PdfShrinkScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -198,7 +203,7 @@ fun PdfShrinkScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF to Compress",
+                placeholderText = stringResource(R.string.pdf_shrink_select),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -216,7 +221,7 @@ fun PdfShrinkScreen(
                 FilterChip(
                     selected = !targetMode,
                     onClick = { targetMode = false },
-                    label = { Text("Image quality", fontSize = 12.sp) },
+                    label = { Text(stringResource(R.string.image_quality), fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentPdf,
                         selectedLabelColor = onPrimaryForAccent(AccentPdf)
@@ -225,7 +230,7 @@ fun PdfShrinkScreen(
                 FilterChip(
                     selected = targetMode,
                     onClick = { targetMode = true },
-                    label = { Text("Target file size", fontSize = 12.sp) },
+                    label = { Text(stringResource(R.string.target_file_size), fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = AccentPdf,
                         selectedLabelColor = onPrimaryForAccent(AccentPdf)
@@ -241,7 +246,7 @@ fun PdfShrinkScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Shrink to under",
+                            text = stringResource(R.string.shrink_to_under),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -271,15 +276,15 @@ fun PdfShrinkScreen(
                             value = targetKbText,
                             onValueChange = { targetKbText = it.filter(Char::isDigit).take(6) },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Custom limit (KB)") },
+                            label = { Text(stringResource(R.string.pdf_custom_kb)) },
                             singleLine = true,
                             isError = targetKb == null,
                             supportingText = {
                                 Text(
                                     when {
-                                        targetKb == null -> "Enter a size in KB (1000 KB = 1 MB)"
-                                        alreadyUnderTarget -> "This PDF is already under ${pdfTargetLabel(targetKb)}. Nothing to shrink."
-                                        else -> "Shrinks the images inside step by step. If that isn't enough, pages are saved as pictures, which makes text unselectable."
+                                        targetKb == null -> stringResource(R.string.pdf_enter_kb)
+                                        alreadyUnderTarget -> stringResource(R.string.pdf_already_under, pdfTargetLabel(targetKb))
+                                        else -> stringResource(R.string.pdf_target_explain)
                                     },
                                     color = if (targetKb == null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -298,7 +303,7 @@ fun PdfShrinkScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Image quality: ${(compressionLevel * 100).toInt()}% (lower = smaller file)",
+                        text = stringResource(R.string.pdf_image_quality_percent, (compressionLevel * 100).toInt()),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -318,7 +323,7 @@ fun PdfShrinkScreen(
                         )
                     )
                     Text(
-                        text = "Photos and colour scans inside the PDF are re-saved at about 150 DPI. Text, black-and-white scans and transparent images stay as they are.",
+                        text = stringResource(R.string.pdf_quality_explain),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
@@ -329,9 +334,9 @@ fun PdfShrinkScreen(
                 onClick = {
                     val uri = selectedUri ?: return@Button
                     val limitKb = if (targetMode) targetKb ?: return@Button else null
-                    ToolJobs.launch(context, JOB_KEY, "Compress PDF") { appContext ->
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_shrink)) { appContext ->
                         if (limitKb != null) {
-                            processState = ProcessState.Processing(0.4f, "Shrinking images...")
+                            processState = ProcessState.Processing(0.4f, appContext.getString(R.string.pdf_shrinking_images))
                             val hadPassword = !pdfPassword.isNullOrEmpty()
                             val result = PdfEngine.compressPdfToTarget(appContext, uri, pdfTargetBytes(limitKb), pdfPassword ?: "") { msg ->
                                 processState = ProcessState.Processing(0.4f, msg)
@@ -342,33 +347,33 @@ fun PdfShrinkScreen(
                                         runCatching { appContext.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull() ?: 0L
                                     }
                                     val newBytes = target.file.length()
-                                    val message = pdfTargetMessage(origBytes, newBytes, limitKb, target.fits, target.rasterized, hadPassword)
+                                    val message = pdfTargetMessage(origBytes, newBytes, limitKb, target.fits, target.rasterized, hadPassword, pdfTargetWords(appContext))
                                     processState = when {
                                         !pdfTargetSavingWorthKeeping(origBytes, newBytes) -> {
                                             target.file.delete()
                                             ProcessState.Error(
-                                                "Couldn't get under ${pdfTargetLabel(limitKb)}. Nothing came out meaningfully smaller than the original (${FileUtils.formatFileSize(origBytes)})."
+                                                appContext.getString(R.string.pdf_no_saving, pdfTargetLabel(limitKb), FileUtils.formatFileSize(origBytes))
                                             )
                                         }
                                         // Only a copy that fits, with its text intact, replaces the original.
                                         saveMode == SaveMode.OVERWRITE_ORIGINAL && target.fits && !target.rasterized ->
                                             if (FileUtils.overwriteOriginal(appContext, uri, target.file)) {
-                                                ProcessState.Success(outputFile = target.file, message = "Original PDF overwritten in-place! $message")
+                                                ProcessState.Success(outputFile = target.file, message = appContext.getString(R.string.pdf_overwritten_with, message))
                                             } else {
-                                                ProcessState.Success(outputFile = target.file, message = "$message Original is read-only — tap Save below to save a copy.")
+                                                ProcessState.Success(outputFile = target.file, message = appContext.getString(R.string.pdf_read_only_with, message))
                                             }
                                         saveMode == SaveMode.OVERWRITE_ORIGINAL ->
-                                            ProcessState.Success(target.file, "$message The original was left as it is; tap Save below to keep this copy.", warning = !target.fits)
+                                            ProcessState.Success(target.file, appContext.getString(R.string.pdf_original_kept_with, message), warning = !target.fits)
                                         else -> ProcessState.Success(target.file, message, warning = !target.fits)
                                     }
                                 },
                                 onFailure = { err ->
-                                    processState = ProcessState.Error(err.localizedMessage ?: "Failed to compress PDF")
+                                    processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.pdf_compress_failed))
                                 }
                             )
                             return@launch
                         }
-                        processState = ProcessState.Processing(0.4f, "Compressing PDF streams...")
+                        processState = ProcessState.Processing(0.4f, appContext.getString(R.string.pdf_compressing_streams))
                         val result = PdfEngine.compressPdf(appContext, uri, compressionLevel, password = pdfPassword ?: "")
                         result.fold(
                             onSuccess = { outputFile ->
@@ -377,35 +382,35 @@ fun PdfShrinkScreen(
                                 }
                                 val newBytes = outputFile.length()
 
-                                val passwordSuffix = if (!pdfPassword.isNullOrEmpty()) " (Original password kept)" else ""
+                                val passwordSuffix = if (!pdfPassword.isNullOrEmpty()) " " + appContext.getString(R.string.pdf_password_kept_paren) else ""
 
                                 if (origBytes > 0L && newBytes >= origBytes) {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "PDF is already optimized (${FileUtils.formatFileSize(newBytes)}) — could not reduce size further.$passwordSuffix"
+                                        message = appContext.getString(R.string.pdf_already_optimized, FileUtils.formatFileSize(newBytes)) + passwordSuffix
                                     )
                                 } else if (saveMode == SaveMode.OVERWRITE_ORIGINAL) {
                                     val overwritten = FileUtils.overwriteOriginal(appContext, uri, outputFile)
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Original PDF overwritten in-place!$passwordSuffix"
+                                            message = appContext.getString(R.string.pdf_overwritten) + passwordSuffix
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Compressed! (Original is read-only — tap Save below to save copy)$passwordSuffix"
+                                            message = appContext.getString(R.string.original_read_only_processed) + passwordSuffix
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = "PDF compressed successfully!$passwordSuffix"
+                                        message = appContext.getString(R.string.pdf_compressed) + passwordSuffix
                                     )
                                 }
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to compress PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.pdf_compress_failed))
                             }
                         )
                     }
@@ -420,7 +425,7 @@ fun PdfShrinkScreen(
             ) {
                 Icon(imageVector = Icons.Default.Compress, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (targetMode && targetKb != null) "Compress to under ${pdfTargetLabel(targetKb)}" else "Compress PDF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(if (targetMode && targetKb != null) stringResource(R.string.pdf_compress_to, pdfTargetLabel(targetKb)) else stringResource(R.string.tool_pdf_shrink), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentPdf)
@@ -444,3 +449,11 @@ fun PdfShrinkScreen(
         }
     }
 }
+
+private fun pdfTargetWords(context: Context) = PdfTargetWords(
+    under = { label, sizes -> context.getString(R.string.pdf_target_under, label, sizes) },
+    missed = { label, sizes -> context.getString(R.string.pdf_target_missed, label, sizes) },
+    rasterized = context.getString(R.string.pdf_target_rasterized),
+    noPassword = context.getString(R.string.pdf_target_no_password),
+    passwordKept = context.getString(R.string.pdf_target_password_kept)
+)

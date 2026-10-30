@@ -1,30 +1,42 @@
 package com.omniforge.apparat.core.model
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
+import com.omniforge.apparat.R
 import com.omniforge.apparat.core.theme.AccentImage
 import com.omniforge.apparat.core.theme.AccentPdf
 import com.omniforge.apparat.core.theme.AccentUtility
 import com.omniforge.apparat.core.theme.AccentVideo
 import java.io.File
 
-enum class ToolCategory(val displayName: String, val color: Color) {
-    PDF("PDF Tools", AccentPdf),
-    VIDEO("Video & Audio", AccentVideo),
-    IMAGE("Photo & Image", AccentImage),
-    UTILITIES("Quick Utilities", AccentUtility)
+/** [shortName] is the one word a quick-action card shows under a tool without a badge. */
+enum class ToolCategory(@StringRes val displayName: Int, @StringRes val shortName: Int, val color: Color) {
+    PDF(R.string.category_pdf, R.string.category_pdf_short, AccentPdf),
+    VIDEO(R.string.category_video, R.string.category_video_short, AccentVideo),
+    IMAGE(R.string.category_image, R.string.category_image_short, AccentImage),
+    UTILITIES(R.string.category_utilities, R.string.category_utilities_short, AccentUtility)
 }
 
+/** Text fields are string resources so the catalogue follows the app's language. */
 data class ToolItem(
     val id: String,
-    val title: String,
-    val description: String,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
     val category: ToolCategory,
     val route: String,
-    val badge: String? = null,
+    @StringRes val badge: Int? = null,
+    /** English search words; they match in every language, since people often type them anyway. */
     val keywords: List<String> = emptyList(),
     /** Fits a quick-action card and a launcher shortcut's short label (~12 chars). */
-    val shortTitle: String = title
-)
+    @StringRes val shortTitle: Int = title
+) {
+    /** Whether [token] appears in this tool's title, description or keywords; [text] looks up a string. */
+    fun matches(token: String, text: (Int) -> String): Boolean =
+        text(title).contains(token, ignoreCase = true) ||
+            text(shortTitle).contains(token, ignoreCase = true) ||
+            text(description).contains(token, ignoreCase = true) ||
+            keywords.any { it.contains(token, ignoreCase = true) }
+}
 
 sealed interface ProcessState {
     data object Idle : ProcessState
@@ -42,73 +54,73 @@ val ALL_TOOLS = listOf(
     // PDF Tools
     ToolItem(
         id = "pdf_unlock",
-        shortTitle = "Unlock PDF",
-        title = "Remove PDF Password",
-        description = "Remove the password or printing/copying restrictions from a PDF you can open.",
+        shortTitle = R.string.tool_pdf_unlock_short,
+        title = R.string.tool_pdf_unlock,
+        description = R.string.tool_pdf_unlock_desc,
         category = ToolCategory.PDF,
         route = "pdf_unlock",
         keywords = listOf("password", "decrypt", "unlock", "security", "restriction", "pin", "credentials", "unprotect")
     ),
     ToolItem(
         id = "pdf_protect",
-        shortTitle = "Protect PDF",
-        title = "Protect PDF with Password",
-        description = "Add a password to a PDF so only people who know it can open it. Optionally block printing or copying.",
+        shortTitle = R.string.tool_pdf_protect_short,
+        title = R.string.tool_pdf_protect,
+        description = R.string.tool_pdf_protect_desc,
         category = ToolCategory.PDF,
         route = "pdf_protect",
         keywords = listOf("password", "protect", "encrypt", "lock", "secure", "security", "private", "aes")
     ),
     ToolItem(
         id = "pdf_stamp",
-        shortTitle = "Stamp PDF",
-        title = "Page Numbers & Watermark",
-        description = "Number the pages of a PDF, or stamp a word like CONFIDENTIAL or DRAFT across every page.",
+        shortTitle = R.string.tool_pdf_stamp_short,
+        title = R.string.tool_pdf_stamp,
+        description = R.string.tool_pdf_stamp_desc,
         category = ToolCategory.PDF,
         route = "pdf_stamp",
         keywords = listOf("page numbers", "number", "numbering", "watermark", "stamp", "confidential", "draft", "footer", "header")
     ),
     ToolItem(
         id = "pdf_sign",
-        shortTitle = "Sign PDF",
-        title = "Sign PDF",
-        description = "Put your signature on a PDF. Draw it once with your finger or use a photo, then drag it into place.",
+        shortTitle = R.string.tool_pdf_sign,
+        title = R.string.tool_pdf_sign,
+        description = R.string.tool_pdf_sign_desc,
         category = ToolCategory.PDF,
         route = "pdf_sign",
         keywords = listOf("sign", "signature", "esign", "autograph", "initial", "form", "agreement", "contract")
     ),
     ToolItem(
         id = "pdf_shrink",
-        shortTitle = "Compress PDF",
-        title = "Compress PDF",
-        description = "Make PDFs smaller by re-saving the photos and scans inside them.",
+        shortTitle = R.string.tool_pdf_shrink,
+        title = R.string.tool_pdf_shrink,
+        description = R.string.tool_pdf_shrink_desc,
         category = ToolCategory.PDF,
         route = "pdf_shrink",
         keywords = listOf("compress", "shrink", "reduce", "size", "downsample", "dpi", "optimize", "kb", "mb", "small")
     ),
     ToolItem(
         id = "pdf_split",
-        shortTitle = "Split PDF",
-        title = "Split PDF",
-        description = "Split into multiple PDFs by custom ranges (e.g. 1-3, 4-6) or page intervals.",
+        shortTitle = R.string.tool_pdf_split,
+        title = R.string.tool_pdf_split,
+        description = R.string.tool_pdf_split_desc,
         category = ToolCategory.PDF,
         route = "pdf_split",
-        badge = "Multi-Split",
+        badge = R.string.badge_multi_split,
         keywords = listOf("split", "separate", "cut", "extract", "range", "interval", "divide", "pages", "break")
     ),
     ToolItem(
         id = "pdf_merge",
-        shortTitle = "Merge PDFs",
-        title = "Merge PDFs",
-        description = "Combine several PDFs into one, in the order you choose. Handles password-protected files.",
+        shortTitle = R.string.tool_pdf_merge,
+        title = R.string.tool_pdf_merge,
+        description = R.string.tool_pdf_merge_desc,
         category = ToolCategory.PDF,
         route = "pdf_merge",
         keywords = listOf("merge", "combine", "join", "append", "bills", "invoices", "kyc", "documents", "attach", "one pdf")
     ),
     ToolItem(
         id = "pdf_to_images",
-        shortTitle = "PDF to Images",
-        title = "PDF to Images",
-        description = "Save PDF pages as JPEG or PNG images: all pages or a range, at 150 or 300 DPI.",
+        shortTitle = R.string.tool_pdf_to_images,
+        title = R.string.tool_pdf_to_images,
+        description = R.string.tool_pdf_to_images_desc,
         category = ToolCategory.PDF,
         route = "pdf_to_images",
         keywords = listOf("convert", "export", "render", "extract", "png", "jpg", "jpeg", "pages", "photo", "picture")
@@ -117,55 +129,55 @@ val ALL_TOOLS = listOf(
     // Video Tools
     ToolItem(
         id = "video_shrink",
-        shortTitle = "Shrink Video",
-        title = "Video Shrinker",
-        description = "Compress videos for Discord, WhatsApp, Email, or custom resolutions.",
+        shortTitle = R.string.tool_video_shrink_short,
+        title = R.string.tool_video_shrink,
+        description = R.string.tool_video_shrink_desc,
         category = ToolCategory.VIDEO,
         route = "video_shrink",
         keywords = listOf("compress", "shrink", "reduce size", "resize", "scale", "mb", "gb", "whatsapp", "discord", "email", "bitrate", "resolution", "720p", "1080p")
     ),
     ToolItem(
         id = "video_trim",
-        shortTitle = "Trim Video",
-        title = "Trim & Mute",
-        description = "Cut a clip or remove the sound, without re-encoding the video.",
+        shortTitle = R.string.tool_video_trim_short,
+        title = R.string.tool_video_trim,
+        description = R.string.tool_video_trim_desc,
         category = ToolCategory.VIDEO,
         route = "video_trim",
-        badge = "Fast",
+        badge = R.string.badge_fast,
         keywords = listOf("cut", "trim", "crop", "clip", "snip", "mute", "silence", "remove audio", "shorten", "fast")
     ),
     ToolItem(
         id = "video_caption",
-        shortTitle = "Subtitles",
-        title = "Burn Subtitles & Captions",
-        description = "Burn .srt or .vtt subtitles into a video, with adjustable text size.",
+        shortTitle = R.string.tool_video_caption_short,
+        title = R.string.tool_video_caption,
+        description = R.string.tool_video_caption_desc,
         category = ToolCategory.VIDEO,
         route = "video_caption",
         keywords = listOf("subtitles", "captions", "srt", "vtt", "burn", "hardcode", "transcript", "text", "timing")
     ),
     ToolItem(
         id = "video_to_gif",
-        shortTitle = "Video to GIF",
-        title = "Video to GIF",
-        description = "Turn a short video clip into an animated GIF.",
+        shortTitle = R.string.tool_video_to_gif,
+        title = R.string.tool_video_to_gif,
+        description = R.string.tool_video_to_gif_desc,
         category = ToolCategory.VIDEO,
         route = "video_to_gif",
         keywords = listOf("gif", "animation", "loop", "meme", "sticker", "convert", "clip")
     ),
     ToolItem(
         id = "video_convert",
-        shortTitle = "To MP4",
-        title = "Convert to MP4",
-        description = "Turn MKV, WEBM, MOV or 3GP videos into an MP4 that plays everywhere.",
+        shortTitle = R.string.tool_video_convert_short,
+        title = R.string.tool_video_convert,
+        description = R.string.tool_video_convert_desc,
         category = ToolCategory.VIDEO,
         route = "video_convert",
         keywords = listOf("convert", "mp4", "mkv", "webm", "mov", "3gp", "transcode", "remux", "format")
     ),
     ToolItem(
         id = "audio_extract",
-        shortTitle = "Get Audio",
-        title = "Extract Audio from Video",
-        description = "Save the sound from a video as M4A (small) or WAV (uncompressed).",
+        shortTitle = R.string.tool_audio_extract_short,
+        title = R.string.tool_audio_extract,
+        description = R.string.tool_audio_extract_desc,
         category = ToolCategory.VIDEO,
         route = "audio_extract",
         keywords = listOf("extract", "audio", "sound", "music", "m4a", "wav", "mp3", "voice", "strip video", "soundtrack")
@@ -174,114 +186,114 @@ val ALL_TOOLS = listOf(
     // Image Tools
     ToolItem(
         id = "images_to_pdf",
-        shortTitle = "Photos to PDF",
-        title = "Photos to PDF",
-        description = "Combine photos into one A4 PDF, in the order you choose.",
+        shortTitle = R.string.tool_images_to_pdf,
+        title = R.string.tool_images_to_pdf,
+        description = R.string.tool_images_to_pdf_desc,
         category = ToolCategory.IMAGE,
         route = "images_to_pdf",
         keywords = listOf("combine", "merge", "join", "photos", "pictures", "images", "scan", "jpg", "png", "convert")
     ),
     ToolItem(
         id = "image_shrink",
-        shortTitle = "Shrink Photo",
-        title = "Shrink Image",
-        description = "Shrink a photo under a size limit (e.g. 50 KB for portals), or set quality and resolution yourself.",
+        shortTitle = R.string.tool_image_shrink_short,
+        title = R.string.tool_image_shrink,
+        description = R.string.tool_image_shrink_desc,
         category = ToolCategory.IMAGE,
         route = "image_shrink",
         keywords = listOf("compress", "shrink", "reduce size", "resize", "scale", "kb", "mb", "jpg", "jpeg", "png", "webp", "photo", "picture", "quality", "downscale", "dimen", "portal", "upload", "limit", "target", "under", "50kb", "100kb", "aadhaar", "pan", "passport", "ssc", "upsc", "form")
     ),
     ToolItem(
         id = "image_batch_shrink",
-        shortTitle = "Batch Shrink",
-        title = "Batch Photo Shrink",
-        description = "Shrink several photos under the same size limit at once, e.g. every document a portal form asks for.",
+        shortTitle = R.string.tool_image_batch_shrink_short,
+        title = R.string.tool_image_batch_shrink,
+        description = R.string.tool_image_batch_shrink_desc,
         category = ToolCategory.IMAGE,
         route = "image_batch_shrink",
         keywords = listOf("batch", "bulk", "multiple", "many", "several", "photos", "compress", "shrink", "kb", "portal", "upload", "limit", "size", "documents")
     ),
     ToolItem(
         id = "portal_photo",
-        shortTitle = "Portal Photo",
-        title = "Portal Photo Maker",
-        description = "Crop a photo or signature to the exact pixel size and KB range an exam or KYC portal asks for.",
+        shortTitle = R.string.tool_portal_photo_short,
+        title = R.string.tool_portal_photo,
+        description = R.string.tool_portal_photo_desc,
         category = ToolCategory.IMAGE,
         route = "portal_photo",
         keywords = listOf("exam", "kyc", "passport", "pan", "ssc", "upsc", "ibps", "bank", "signature", "thumb", "photo", "crop", "portal", "form", "application", "kb", "pixel", "size")
     ),
     ToolItem(
         id = "document_scan",
-        shortTitle = "Scan Doc",
-        title = "Document & Receipt Enhancer",
-        description = "Turn photos of documents and receipts into clean, high-contrast scans.",
+        shortTitle = R.string.tool_document_scan_short,
+        title = R.string.tool_document_scan,
+        description = R.string.tool_document_scan_desc,
         category = ToolCategory.IMAGE,
         route = "document_scan",
-        badge = "Scan",
+        badge = R.string.badge_scan,
         keywords = listOf("scan", "scanner", "receipt", "document", "b&w", "black and white", "contrast", "threshold", "invoice", "paper", "clean")
     ),
     ToolItem(
         id = "palette_extractor",
-        shortTitle = "Palette",
-        title = "Palette & Color Extractor",
-        description = "Extract dominant colors and HEX codes directly from photos.",
+        shortTitle = R.string.tool_palette_extractor_short,
+        title = R.string.tool_palette_extractor,
+        description = R.string.tool_palette_extractor_desc,
         category = ToolCategory.IMAGE,
         route = "palette_extractor",
-        badge = "Palette",
+        badge = R.string.badge_palette,
         keywords = listOf("palette", "color", "hex", "swatch", "dominant", "picker", "theme", "extract")
     ),
     ToolItem(
         id = "image_convert",
-        shortTitle = "Convert Photo",
-        title = "Convert Image",
-        description = "Convert photos between JPEG, PNG and WEBP, plus HEIC where your phone supports it. Opens AVIF and HEIC photos.",
+        shortTitle = R.string.tool_image_convert_short,
+        title = R.string.tool_image_convert,
+        description = R.string.tool_image_convert_desc,
         category = ToolCategory.IMAGE,
         route = "image_convert",
         keywords = listOf("convert", "format", "jpg", "jpeg", "png", "webp", "heic", "avif", "extension", "transcode")
     ),
     ToolItem(
         id = "exif_strip",
-        shortTitle = "Strip EXIF",
-        title = "EXIF Metadata Stripper",
-        description = "Inspect hidden camera/GPS info and strip all location & metadata before sharing.",
+        shortTitle = R.string.tool_exif_strip_short,
+        title = R.string.tool_exif_strip,
+        description = R.string.tool_exif_strip_desc,
         category = ToolCategory.IMAGE,
         route = "exif_strip",
-        badge = "Privacy",
+        badge = R.string.badge_privacy,
         keywords = listOf("exif", "metadata", "privacy", "gps", "location", "camera", "strip", "remove", "clean", "sanitize")
     ),
 
     // Utility Tools
     ToolItem(
         id = "qr_studio",
-        shortTitle = "QR Code",
-        title = "QR Code Studio",
-        description = "Generate high-res QR codes for Wi-Fi, URLs, UPI and text.",
+        shortTitle = R.string.tool_qr_studio_short,
+        title = R.string.tool_qr_studio,
+        description = R.string.tool_qr_studio_desc,
         category = ToolCategory.UTILITIES,
         route = "qr_studio",
         keywords = listOf("qr", "barcode", "matrix", "wifi", "url", "link", "generator", "create", "code")
     ),
     ToolItem(
         id = "hash_verifier",
-        shortTitle = "Checksum",
-        title = "Checksum & Hash Verifier",
-        description = "Compute MD5, SHA-1, SHA-256 and SHA-512 for a file or text, and check against an expected hash.",
+        shortTitle = R.string.tool_hash_verifier_short,
+        title = R.string.tool_hash_verifier,
+        description = R.string.tool_hash_verifier_desc,
         category = ToolCategory.UTILITIES,
         route = "hash_verifier",
-        badge = "SHA-256",
+        badge = R.string.badge_sha256,
         keywords = listOf("checksum", "hash", "md5", "sha1", "sha256", "sha512", "integrity", "verify", "digest", "compare")
     ),
     ToolItem(
         id = "json_tool",
-        shortTitle = "JSON",
-        title = "JSON Formatter & Validator",
-        description = "Prettify, validate or minify JSON without changing any values.",
+        shortTitle = R.string.tool_json_tool_short,
+        title = R.string.tool_json_tool,
+        description = R.string.tool_json_tool_desc,
         category = ToolCategory.UTILITIES,
         route = "json_tool",
         keywords = listOf("json", "format", "prettify", "minify", "validate", "parse", "syntax", "indent", "beautify")
     ),
     ToolItem(
         id = "base64_studio",
-        shortTitle = "Base64",
-        title = "Base64 Studio",
-        description = "Encode or decode Base64; decoded PDFs and images can be saved as files.",
+        shortTitle = R.string.tool_base64_studio_short,
+        title = R.string.tool_base64_studio,
+        description = R.string.tool_base64_studio_desc,
         category = ToolCategory.UTILITIES,
         route = "base64_studio",
         keywords = listOf("base64", "encode", "decode", "b64", "text", "binary", "ascii", "string")

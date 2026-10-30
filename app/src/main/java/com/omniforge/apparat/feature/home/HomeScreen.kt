@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.home
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -53,12 +56,12 @@ data class QuickActionItem(
     val color: Color
 )
 
-enum class BraunCategoryTab(val label: String, val category: ToolCategory?) {
-    ALL("ALL", null),
-    DOCS("PDF", ToolCategory.PDF),
-    VIDEO("VIDEO", ToolCategory.VIDEO),
-    GRAPHICS("PHOTO", ToolCategory.IMAGE),
-    UTILITY("UTILITY", ToolCategory.UTILITIES)
+enum class BraunCategoryTab(@StringRes val label: Int, val category: ToolCategory?) {
+    ALL(R.string.home_tab_all, null),
+    DOCS(R.string.home_tab_pdf, ToolCategory.PDF),
+    VIDEO(R.string.home_tab_video, ToolCategory.VIDEO),
+    GRAPHICS(R.string.home_tab_photo, ToolCategory.IMAGE),
+    UTILITY(R.string.home_tab_utility, ToolCategory.UTILITIES)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,7 +97,7 @@ fun HomeScreen(
     LaunchedEffect(Unit) { RecentResults.refresh() }
 
     val enabledShortcuts = appSettings.enabledShortcuts
-    val quickActions = remember(enabledShortcuts) {
+    val quickActions = remember(enabledShortcuts, context) {
         val selectedTools = ALL_TOOLS.filter { it.id in enabledShortcuts }
         val effectiveTools = if (selectedTools.isNotEmpty()) {
             selectedTools.take(4)
@@ -103,8 +106,8 @@ fun HomeScreen(
         }
         effectiveTools.map { tool ->
             QuickActionItem(
-                title = tool.shortTitle,
-                subtitle = tool.badge ?: tool.category.displayName.substringBefore(" "),
+                title = context.getString(tool.shortTitle),
+                subtitle = context.getString(tool.badge ?: tool.category.shortName),
                 icon = getCategoryIcon(tool.id, tool.category),
                 color = tool.category.color,
                 route = tool.route
@@ -129,7 +132,7 @@ fun HomeScreen(
         selectedCategory = compatibleCategory
     }
 
-    val filteredTools = remember(searchQuery, selectedCategory, compatibleCategory, sharedUri) {
+    val filteredTools = remember(searchQuery, selectedCategory, compatibleCategory, sharedUri, context) {
         ALL_TOOLS.filter { tool ->
             val matchesCategory = when {
                 sharedUri != null && compatibleCategory == null -> {
@@ -149,9 +152,7 @@ fun HomeScreen(
 
             val tokens = searchQuery.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
             val matchesQuery = tokens.isEmpty() || tokens.all { token ->
-                tool.title.contains(token, ignoreCase = true) ||
-                tool.description.contains(token, ignoreCase = true) ||
-                tool.keywords.any { it.contains(token, ignoreCase = true) }
+                tool.matches(token) { context.getString(it) }
             }
 
             matchesCategory && matchesQuery
@@ -192,7 +193,7 @@ fun HomeScreen(
                             )
                         }
                         Text(
-                            text = "Model 69 // ${ALL_TOOLS.size} Instruments",
+                            text = stringResource(R.string.home_model_line, ALL_TOOLS.size),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -219,7 +220,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 imageVector = if (isGridView) Icons.Default.ViewAgenda else Icons.Default.GridView,
-                                contentDescription = "Toggle Grid or List View",
+                                contentDescription = stringResource(R.string.home_toggle_view),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -235,7 +236,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Tune,
-                                contentDescription = "Customization & Settings",
+                                contentDescription = stringResource(R.string.home_settings),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -272,7 +273,7 @@ fun HomeScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             if (searchQuery.isEmpty()) {
                                 Text(
-                                    text = "> SEARCH INSTRUMENT OR FORMAT...",
+                                    text = stringResource(R.string.home_search_hint),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                     fontFamily = FontFamily.Monospace,
                                     fontSize = 11.5.sp
@@ -300,7 +301,7 @@ fun HomeScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear",
+                                    contentDescription = stringResource(R.string.clear),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -320,7 +321,7 @@ fun HomeScreen(
                         onOptionSelected = { tab ->
                             selectedCategory = tab.category
                         },
-                        labelForOption = { it.label }
+                        labelForOption = { context.getString(it.label) }
                     )
                 }
             }
@@ -362,7 +363,7 @@ fun HomeScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Incoming File: $sharedName",
+                                        text = stringResource(R.string.home_incoming_file, sharedName),
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
@@ -371,7 +372,7 @@ fun HomeScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "Select instrument to process:",
+                                        text = stringResource(R.string.home_pick_tool),
                                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     )
                                 }
@@ -381,7 +382,7 @@ fun HomeScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Dismiss shared file",
+                                        contentDescription = stringResource(R.string.home_dismiss_shared),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -394,7 +395,7 @@ fun HomeScreen(
                                     items(filteredTools) { tool ->
                                         AssistChip(
                                             onClick = { onNavigateToTool(tool.route) },
-                                            label = { Text(tool.title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
+                                            label = { Text(stringResource(tool.title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold) },
                                             leadingIcon = {
                                                 Icon(
                                                     imageVector = getCategoryIcon(tool.id, tool.category),
@@ -418,7 +419,7 @@ fun HomeScreen(
                 item {
                     Column {
                         Text(
-                            text = "QUICK SHORTCUTS",
+                            text = stringResource(R.string.home_quick_shortcuts),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -459,9 +460,9 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = when {
-                            searchQuery.isNotEmpty() -> "SEARCH RESULTS (${filteredTools.size})"
-                            selectedCategory != null -> "${selectedCategory?.displayName?.uppercase()} (${filteredTools.size})"
-                            else -> "ALL INSTRUMENTS (${filteredTools.size})"
+                            searchQuery.isNotEmpty() -> stringResource(R.string.home_search_results, filteredTools.size)
+                            selectedCategory != null -> stringResource(R.string.home_category_count, stringResource(selectedCategory!!.displayName).uppercase(), filteredTools.size)
+                            else -> stringResource(R.string.home_all_tools, filteredTools.size)
                         },
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontFamily = FontFamily.Monospace,
@@ -472,7 +473,7 @@ fun HomeScreen(
                     )
 
                     Text(
-                        text = if (isGridView) "GRID" else "LIST",
+                        text = stringResource(if (isGridView) R.string.home_grid else R.string.home_list),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -530,7 +531,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "RECENT RESULTS",
+                text = stringResource(R.string.home_recent_results),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -544,7 +545,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                 modifier = Modifier.height(32.dp)
             ) {
-                Text("CLEAR", fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.home_clear_caps), fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -566,7 +567,7 @@ private fun RecentResultsSection(results: List<RecentResult>) {
                 if (results.size > RECENT_COLLAPSED_COUNT) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                     Text(
-                        text = if (expanded) "SHOW FEWER" else "SHOW ALL (${results.size})",
+                        text = if (expanded) stringResource(R.string.home_show_fewer) else stringResource(R.string.home_show_all, results.size),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.primary,
@@ -589,7 +590,7 @@ private const val RECENT_COLLAPSED_COUNT = 3
 @Composable
 private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit, onShare: () -> Unit) {
     val file = result.file
-    val ext = file.extension.uppercase().ifEmpty { "FILE" }
+    val ext = file.extension.uppercase().ifEmpty { stringResource(R.string.file_caps) }
     val icon = when (ext) {
         "PDF" -> Icons.Default.PictureAsPdf
         "MP4", "GIF" -> Icons.Default.Movie
@@ -622,7 +623,7 @@ private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "$ext · ${FileUtils.formatFileSize(file.length())} · ${RecentResults.ago(result.at, now)}",
+                text = "$ext · ${FileUtils.formatFileSize(file.length())} · ${LocalContext.current.let { c -> RecentResults.ago(result.at, now, c.getString(R.string.ago_just_now), { c.getString(R.string.ago_minutes, it) }, { c.getString(R.string.ago_hours, it) }) }}",
                 style = MaterialTheme.typography.bodySmall.copy(
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -634,7 +635,7 @@ private fun RecentResultRow(result: RecentResult, now: Long, onOpen: () -> Unit,
         IconButton(onClick = onShare) {
             Icon(
                 imageVector = Icons.Default.Share,
-                contentDescription = "Share ${result.toolTitle} result",
+                contentDescription = stringResource(R.string.home_share_result, result.toolTitle),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp)
             )
@@ -755,7 +756,7 @@ fun ToolGridCard(
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(
-                            text = tool.badge.uppercase(),
+                            text = stringResource(tool.badge).uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = FontFamily.Monospace,
                                 color = accentText(tool.category.color),
@@ -772,7 +773,7 @@ fun ToolGridCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = tool.title,
+                text = stringResource(tool.title),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.5.sp,
@@ -786,7 +787,7 @@ fun ToolGridCard(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = tool.description,
+                text = stringResource(tool.description),
                 style = MaterialTheme.typography.bodySmall.copy(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
@@ -844,7 +845,7 @@ fun ToolListCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = tool.title,
+                        text = stringResource(tool.title),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
@@ -863,7 +864,7 @@ fun ToolListCard(
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = tool.badge.uppercase(),
+                                text = stringResource(tool.badge).uppercase(),
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontFamily = FontFamily.Monospace,
                                     color = tool.category.color,
@@ -880,7 +881,7 @@ fun ToolListCard(
                 Spacer(modifier = Modifier.height(2.dp))
 
                 Text(
-                    text = tool.description,
+                    text = stringResource(tool.description),
                     style = MaterialTheme.typography.bodySmall.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,

@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.utilities
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -52,8 +54,8 @@ fun JsonToolScreen(
     }
 
     ToolScaffold(
-        title = "JSON Formatter & Validator",
-        categoryName = "Quick Utilities",
+        title = stringResource(R.string.tool_json_tool),
+        categoryName = stringResource(R.string.category_utilities),
         accentColor = AccentUtility,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -77,7 +79,7 @@ fun JsonToolScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(160.dp),
-                label = { Text("Enter Raw JSON", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                label = { Text(stringResource(R.string.json_enter), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = AccentUtility,
                     unfocusedBorderColor = MaterialTheme.colorScheme.outline,
@@ -91,7 +93,7 @@ fun JsonToolScreen(
                             jsonInput = ""
                             errorMessage = null
                         }) {
-                            Icon(imageVector = Icons.Default.Close, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     } else {
                         IconButton(onClick = {
@@ -101,10 +103,10 @@ fun JsonToolScreen(
                                 jsonInput = clip
                                 errorMessage = null
                             } else {
-                                Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.clipboard_empty), Toast.LENGTH_SHORT).show()
                             }
                         }) {
-                            Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Paste", tint = AccentUtility)
+                            Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.paste), tint = AccentUtility)
                         }
                     }
                 }
@@ -129,7 +131,7 @@ fun JsonToolScreen(
                                 },
                                 onFailure = {
                                     jsonOutput = "" // don't leave an older result next to the error
-                                    errorMessage = it.localizedMessage ?: "Invalid JSON syntax"
+                                    errorMessage = it.localizedMessage ?: context.getString(R.string.json_invalid)
                                 }
                             )
                         }
@@ -140,7 +142,7 @@ fun JsonToolScreen(
                 ) {
                     Icon(imageVector = Icons.Default.DataObject, contentDescription = null, tint = LocalContentColor.current)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Prettify", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.json_prettify), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
                 }
 
                 Button(
@@ -158,7 +160,7 @@ fun JsonToolScreen(
                                 },
                                 onFailure = {
                                     jsonOutput = "" // don't leave an older result next to the error
-                                    errorMessage = it.localizedMessage ?: "Invalid JSON syntax"
+                                    errorMessage = it.localizedMessage ?: context.getString(R.string.json_invalid)
                                 }
                             )
                         }
@@ -167,7 +169,7 @@ fun JsonToolScreen(
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
-                    Text("Minify", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.json_minify), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -190,7 +192,7 @@ fun JsonToolScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Formatted JSON",
+                                text = stringResource(R.string.json_formatted),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -199,9 +201,9 @@ fun JsonToolScreen(
                             IconButton(onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 clipboard.setPrimaryClip(ClipData.newPlainText("JSON", jsonOutput))
-                                Toast.makeText(context, "Copied JSON to clipboard", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.json_copied), Toast.LENGTH_SHORT).show()
                             }) {
-                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = "Copy", tint = AccentUtility)
+                                Icon(imageVector = Icons.Default.ContentCopy, contentDescription = stringResource(R.string.copy), tint = AccentUtility)
                             }
                         }
                         Text(

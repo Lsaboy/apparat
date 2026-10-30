@@ -1,5 +1,7 @@
 package com.omniforge.apparat.core.ui
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -321,7 +323,7 @@ fun FirstBootAppearanceDialog(
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "SELECT APPEARANCE",
+                    text = stringResource(R.string.select_appearance),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontFamily = FontFamily.Monospace,
                         letterSpacing = 1.5.sp,
@@ -366,7 +368,7 @@ fun FirstBootAppearanceDialog(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = style.displayName.uppercase(),
+                                    text = stringResource(style.displayName).uppercase(),
                                     style = MaterialTheme.typography.bodyMedium.copy(
                                         fontFamily = FontFamily.Monospace,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -375,9 +377,9 @@ fun FirstBootAppearanceDialog(
                                 )
                                 Text(
                                     text = when (style) {
-                                        ThemeStyle.LIGHT -> "Matte warm ivory • High legibility"
-                                        ThemeStyle.DARK -> "Precision charcoal • Low glare"
-                                        ThemeStyle.SYSTEM -> "Match current system appearance"
+                                        ThemeStyle.LIGHT -> stringResource(R.string.appearance_light_desc)
+                                        ThemeStyle.DARK -> stringResource(R.string.appearance_dark_desc)
+                                        ThemeStyle.SYSTEM -> stringResource(R.string.appearance_system_desc)
                                     },
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -400,7 +402,7 @@ fun FirstBootAppearanceDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "CONFIRM SELECTION",
+                    text = stringResource(R.string.confirm_selection),
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
@@ -439,28 +441,28 @@ fun ToolScaffold(
     if (confirmLeave && isRunning) {
         AlertDialog(
             onDismissRequest = { confirmLeave = false },
-            title = { Text("Still working") },
+            title = { Text(stringResource(R.string.leave_title)) },
             text = {
                 val notificationsOn = remember {
                     androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
                 }
                 Text(
                     if (notificationsOn) {
-                        "Keep it running in the background? You'll get a notification when it's done, and the result will be here when you come back."
+                        stringResource(R.string.leave_notify_on)
                     } else {
-                        "Keep it running in the background? Notifications are off for Apparat, so you won't be told when it's done. Come back to this tool to see the result."
+                        stringResource(R.string.leave_notify_off)
                     }
                 )
             },
             confirmButton = {
-                TextButton(onClick = { confirmLeave = false; onBack() }) { Text("Keep running") }
+                TextButton(onClick = { confirmLeave = false; onBack() }) { Text(stringResource(R.string.keep_running)) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     confirmLeave = false
                     ToolJobs.cancel(jobKey)
                     onBack()
-                }) { Text("Stop", color = ErrorRed) }
+                }) { Text(stringResource(R.string.stop), color = ErrorRed) }
             }
         )
     }
@@ -492,7 +494,7 @@ fun ToolScaffold(
                     IconButton(onClick = requestBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = MaterialTheme.colorScheme.onBackground
                         )
                     }
@@ -560,7 +562,7 @@ fun ToolJobLifecycle(jobKey: String) {
 fun FileSelectionCard(
     fileName: String?,
     fileSize: Long?,
-    placeholderText: String = "Tap to choose a file",
+    placeholderText: String = stringResource(R.string.tap_to_choose),
     icon: ImageVector = Icons.Default.Description,
     accentColor: Color = BraunOrange,
     fileDetails: String? = null,
@@ -645,7 +647,7 @@ data class ToolChainAction(
 fun ResultCard(
     outputFile: File,
     originalSize: Long? = null,
-    message: String = "Processed successfully!",
+    message: String = stringResource(R.string.processed_ok),
     /** MIME type and suggested file name (with extension) used by the Save buttons. */
     saveMimeType: String,
     saveName: String,
@@ -702,7 +704,7 @@ fun ResultCard(
                             .crossfade(true)
                             .size(coil3.size.Size(512, 512))
                             .build(),
-                        contentDescription = "Output image preview",
+                        contentDescription = stringResource(R.string.output_preview),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -718,7 +720,7 @@ fun ResultCard(
             ) {
                 Column {
                     Text(
-                        text = "Output Size: ${FileUtils.formatFileSize(newSize)}",
+                        text = stringResource(R.string.output_size, FileUtils.formatFileSize(newSize)),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -729,7 +731,7 @@ fun ResultCard(
                         val percent = ((diff.toDouble() / originalSize.toDouble()) * 100).toInt()
                         if (percent > 0) {
                             Text(
-                                text = "Reduced by $percent% (${FileUtils.formatFileSize(diff)} saved)",
+                                text = stringResource(R.string.reduced_by, percent, FileUtils.formatFileSize(diff)),
                                 style = MaterialTheme.typography.bodySmall.copy(color = accentText(SuccessGreen))
                             )
                         }
@@ -766,7 +768,7 @@ fun ResultCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Open", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.open), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                 }
 
                 OutlinedButton(
@@ -782,7 +784,7 @@ fun ResultCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Share", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.share), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -791,7 +793,7 @@ fun ResultCard(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Continue with…",
+                    text = stringResource(R.string.continue_with),
                     style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.SemiBold
@@ -922,7 +924,7 @@ fun SaveModeSelector(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "Output Save Mode",
+                text = stringResource(R.string.output_save_mode),
                 style = MaterialTheme.typography.titleSmall.copy(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -953,7 +955,7 @@ fun SaveModeSelector(
                         )
                     ) {
                         Text(
-                            text = if (mode == com.omniforge.apparat.core.settings.SaveMode.NEW_COPY) "New Copy" else "Replace Original",
+                            text = stringResource(if (mode == com.omniforge.apparat.core.settings.SaveMode.NEW_COPY) R.string.new_copy else R.string.replace_original),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             fontSize = 12.sp,
                             maxLines = 1,
@@ -964,7 +966,7 @@ fun SaveModeSelector(
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = if (!allowOverwrite && disallowedReason != null) disallowedReason else saveMode.description,
+                text = if (!allowOverwrite && disallowedReason != null) disallowedReason else stringResource(saveMode.description),
                 style = MaterialTheme.typography.bodySmall.copy(
                     color = if (!allowOverwrite && disallowedReason != null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
@@ -976,7 +978,7 @@ fun SaveModeSelector(
 
 @Composable
 fun FormatSelectorRow(
-    title: String = "Output Format",
+    title: String = stringResource(R.string.output_format),
     formats: List<String>,
     selectedFormat: String,
     onFormatSelect: (String) -> Unit,
@@ -1054,7 +1056,7 @@ fun LargePhotoNotice(uri: android.net.Uri?, maxPixels: Long = com.omniforge.appa
             Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "This photo is ${megapixels(total)} MP. It will be saved at about ${megapixels(budget)} MP to fit this phone's memory.",
+                text = stringResource(R.string.mp_warning, megapixels(total), megapixels(budget)),
                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface)
             )
         }

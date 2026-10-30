@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import android.widget.Toast
@@ -105,8 +107,8 @@ fun PdfUnlockScreen(
     }
 
     ToolScaffold(
-        title = "Remove PDF Password",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_unlock),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -132,12 +134,12 @@ fun PdfUnlockScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -156,7 +158,7 @@ fun PdfUnlockScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -164,7 +166,7 @@ fun PdfUnlockScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -175,7 +177,7 @@ fun PdfUnlockScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Password-Protected PDF",
+                placeholderText = stringResource(R.string.unlock_select),
                 icon = Icons.Default.Lock,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -188,7 +190,7 @@ fun PdfUnlockScreen(
                     trackColor = MaterialTheme.colorScheme.outline
                 )
                 Text(
-                    text = "Checking PDF encryption status...",
+                    text = stringResource(R.string.unlock_checking),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
@@ -208,7 +210,7 @@ fun PdfUnlockScreen(
                             ) {
                                 Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf)
                                 Text(
-                                    text = "This PDF has no password. It is already unlocked and does not need decryption.",
+                                    text = stringResource(R.string.unlock_no_password),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface)
                                 )
                             }
@@ -227,7 +229,7 @@ fun PdfUnlockScreen(
                             ) {
                                 Icon(Icons.Default.LockOpen, contentDescription = null, tint = AccentPdf)
                                 Text(
-                                    text = "This PDF opens without a password, but contains restrictions. Tap Unlock below to export an unrestricted copy.",
+                                    text = stringResource(R.string.unlock_restricted),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface)
                                 )
                             }
@@ -236,18 +238,18 @@ fun PdfUnlockScreen(
                         Button(
                             onClick = {
                                 val uri = selectedUri ?: return@Button
-                                ToolJobs.launch(context, JOB_KEY, "Remove PDF Password") { appContext ->
-                                    processState = ProcessState.Processing(0.5f, "Removing restrictions...")
+                                ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_unlock)) { appContext ->
+                                    processState = ProcessState.Processing(0.5f, appContext.getString(R.string.unlock_removing_restrictions))
                                     val result = PdfEngine.removePassword(appContext, uri, "")
                                     result.fold(
                                         onSuccess = { outputFile ->
                                             processState = ProcessState.Success(
                                                 outputFile = outputFile,
-                                                message = "Restrictions successfully removed!"
+                                                message = appContext.getString(R.string.unlock_restrictions_done)
                                             )
                                         },
                                         onFailure = { err ->
-                                            processState = ProcessState.Error(err.localizedMessage ?: "Failed to unlock PDF")
+                                            processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.unlock_failed))
                                         }
                                     )
                                 }
@@ -261,7 +263,7 @@ fun PdfUnlockScreen(
                         ) {
                             Icon(imageVector = Icons.Default.LockOpen, contentDescription = null, tint = LocalContentColor.current)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Unlock & Export PDF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.unlock_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -271,7 +273,7 @@ fun PdfUnlockScreen(
                         value = password,
                         onValueChange = { password = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Enter PDF Password", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        label = { Text(stringResource(R.string.unlock_enter_password), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         singleLine = true,
                         visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -279,7 +281,7 @@ fun PdfUnlockScreen(
                             IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                                 Icon(
                                     imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = "Toggle password",
+                                    contentDescription = stringResource(R.string.show_password),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -295,7 +297,7 @@ fun PdfUnlockScreen(
                     )
 
                     Text(
-                        text = "Enter the current password once to decrypt the PDF and export an unlocked copy.",
+                        text = stringResource(R.string.unlock_explain),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
 
@@ -304,21 +306,21 @@ fun PdfUnlockScreen(
                         onClick = {
                             val uri = selectedUri ?: return@Button
                             if (password.isEmpty()) {
-                                Toast.makeText(context, "Please enter the password", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.unlock_need_password), Toast.LENGTH_SHORT).show()
                                 return@Button
                             }
-                            ToolJobs.launch(context, JOB_KEY, "Remove PDF Password") { appContext ->
-                                processState = ProcessState.Processing(0.5f, "Decrypting and removing security...")
+                            ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_unlock)) { appContext ->
+                                processState = ProcessState.Processing(0.5f, appContext.getString(R.string.unlock_decrypting))
                                 val result = PdfEngine.removePassword(appContext, uri, password)
                                 result.fold(
                                     onSuccess = { outputFile ->
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = "Password successfully removed!"
+                                            message = appContext.getString(R.string.unlock_done)
                                         )
                                     },
                                     onFailure = { err ->
-                                        processState = ProcessState.Error(err.localizedMessage ?: "Failed to unlock PDF")
+                                        processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.unlock_failed))
                                     }
                                 )
                             }
@@ -332,7 +334,7 @@ fun PdfUnlockScreen(
                     ) {
                         Icon(imageVector = Icons.Default.LockOpen, contentDescription = null, tint = LocalContentColor.current)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Unlock & Export PDF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.unlock_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
                     }
                 }
                 is PdfAccess.Damaged -> {

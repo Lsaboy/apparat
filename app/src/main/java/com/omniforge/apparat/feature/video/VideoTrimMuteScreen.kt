@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -136,19 +138,19 @@ fun VideoTrimMuteScreen(
     }
     val trimErrorMessage: String? = if (!isMuteOnly && selectedUri != null) {
         when {
-            startVal == null -> "Please enter a valid start time"
-            startVal < 0f -> "Start time cannot be negative"
-            videoTotalSec > 0f && startVal >= videoTotalSec -> "Start time exceeds video duration (%.1fs)".format(Locale.US, videoTotalSec)
-            durVal == null -> "Please enter a valid duration"
-            durVal <= 0f -> "Duration must be greater than 0s"
-            videoTotalSec > 0f && (startVal + durVal > videoTotalSec + 0.05f) -> "Trim end (%.1fs) exceeds video duration (%.1fs)".format(Locale.US, startVal + durVal, videoTotalSec)
+            startVal == null -> stringResource(R.string.trim_enter_start)
+            startVal < 0f -> stringResource(R.string.trim_start_negative)
+            videoTotalSec > 0f && startVal >= videoTotalSec -> stringResource(R.string.trim_start_exceeds, "%.1f".format(Locale.US, videoTotalSec))
+            durVal == null -> stringResource(R.string.trim_enter_duration)
+            durVal <= 0f -> stringResource(R.string.trim_duration_positive)
+            videoTotalSec > 0f && (startVal + durVal > videoTotalSec + 0.05f) -> stringResource(R.string.trim_end_exceeds, "%.1f".format(Locale.US, startVal + durVal), "%.1f".format(Locale.US, videoTotalSec))
             else -> null
         }
     } else null
 
     ToolScaffold(
-        title = "Trim & Mute",
-        categoryName = "Video & Audio",
+        title = stringResource(R.string.tool_video_trim),
+        categoryName = stringResource(R.string.category_video),
         accentColor = AccentVideo,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -172,12 +174,12 @@ fun VideoTrimMuteScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared video: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another video. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -194,7 +196,7 @@ fun VideoTrimMuteScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentVideo, contentColor = onPrimaryForAccent(AccentVideo))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -202,7 +204,7 @@ fun VideoTrimMuteScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -212,8 +214,8 @@ fun VideoTrimMuteScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                fileDetails = if (videoTotalSec > 0f) "Duration: %.1fs • %s".format(Locale.US, videoTotalSec, FileUtils.formatFileSize(fileSize ?: 0L)) else null,
-                placeholderText = "Select Video to Trim or Mute",
+                fileDetails = if (videoTotalSec > 0f) stringResource(R.string.trim_file_details, "%.1f".format(Locale.US, videoTotalSec), FileUtils.formatFileSize(fileSize ?: 0L)) else null,
+                placeholderText = stringResource(R.string.trim_select),
                 icon = Icons.Default.VideoFile,
                 accentColor = AccentVideo,
                 onClick = { picker.launch(arrayOf("video/*")) }
@@ -233,14 +235,14 @@ fun VideoTrimMuteScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Mute Audio Only",
+                                text = stringResource(R.string.trim_mute_only),
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                             Text(
-                                text = "Strip audio track without trimming or re-encoding.",
+                                text = stringResource(R.string.trim_mute_desc),
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
@@ -265,7 +267,7 @@ fun VideoTrimMuteScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Trim Range (Seconds)",
+                                text = stringResource(R.string.trim_range_title),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -273,7 +275,7 @@ fun VideoTrimMuteScreen(
                             )
                             if (videoTotalSec > 0f) {
                                 Text(
-                                    text = "Total: %.1fs".format(Locale.US, videoTotalSec),
+                                    text = stringResource(R.string.trim_total, "%.1f".format(Locale.US, videoTotalSec)),
                                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 )
                             }
@@ -302,7 +304,7 @@ fun VideoTrimMuteScreen(
                                 value = startSecText,
                                 onValueChange = { startSecText = it },
                                 modifier = Modifier.weight(1f),
-                                label = { Text("Start Time (s)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.trim_start_label), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 isError = trimErrorMessage != null && startVal == null,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 shape = RoundedCornerShape(8.dp),
@@ -319,7 +321,7 @@ fun VideoTrimMuteScreen(
                                 value = durationSecText,
                                 onValueChange = { durationSecText = it },
                                 modifier = Modifier.weight(1f),
-                                label = { Text("Duration (s)", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                label = { Text(stringResource(R.string.trim_duration_label), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 isError = trimErrorMessage != null && (durVal == null || durVal <= 0f),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 shape = RoundedCornerShape(8.dp),
@@ -347,8 +349,8 @@ fun VideoTrimMuteScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Trim & Mute") { appContext ->
-                        processState = ProcessState.Processing(0f, "Processing...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_video_trim)) { appContext ->
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.processing))
                         val result = if (isMuteOnly) {
                             VideoEngine.stripAudio(appContext, uri) { p, msg -> processState = ProcessState.Processing(p, msg) }
                         } else {
@@ -361,11 +363,11 @@ fun VideoTrimMuteScreen(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = if (isMuteOnly) "Audio track removed successfully!" else "Video trimmed successfully!"
+                                    message = appContext.getString(if (isMuteOnly) R.string.trim_muted_done else R.string.trim_done)
                                 )
                             },
                             onFailure = { error ->
-                                processState = ProcessState.Error(error.localizedMessage ?: "Operation failed")
+                                processState = ProcessState.Error(error.localizedMessage ?: appContext.getString(R.string.operation_failed))
                             }
                         )
                     }
@@ -384,7 +386,7 @@ fun VideoTrimMuteScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isMuteOnly) "Mute Video" else "Trim Video Losslessly",
+                    text = stringResource(if (isMuteOnly) R.string.trim_mute_button else R.string.trim_button),
                     color = LocalContentColor.current,
                     fontWeight = FontWeight.Bold
                 )
@@ -406,7 +408,7 @@ fun VideoTrimMuteScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Make GIF",
+                                label = stringResource(R.string.chain_make_gif),
                                 icon = Icons.Default.Gif,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)

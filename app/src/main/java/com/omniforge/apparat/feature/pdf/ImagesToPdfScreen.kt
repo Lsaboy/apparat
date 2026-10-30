@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -72,8 +74,8 @@ fun ImagesToPdfScreen(
     }
 
     ToolScaffold(
-        title = "Photos to PDF",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_images_to_pdf),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -110,14 +112,14 @@ fun ImagesToPdfScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = if (selectedUris.isEmpty()) "Select Photos to Combine" else "Add More Photos",
+                            text = if (selectedUris.isEmpty()) stringResource(R.string.i2p_select) else stringResource(R.string.add_more_photos),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         )
                         Text(
-                            text = if (selectedUris.isEmpty()) "Tap to select one or multiple images" else "${selectedUris.size} selected • tap to add more",
+                            text = if (selectedUris.isEmpty()) stringResource(R.string.i2p_tap_hint) else stringResource(R.string.selected_tap_add_more, selectedUris.size),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                     }
@@ -127,7 +129,7 @@ fun ImagesToPdfScreen(
             if (selectedUris.isNotEmpty()) {
                 val busy = processState is ProcessState.Processing
                 Text(
-                    text = "Page order: top to bottom",
+                    text = stringResource(R.string.page_order_top_bottom),
                     style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.SemiBold
@@ -153,18 +155,18 @@ fun ImagesToPdfScreen(
             Button(
                 onClick = {
                     if (selectedUris.isEmpty()) return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Photos to PDF") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Combining photos into PDF...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_images_to_pdf)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.i2p_progress))
                         val result = PdfEngine.imagesToPdf(appContext, selectedUris)
                         result.fold(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "PDF generated with ${selectedUris.size} ${if (selectedUris.size == 1) "page" else "pages"}!"
+                                    message = appContext.getString(R.string.i2p_done, appContext.resources.getQuantityString(R.plurals.pages_count, selectedUris.size, selectedUris.size))
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to generate PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.i2p_failed))
                             }
                         )
                     }
@@ -178,7 +180,7 @@ fun ImagesToPdfScreen(
             ) {
                 Icon(imageVector = Icons.Default.PictureAsPdf, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Generate PDF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.i2p_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentPdf)
@@ -196,7 +198,7 @@ fun ImagesToPdfScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Compress PDF",
+                                label = stringResource(R.string.tool_pdf_shrink),
                                 icon = Icons.Default.Compress,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)
@@ -247,13 +249,13 @@ private fun PhotoOrderRow(
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = onMoveUp, enabled = canMoveUp) {
-                Icon(Icons.Default.ArrowUpward, contentDescription = "Move $name up")
+                Icon(Icons.Default.ArrowUpward, contentDescription = stringResource(R.string.move_item_up, name))
             }
             IconButton(onClick = onMoveDown, enabled = canMoveDown) {
-                Icon(Icons.Default.ArrowDownward, contentDescription = "Move $name down")
+                Icon(Icons.Default.ArrowDownward, contentDescription = stringResource(R.string.move_item_down, name))
             }
             IconButton(onClick = onRemove, enabled = canRemove) {
-                Icon(Icons.Default.Close, contentDescription = "Remove $name")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_item, name))
             }
         }
     }

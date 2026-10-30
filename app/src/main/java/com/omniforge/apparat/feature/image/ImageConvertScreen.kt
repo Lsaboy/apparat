@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -93,12 +95,12 @@ fun ImageConvertScreen(
     val allowOverwrite = !isFormatMismatch
     val disallowedReason = if (isFormatMismatch) {
         val inputExt = fileName?.substringAfterLast('.', "")?.uppercase() ?: "original"
-        "Cannot modify original: format differs ($inputExt → ${targetFormat.name})"
+        stringResource(R.string.cannot_modify_format, inputExt, targetFormat.name)
     } else null
 
     ToolScaffold(
-        title = "Convert Image",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_image_convert),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -122,12 +124,12 @@ fun ImageConvertScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -144,7 +146,7 @@ fun ImageConvertScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -152,7 +154,7 @@ fun ImageConvertScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -162,7 +164,7 @@ fun ImageConvertScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo to Convert",
+                placeholderText = stringResource(R.string.imgconv_photo_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -188,7 +190,7 @@ fun ImageConvertScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Note: Animated images are processed as a still frame.",
+                            text = stringResource(R.string.imgconv_animated_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -198,7 +200,7 @@ fun ImageConvertScreen(
 
             // Format Selection
             FormatSelectorRow(
-                title = "Target Format",
+                title = stringResource(R.string.imgconv_target_format),
                 // HEIC is listed only on phones that can encode it (CodecSupport); AVIF has no Android encoder.
                 formats = listOf(ImageOutputFormat.PNG, ImageOutputFormat.JPEG, ImageOutputFormat.WEBP, ImageOutputFormat.HEIC)
                     .filter { it in ImageOutputFormat.available() }
@@ -225,7 +227,7 @@ fun ImageConvertScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         val isLosslessWebp = targetFormat == ImageOutputFormat.WEBP && quality >= 100f
-                        val qualityLabel = if (isLosslessWebp) "Quality: 100% (Lossless WEBP)" else "Quality: ${quality.toInt()}%"
+                        val qualityLabel = if (isLosslessWebp) stringResource(R.string.imgconv_quality_lossless) else stringResource(R.string.imgconv_quality, quality.toInt())
                         Text(
                             text = qualityLabel,
                             style = MaterialTheme.typography.bodyMedium.copy(
@@ -252,8 +254,8 @@ fun ImageConvertScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Convert Image") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Converting photo format...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_image_convert)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.imgconv_converting))
                         var reduced = false
                         val result = ImageEngine.convertFormat(
                             context = appContext,
@@ -269,23 +271,23 @@ fun ImageConvertScreen(
                                     if (overwritten) {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = withNote("Original overwritten with new format!", reduced)
+                                            message = withNote(appContext, appContext.getString(R.string.imgconv_done_overwrite), reduced)
                                         )
                                     } else {
                                         processState = ProcessState.Success(
                                             outputFile = outputFile,
-                                            message = withNote("Converted! (Original is read-only — tap Save below to save copy)", reduced)
+                                            message = withNote(appContext, appContext.getString(R.string.imgconv_done_read_only), reduced)
                                         )
                                     }
                                 } else {
                                     processState = ProcessState.Success(
                                         outputFile = outputFile,
-                                        message = withNote("Converted to ${targetFormat.name}!", reduced)
+                                        message = withNote(appContext, appContext.getString(R.string.imgconv_done, targetFormat.name), reduced)
                                     )
                                 }
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to convert")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.imgconv_failed))
                             }
                         )
                     }
@@ -299,7 +301,7 @@ fun ImageConvertScreen(
             ) {
                 Icon(imageVector = Icons.Default.Transform, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Convert to ${targetFormat.name}", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.imgconv_button, targetFormat.name), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)
@@ -318,7 +320,7 @@ fun ImageConvertScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Shrink Photo",
+                                label = stringResource(R.string.tool_image_shrink_short),
                                 icon = Icons.Default.Compress,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)
@@ -335,5 +337,5 @@ fun ImageConvertScreen(
     }
 }
 
-private fun withNote(message: String, reduced: Boolean): String =
-    if (reduced) "$message ${ImageEngine.REDUCED_RESOLUTION_NOTE}" else message
+private fun withNote(context: android.content.Context, message: String, reduced: Boolean): String =
+    if (reduced) "$message ${context.getString(R.string.reduced_resolution_note)}" else message

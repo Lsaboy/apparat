@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.image
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -101,8 +103,8 @@ fun PaletteExtractorScreen(
     }
 
     ToolScaffold(
-        title = "Palette & Color Extractor",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_palette_extractor),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -126,12 +128,12 @@ fun PaletteExtractorScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared image: $pendingName",
+                            text = stringResource(R.string.incoming_shared_image, pendingName ?: ""),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Extraction is currently running on another photo. Switch to this new image or dismiss it.",
+                            text = stringResource(R.string.palette_job_running),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -147,7 +149,7 @@ fun PaletteExtractorScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New Image", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_image), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -155,7 +157,7 @@ fun PaletteExtractorScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -165,7 +167,7 @@ fun PaletteExtractorScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo to Extract Color Palette",
+                placeholderText = stringResource(R.string.palette_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -187,7 +189,7 @@ fun PaletteExtractorScreen(
                             .crossfade(true)
                             .size(coil3.size.Size(512, 512))
                             .build(),
-                        contentDescription = "Selected photo preview",
+                        contentDescription = stringResource(R.string.selected_photo_preview),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -215,7 +217,7 @@ fun PaletteExtractorScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Extracted Dominant Colors",
+                                text = stringResource(R.string.palette_extracted),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -227,7 +229,7 @@ fun PaletteExtractorScreen(
                                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                     val allHex = paletteColors.joinToString(", ")
                                     clipboard.setPrimaryClip(ClipData.newPlainText("Palette Colors", allHex))
-                                    Toast.makeText(context, "Copied all palette colors", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, context.getString(R.string.palette_copied_all), Toast.LENGTH_SHORT).show()
                                 },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                 shape = RoundedCornerShape(8.dp),
@@ -240,7 +242,7 @@ fun PaletteExtractorScreen(
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Copy All", color = accentText(AccentImage), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.copy_all), color = accentText(AccentImage), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             }
                         }
 
@@ -265,7 +267,7 @@ fun PaletteExtractorScreen(
                                     .clickable {
                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                         clipboard.setPrimaryClip(ClipData.newPlainText("HEX Color", hex))
-                                        Toast.makeText(context, "Copied $hex", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, context.getString(R.string.copied_value, hex), Toast.LENGTH_SHORT).show()
                                     }
                                     .padding(vertical = 8.dp, horizontal = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -297,7 +299,7 @@ fun PaletteExtractorScreen(
                                 }
                                 Icon(
                                     imageVector = Icons.Default.ContentCopy,
-                                    contentDescription = "Copy $hex",
+                                    contentDescription = stringResource(R.string.copy_value, hex),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp)
                                 )

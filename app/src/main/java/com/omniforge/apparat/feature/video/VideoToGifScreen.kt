@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -129,8 +131,8 @@ fun VideoToGifScreen(
     }
 
     ToolScaffold(
-        title = "Video to GIF",
-        categoryName = "Video & Audio",
+        title = stringResource(R.string.tool_video_to_gif),
+        categoryName = stringResource(R.string.category_video),
         accentColor = AccentVideo,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -154,12 +156,12 @@ fun VideoToGifScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared video: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another video. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -176,7 +178,7 @@ fun VideoToGifScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentVideo, contentColor = onPrimaryForAccent(AccentVideo))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -184,7 +186,7 @@ fun VideoToGifScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -194,8 +196,8 @@ fun VideoToGifScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                fileDetails = if (videoDurationSec > 0f) "Duration: %.1fs • %s".format(Locale.US, videoDurationSec, FileUtils.formatFileSize(fileSize ?: 0L)) else null,
-                placeholderText = "Select Video to Create GIF",
+                fileDetails = if (videoDurationSec > 0f) stringResource(R.string.trim_file_details, "%.1f".format(Locale.US, videoDurationSec), FileUtils.formatFileSize(fileSize ?: 0L)) else null,
+                placeholderText = stringResource(R.string.gif_select),
                 icon = Icons.Default.VideoFile,
                 accentColor = AccentVideo,
                 onClick = { picker.launch(arrayOf("video/*")) }
@@ -208,7 +210,7 @@ fun VideoToGifScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Frame Rate: ${fps.toInt()} FPS",
+                        text = stringResource(R.string.gif_frame_rate, fps.toInt()),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -231,7 +233,7 @@ fun VideoToGifScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Output Width: ${width.toInt()}px",
+                        text = stringResource(R.string.gif_width, width.toInt()),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -255,7 +257,7 @@ fun VideoToGifScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         val maxStart = (videoDurationSec - 1f).coerceAtLeast(0f)
                         Text(
-                            text = "Start Offset: %.1fs (of %.1fs)".format(Locale.US, startSec, videoDurationSec),
+                            text = stringResource(R.string.gif_start, "%.1f".format(Locale.US, startSec), "%.1f".format(Locale.US, videoDurationSec)),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold
@@ -281,7 +283,7 @@ fun VideoToGifScreen(
                         (videoDurationSec - startSec).coerceIn(1f, 15f)
                     } else 15f
                     Text(
-                        text = "GIF Duration: %.1fs".format(Locale.US, durationSec.coerceIn(1f, maxDurationAllowed)),
+                        text = stringResource(R.string.gif_duration, "%.1f".format(Locale.US, durationSec.coerceIn(1f, maxDurationAllowed))),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.SemiBold
@@ -306,7 +308,7 @@ fun VideoToGifScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Estimated output: $totalFrames frames (~${FileUtils.formatFileSize(estBytes)})",
+                        text = stringResource(R.string.gif_estimate, totalFrames, FileUtils.formatFileSize(estBytes)),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
@@ -316,8 +318,8 @@ fun VideoToGifScreen(
                 onClick = {
                     val uri = selectedUri ?: return@Button
                     val effectiveDur = if (videoDurationSec > 0f) durationSec.coerceIn(1f, (videoDurationSec - startSec).coerceAtLeast(1f)) else durationSec
-                    ToolJobs.launch(context, JOB_KEY, "Video to GIF") { appContext ->
-                        processState = ProcessState.Processing(0f, "Reading video frames...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_video_to_gif)) { appContext ->
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.gif_reading))
                         val result = VideoEngine.videoToGif(
                             context = appContext,
                             videoUri = uri,
@@ -331,11 +333,11 @@ fun VideoToGifScreen(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Animated GIF created!"
+                                    message = appContext.getString(R.string.gif_created)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to generate GIF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.gif_failed))
                             }
                         )
                     }
@@ -349,7 +351,7 @@ fun VideoToGifScreen(
             ) {
                 Icon(imageVector = Icons.Default.Gif, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Generate Smooth GIF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.gif_button), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentVideo)
@@ -368,7 +370,7 @@ fun VideoToGifScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Calculate Hash",
+                                label = stringResource(R.string.chain_calc_hash),
                                 icon = Icons.Default.Fingerprint,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)

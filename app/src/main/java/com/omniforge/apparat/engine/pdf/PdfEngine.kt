@@ -1,5 +1,6 @@
 package com.omniforge.apparat.engine.pdf
 
+import com.omniforge.apparat.R
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -608,7 +609,7 @@ object PdfEngine {
                 var encrypted = false
                 for ((i, step) in PDF_TARGET_RECOMPRESS_LADDER.withIndex()) {
                     ensureActive()
-                    onProgress("Shrinking images to ${step.dpi.toInt()} dpi (try ${i + 1} of ${PDF_TARGET_RECOMPRESS_LADDER.size})…")
+                    onProgress(context.getString(R.string.pdf_target_recompress, step.dpi.toInt(), i + 1, PDF_TARGET_RECOMPRESS_LADDER.size))
                     val out = FileUtils.createTempOutputFile(context, "compressed", ".pdf")
                     val stats = try {
                         openDocument(context, cachedInput, password).use { document ->
@@ -639,7 +640,7 @@ object PdfEngine {
                     try {
                         rasterizeToPdf(context, source, step, out) { page, pages ->
                             ensureActive()
-                            onProgress("Saving pages as pictures at ${step.dpi.toInt()} dpi: page $page of $pages…")
+                            onProgress(context.getString(R.string.pdf_target_raster, step.dpi.toInt(), page, pages))
                         }
                     } catch (t: Throwable) {
                         out.delete()

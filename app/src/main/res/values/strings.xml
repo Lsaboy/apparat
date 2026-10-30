@@ -1,3 +1,887 @@
 <resources>
     <string name="app_name">Apparat</string>
+
+    <!-- core/model/ToolModels.kt -->
+    <string name="category_pdf">PDF Tools</string>
+    <string name="category_pdf_short">PDF</string>
+    <string name="category_video">Video &amp; Audio</string>
+    <string name="category_video_short">Video</string>
+    <string name="category_image">Photo &amp; Image</string>
+    <string name="category_image_short">Photo</string>
+    <string name="category_utilities">Quick Utilities</string>
+    <string name="category_utilities_short">Quick</string>
+    <string name="tool_pdf_unlock_short">Unlock PDF</string>
+    <string name="tool_pdf_unlock">Remove PDF Password</string>
+    <string name="tool_pdf_unlock_desc">Remove the password or printing/copying restrictions from a PDF you can open.</string>
+    <string name="tool_pdf_protect_short">Protect PDF</string>
+    <string name="tool_pdf_protect">Protect PDF with Password</string>
+    <string name="tool_pdf_protect_desc">Add a password to a PDF so only people who know it can open it. Optionally block printing or copying.</string>
+    <string name="tool_pdf_stamp_short">Stamp PDF</string>
+    <string name="tool_pdf_stamp">Page Numbers &amp; Watermark</string>
+    <string name="tool_pdf_stamp_desc">Number the pages of a PDF, or stamp a word like CONFIDENTIAL or DRAFT across every page.</string>
+    <string name="tool_pdf_sign">Sign PDF</string>
+    <string name="tool_pdf_sign_desc">Put your signature on a PDF. Draw it once with your finger or use a photo, then drag it into place.</string>
+    <string name="tool_pdf_shrink">Compress PDF</string>
+    <string name="tool_pdf_shrink_desc">Make PDFs smaller by re-saving the photos and scans inside them.</string>
+    <string name="tool_pdf_split">Split PDF</string>
+    <string name="tool_pdf_split_desc">Split into multiple PDFs by custom ranges (e.g. 1-3, 4-6) or page intervals.</string>
+    <string name="tool_pdf_merge">Merge PDFs</string>
+    <string name="tool_pdf_merge_desc">Combine several PDFs into one, in the order you choose. Handles password-protected files.</string>
+    <string name="tool_pdf_to_images">PDF to Images</string>
+    <string name="tool_pdf_to_images_desc">Save PDF pages as JPEG or PNG images: all pages or a range, at 150 or 300 DPI.</string>
+    <string name="tool_video_shrink_short">Shrink Video</string>
+    <string name="tool_video_shrink">Video Shrinker</string>
+    <string name="tool_video_shrink_desc">Compress videos for Discord, WhatsApp, Email, or custom resolutions.</string>
+    <string name="tool_video_trim_short">Trim Video</string>
+    <string name="tool_video_trim">Trim &amp; Mute</string>
+    <string name="tool_video_trim_desc">Cut a clip or remove the sound, without re-encoding the video.</string>
+    <string name="tool_video_caption_short">Subtitles</string>
+    <string name="tool_video_caption">Burn Subtitles &amp; Captions</string>
+    <string name="tool_video_caption_desc">Burn .srt or .vtt subtitles into a video, with adjustable text size.</string>
+    <string name="tool_video_to_gif">Video to GIF</string>
+    <string name="tool_video_to_gif_desc">Turn a short video clip into an animated GIF.</string>
+    <string name="tool_video_convert_short">To MP4</string>
+    <string name="tool_video_convert">Convert to MP4</string>
+    <string name="tool_video_convert_desc">Turn MKV, WEBM, MOV or 3GP videos into an MP4 that plays everywhere.</string>
+    <string name="tool_audio_extract_short">Get Audio</string>
+    <string name="tool_audio_extract">Extract Audio from Video</string>
+    <string name="tool_audio_extract_desc">Save the sound from a video as M4A (small) or WAV (uncompressed).</string>
+    <string name="tool_images_to_pdf">Photos to PDF</string>
+    <string name="tool_images_to_pdf_desc">Combine photos into one A4 PDF, in the order you choose.</string>
+    <string name="tool_image_shrink_short">Shrink Photo</string>
+    <string name="tool_image_shrink">Shrink Image</string>
+    <string name="tool_image_shrink_desc">Shrink a photo under a size limit (e.g. 50 KB for portals), or set quality and resolution yourself.</string>
+    <string name="tool_image_batch_shrink_short">Batch Shrink</string>
+    <string name="tool_image_batch_shrink">Batch Photo Shrink</string>
+    <string name="tool_image_batch_shrink_desc">Shrink several photos under the same size limit at once, e.g. every document a portal form asks for.</string>
+    <string name="tool_portal_photo_short">Portal Photo</string>
+    <string name="tool_portal_photo">Portal Photo Maker</string>
+    <string name="tool_portal_photo_desc">Crop a photo or signature to the exact pixel size and KB range an exam or KYC portal asks for.</string>
+    <string name="tool_document_scan_short">Scan Doc</string>
+    <string name="tool_document_scan">Document &amp; Receipt Enhancer</string>
+    <string name="tool_document_scan_desc">Turn photos of documents and receipts into clean, high-contrast scans.</string>
+    <string name="tool_palette_extractor_short">Palette</string>
+    <string name="tool_palette_extractor">Palette &amp; Color Extractor</string>
+    <string name="tool_palette_extractor_desc">Extract dominant colors and HEX codes directly from photos.</string>
+    <string name="tool_image_convert_short">Convert Photo</string>
+    <string name="tool_image_convert">Convert Image</string>
+    <string name="tool_image_convert_desc">Convert photos between JPEG, PNG and WEBP, plus HEIC where your phone supports it. Opens AVIF and HEIC photos.</string>
+    <string name="tool_exif_strip_short">Strip EXIF</string>
+    <string name="tool_exif_strip">EXIF Metadata Stripper</string>
+    <string name="tool_exif_strip_desc">Inspect hidden camera/GPS info and strip all location &amp; metadata before sharing.</string>
+    <string name="tool_qr_studio_short">QR Code</string>
+    <string name="tool_qr_studio">QR Code Studio</string>
+    <string name="tool_qr_studio_desc">Generate high-res QR codes for Wi-Fi, URLs, UPI and text.</string>
+    <string name="tool_hash_verifier_short">Checksum</string>
+    <string name="tool_hash_verifier">Checksum &amp; Hash Verifier</string>
+    <string name="tool_hash_verifier_desc">Compute MD5, SHA-1, SHA-256 and SHA-512 for a file or text, and check against an expected hash.</string>
+    <string name="tool_json_tool_short">JSON</string>
+    <string name="tool_json_tool">JSON Formatter &amp; Validator</string>
+    <string name="tool_json_tool_desc">Prettify, validate or minify JSON without changing any values.</string>
+    <string name="tool_base64_studio_short">Base64</string>
+    <string name="tool_base64_studio">Base64 Studio</string>
+    <string name="tool_base64_studio_desc">Encode or decode Base64; decoded PDFs and images can be saved as files.</string>
+    <string name="badge_multi_split">Multi-Split</string>
+    <string name="badge_fast">Fast</string>
+    <string name="badge_scan">Scan</string>
+    <string name="badge_palette">Palette</string>
+    <string name="badge_privacy">Privacy</string>
+    <string name="badge_sha256">SHA-256</string>
+
+    <!-- feature/home/HomeScreen.kt -->
+    <string name="home_tab_all">ALL</string>
+    <string name="home_tab_pdf">PDF</string>
+    <string name="home_tab_video">VIDEO</string>
+    <string name="home_tab_photo">PHOTO</string>
+    <string name="home_tab_utility">UTILITY</string>
+    <string name="home_model_line">Model 69 // %1$d Instruments</string>
+    <string name="home_toggle_view">Toggle Grid or List View</string>
+    <string name="home_settings">Customization &amp; Settings</string>
+    <string name="home_search_hint">&gt; SEARCH INSTRUMENT OR FORMAT...</string>
+    <string name="clear">Clear</string>
+    <string name="home_incoming_file">Incoming File: %1$s</string>
+    <string name="home_pick_tool">Select instrument to process:</string>
+    <string name="home_dismiss_shared">Dismiss shared file</string>
+    <string name="home_quick_shortcuts">QUICK SHORTCUTS</string>
+    <string name="home_search_results">SEARCH RESULTS (%1$d)</string>
+    <string name="home_category_count">%1$s (%2$d)</string>
+    <string name="home_all_tools">ALL INSTRUMENTS (%1$d)</string>
+    <string name="home_grid">GRID</string>
+    <string name="home_list">LIST</string>
+    <string name="home_recent_results">RECENT RESULTS</string>
+    <string name="home_clear_caps">CLEAR</string>
+    <string name="home_show_fewer">SHOW FEWER</string>
+    <string name="home_show_all">SHOW ALL (%1$d)</string>
+    <string name="ago_just_now">just now</string>
+    <string name="ago_minutes">%1$d min ago</string>
+    <string name="ago_hours">%1$d h ago</string>
+    <string name="home_share_result">Share %1$s result</string>
+    <string name="file_caps">FILE</string>
+
+    <!-- core/settings/AppSettings.kt -->
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Classic Ivory</string>
+    <string name="theme_dark">Atelier Charcoal</string>
+    <string name="save_new_copy">Create New Copy</string>
+    <string name="save_new_copy_desc">Keep the original and save the result as a new file</string>
+    <string name="save_overwrite">Modify Original</string>
+    <string name="save_overwrite_desc">Replace original file in-place if format matches</string>
+    <string name="accent_orange">Braun Orange</string>
+    <string name="accent_slate">Technical Slate</string>
+    <string name="accent_blue">Cobalt Blue</string>
+    <string name="accent_green">Instrument Green</string>
+    <string name="accent_amber">Amber Indicator</string>
+    <string name="accent_red">Signal Red</string>
+
+    <!-- feature/settings/CustomizationScreen.kt -->
+    <string name="settings_folder_unusable">Apparat can\'t save to that folder. Pick another one.</string>
+    <string name="settings_folder_in_downloads">Folder in Downloads</string>
+    <string name="settings_folder_name">Folder name</string>
+    <string name="settings_files_saved_to">Files will be saved to Downloads/%1$s</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings_title">APPARAT // CONFIGURATION</string>
+    <string name="back">Back</string>
+    <string name="settings_group_theme">01 // THEME &amp; APPEARANCE</string>
+    <string name="settings_appearance">APPEARANCE</string>
+    <string name="settings_theme_system">SYSTEM</string>
+    <string name="settings_theme_light">LIGHT</string>
+    <string name="settings_theme_dark">DARK</string>
+    <string name="settings_theme_system_desc">Following system appearance automatically.</string>
+    <string name="settings_theme_light_desc">Classic Ivory mode locked. Optimal daylight legibility.</string>
+    <string name="settings_theme_dark_desc">Atelier Charcoal mode locked. Low-glare studio finish.</string>
+    <string name="settings_accent">ACCENT COLOUR</string>
+    <string name="settings_accent_desc">%1$s: used for Home, Settings, the Save buttons and dialogs. Each tool keeps its category colour (red PDF, blue video, green photo, amber utilities) so you can tell them apart.</string>
+    <string name="settings_launcher_icon">LAUNCHER ICON // BENTO CALIPER</string>
+    <string name="settings_icon_set">Launcher icon set to %1$s</string>
+    <string name="settings_icon_desc">The Bento Caliper Matrix encodes Apparat\'s 4 instrument pillars (Docs, Video, Graphics, Utility). Supports Android 13+ dynamic themed icons.</string>
+    <string name="settings_group_output">02 // OUTPUT &amp; STORAGE</string>
+    <string name="settings_save_files_to">SAVE FILES TO</string>
+    <string name="settings_folder_gone">The folder you chose isn\'t available any more (moved, deleted or permission removed). Files will be saved to Downloads/%1$s until you choose another.</string>
+    <string name="settings_folder_picked">A folder you chose. If it\'s removed or the permission is revoked, files go to Downloads/%1$s instead.</string>
+    <string name="settings_folder_default">Every tool saves here with one tap. Use \"Save as…\" on a result to pick another place just once.</string>
+    <string name="settings_rename_folder">Rename folder</string>
+    <string name="settings_use_downloads">Use Downloads</string>
+    <string name="settings_choose_folder">Choose folder…</string>
+    <string name="settings_original_mode">WHEN A TOOL CAN CHANGE THE ORIGINAL</string>
+    <string name="settings_group_philosophy">03 // PHILOSOPHY</string>
+    <string name="settings_philosophy">Less, but better. Apparat is designed according to the functionalist principles of Dieter Rams: honest, unobtrusive, aesthetic, and down to the absolute essential minimum.</string>
+    <string name="settings_group_shortcuts">04 // QUICK ACTIONS &amp; LAUNCHER SHORTCUTS</string>
+    <string name="settings_shortcuts_desc">Choose which tools appear as pinned Quick Actions on the Home screen and in your launcher long-press menu (up to 4):</string>
+    <string name="settings_chosen_count">%1$d of 4 chosen</string>
+    <string name="settings_group_crash">05 // CRASH LOG</string>
+    <string name="settings_no_crashes">No crashes recorded.</string>
+    <string name="settings_crash_one">1 crash recorded. Last one: %1$s.</string>
+    <string name="settings_crash_many">%1$d crashes recorded. Last one: %2$s.</string>
+    <string name="settings_crash_desc">If Apparat closes by itself, the error is saved here on your phone. Nothing is sent anywhere unless you share it.</string>
+    <string name="settings_share_crash">Share crash log</string>
+
+    <!-- core/ui/CommonComponents.kt -->
+    <string name="select_appearance">SELECT APPEARANCE</string>
+    <string name="appearance_light_desc">Matte warm ivory • High legibility</string>
+    <string name="appearance_dark_desc">Precision charcoal • Low glare</string>
+    <string name="appearance_system_desc">Match current system appearance</string>
+    <string name="confirm_selection">CONFIRM SELECTION</string>
+    <string name="leave_title">Still working</string>
+    <string name="leave_notify_on">Keep it running in the background? You\'ll get a notification when it\'s done, and the result will be here when you come back.</string>
+    <string name="leave_notify_off">Keep it running in the background? Notifications are off for Apparat, so you won\'t be told when it\'s done. Come back to this tool to see the result.</string>
+    <string name="keep_running">Keep running</string>
+    <string name="stop">Stop</string>
+    <string name="tap_to_choose">Tap to choose a file</string>
+    <string name="processed_ok">Processed successfully!</string>
+    <string name="output_preview">Output image preview</string>
+    <string name="output_size">Output Size: %1$s</string>
+    <string name="reduced_by">Reduced by %1$d%% (%2$s saved)</string>
+    <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="continue_with">Continue with…</string>
+    <string name="output_save_mode">Output Save Mode</string>
+    <string name="new_copy">New Copy</string>
+    <string name="replace_original">Replace Original</string>
+    <string name="output_format">Output Format</string>
+    <string name="mp_warning">This photo is %1$s MP. It will be saved at about %2$s MP to fit this phone\'s memory.</string>
+
+    <!-- feature/settings/CustomizationScreen.kt -->
+    <string name="settings_language">LANGUAGE</string>
+    <string name="settings_language_system">SYSTEM</string>
+    <string name="process_text_qr">Make QR Code</string>
+    <string name="process_text_json">Format JSON</string>
+    <string name="process_text_base64">Base64 Studio</string>
+    <string name="process_text_hash">Calculate Hash</string>
+
+    <!-- shared -->
+    <string name="save_failed">Couldn\'t save. Check that there\'s free space and try again.</string>
+    <string name="save_fell_back_one">Your chosen folder isn\'t available. Saved to %1$s instead.</string>
+    <string name="save_done_one">Saved to %1$s</string>
+    <string name="save_fell_back_many">Your chosen folder isn\'t available. Saved %1$d files to %2$s instead.</string>
+    <string name="save_done_many">Saved %1$d files to %2$s</string>
+    <string name="save_done_some">Saved %1$d of %2$d files to %3$s</string>
+
+    <!-- core/ui/SaveButtons.kt -->
+    <string name="saving">Saving…</string>
+    <string name="saving_progress">Saving %1$d of %2$d…</string>
+    <string name="save_to">Save to %1$s</string>
+    <string name="save_as">Save as… (choose folder and name)</string>
+    <string name="save_all_to">Save all %1$d %2$s to %3$s</string>
+    <string name="save_all_to_folder">Save all to a folder…</string>
+    <string name="noun_files">files</string>
+
+    <!-- feature/pdf/PdfSplitScreen.kt -->
+    <string name="noun_pdf">PDF</string>
+    <string name="noun_pdfs">PDFs</string>
+
+    <!-- feature/image/ImageBatchShrinkScreen.kt -->
+    <string name="noun_photo">photo</string>
+    <string name="noun_photos">photos</string>
+
+    <!-- feature/pdf/PdfToImagesScreen.kt -->
+    <string name="noun_image">image</string>
+    <string name="noun_images">images</string>
+
+    <!-- feature/pdf/SignaturePad.kt -->
+    <string name="sign_ink_black">Black</string>
+    <string name="sign_ink_blue">Blue</string>
+    <string name="sign_draw_title">Draw your signature</string>
+    <string name="sign_pad_desc">Signature pad. Sign with your finger.</string>
+    <string name="sign_here">Sign here</string>
+    <string name="sign_ink">Ink</string>
+    <string name="sign_use">Use signature</string>
+
+    <!-- shared -->
+    <string name="incoming_shared_file">Incoming shared file: %1$s</string>
+    <string name="job_running_switch">A job is currently running on another file. Switch to this new file or dismiss it.</string>
+    <string name="switch_to_new_file">Switch to New File</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="opening_pdf">Opening PDF…</string>
+    <plurals name="pages_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+
+    <!-- feature/pdf/PdfSignScreen.kt -->
+    <string name="sign_no_signature_in_photo">Couldn\'t find a signature in that photo. Sign in dark ink on plain white paper.</string>
+    <string name="cant_open_photo">Couldn\'t open that photo</string>
+    <string name="select_pdf">Select PDF</string>
+    <string name="sign_where">Where it goes</string>
+    <string name="previous_page">Previous page</string>
+    <string name="next_page">Next page</string>
+    <string name="page_x_of_y">Page %1$d of %2$d</string>
+    <string name="sign_preview_failed">Couldn\'t show this page, but it can still be signed.</string>
+    <string name="sign_move_hint">Tap or drag the signature to move it · pinch or use the slider to resize</string>
+    <string name="size">Size</string>
+    <string name="sign_size_desc">Signature size</string>
+    <string name="sign_section">Sign</string>
+    <string name="every_page">Every page</string>
+    <string name="this_page">This page</string>
+    <string name="sign_add_date">Add today\'s date under it</string>
+    <string name="no_password_after">The new copy won\'t have a password. Use Protect PDF afterwards to add one back.</string>
+    <string name="sign_original_unchanged">Your original file is not changed. This adds a picture of your signature, not a digital signature.</string>
+    <string name="signing">Signing...</string>
+    <string name="signed_all_pages">Signed all %1$d pages.</string>
+    <string name="signed_page">Signed page %1$d.</string>
+    <string name="sign_failed">Failed to sign the PDF</string>
+    <string name="sign_save_failed">Couldn\'t save the signature</string>
+    <string name="sign_remove_title">Remove your signature?</string>
+    <string name="sign_remove_text">It\'s deleted from this phone. PDFs you already signed keep it.</string>
+    <string name="remove">Remove</string>
+    <string name="sign_yours">Your signature</string>
+    <string name="sign_saved_desc">Your saved signature</string>
+    <string name="sign_remove">Remove signature</string>
+    <string name="sign_saved_note">Saved on this phone for next time.</string>
+    <string name="sign_how">Draw it with your finger, or take a photo of it signed in dark ink on plain white paper.</string>
+    <string name="sign_draw_again">Draw again</string>
+    <string name="sign_draw">Draw</string>
+    <string name="sign_use_photo">Use a photo</string>
+    <string name="sign_preview_desc">Page preview. Tap to place the signature, or drag it to move it.</string>
+
+    <!-- feature/pdf/PdfStampScreen.kt -->
+    <string name="stamp_start_problem">Enter a number from 0 to 99999</string>
+    <string name="watermark_empty">Type the watermark text</string>
+    <string name="watermark_too_long">Keep it under 60 characters</string>
+    <string name="watermark_bad_chars">Only English letters, numbers and common symbols work here. Can\'t use: %1$s</string>
+    <string name="stamp_page_numbers">Page numbers</string>
+    <string name="position">Position</string>
+    <string name="top">Top</string>
+    <string name="bottom">Bottom</string>
+    <string name="left">Left</string>
+    <string name="centre">Centre</string>
+    <string name="right">Right</string>
+    <string name="style">Style</string>
+    <string name="stamp_start_at">Start at</string>
+    <string name="stamp_only_page_blank">The only page is left blank</string>
+    <string name="stamp_first_blank_then">First page blank, then %1$d to %2$d</string>
+    <string name="stamp_page_numbered">The page is numbered %1$d</string>
+    <string name="stamp_numbers_run">Numbers run %1$d to %2$d</string>
+    <string name="stamp_skip_first">Leave the first page blank</string>
+    <string name="stamp_skip_first_desc">For a cover page. It still counts, so the next page shows the second number.</string>
+    <string name="watermark">Watermark</string>
+    <string name="text">Text</string>
+    <string name="watermark_hint">e.g. CONFIDENTIAL, DRAFT, COPY, or \"For KYC only\"</string>
+    <string name="small">Small</string>
+    <string name="medium">Medium</string>
+    <string name="large">Large</string>
+    <string name="strength">Strength</string>
+    <string name="light">Light</string>
+    <string name="strong">Strong</string>
+    <string name="direction">Direction</string>
+    <string name="diagonal">Diagonal</string>
+    <string name="straight">Straight</string>
+    <string name="original_unchanged">Your original file is not changed.</string>
+    <string name="stamping">Stamping pages...</string>
+    <string name="stamp_added_both">Added page numbers and a \"%1$s\" watermark.</string>
+    <string name="stamp_added_watermark">Added a \"%1$s\" watermark.</string>
+    <string name="stamp_added_numbers">Added page numbers.</string>
+    <string name="stamp_failed">Failed to stamp the PDF</string>
+    <string name="stamp_add_both">Add Numbers &amp; Watermark</string>
+    <string name="stamp_add_watermark">Add Watermark</string>
+    <string name="stamp_add_numbers">Add Page Numbers</string>
+
+    <!-- feature/pdf/PdfSplitScreen.kt -->
+    <string name="split_mode_ranges">Ranges</string>
+    <string name="split_mode_every">Every N</string>
+    <string name="split_mode_extract">Extract</string>
+    <string name="split_ranges_desc">Creates a distinct PDF file for each specified range.</string>
+    <string name="split_every_desc">Splits document into chunks of N pages (use 1 for single-page PDFs).</string>
+    <string name="split_select">Select PDF Document to Split</string>
+    <string name="split_strategy">Split Strategy</string>
+    <string name="split_ranges_label">Comma-separated page ranges</string>
+    <string name="split_pick_to_check">Pick a PDF to check these pages against it.</string>
+    <string name="split_every_label">Pages per PDF chunk</string>
+    <string name="split_every_hint">e.g. 1 for single-page PDFs</string>
+    <string name="start_page">Start Page</string>
+    <string name="end_page">End Page</string>
+    <string name="split_enter_valid">Please enter valid page ranges</string>
+    <string name="split_splitting">Splitting PDF document...</string>
+    <string name="split_done_no_password">%1$s (Output files have no password)</string>
+    <string name="split_no_files">No files generated</string>
+    <string name="split_failed">Failed to split PDF</string>
+    <string name="split_action">Split Document</string>
+    <string name="share_all">Share all %1$d</string>
+    <string name="split_err_need_range">Enter at least one page range (e.g. 1-3, 4-6)</string>
+    <string name="split_err_bad_range">Invalid range \'%1$s\'. Use format like \'1-3\' or \'5\'</string>
+    <string name="split_err_bad_number_in">Invalid number \'%1$s\' in range \'%2$s\'</string>
+    <string name="split_err_pages_min">Page numbers must be 1 or greater</string>
+    <string name="split_err_range_order">Range \'%1$s\': start page (%2$d) cannot be greater than end page (%3$d)</string>
+    <string name="split_err_range_too_long">Range \'%1$s\' exceeds document length (%2$s)</string>
+    <string name="split_err_bad_page">Invalid page number \'%1$s\'</string>
+    <string name="split_err_page_min">Page number must be 1 or greater</string>
+    <string name="split_err_page_too_far">Page %1$d exceeds document length (%2$s)</string>
+    <string name="split_err_interval">Enter a valid interval (minimum 1 page)</string>
+    <string name="split_chunks_of">Splits document into chunks of %1$s</string>
+    <string name="split_err_start">Enter a valid start page</string>
+    <string name="split_err_end">Enter a valid end page</string>
+    <string name="split_err_start_min">Start page must be 1 or greater</string>
+    <string name="split_err_end_min">End page must be 1 or greater</string>
+    <string name="split_err_start_after_end">Start page (%1$d) cannot be greater than end page (%2$d)</string>
+    <string name="split_err_exceeds">Range exceeds document length (%1$s)</string>
+    <string name="split_extracts">Extracts pages %1$d to %2$d (%3$s)</string>
+    <plurals name="split_will_create">
+        <item quantity="one">Will create %d PDF file</item>
+        <item quantity="other">Will create %d PDF files</item>
+    </plurals>
+    <plurals name="split_done">
+        <item quantity="one">Split into %d PDF file!</item>
+        <item quantity="other">Split into %d PDF files!</item>
+    </plurals>
+    <plurals name="split_files_made">
+        <item quantity="one">%d split file made</item>
+        <item quantity="other">%d split files made</item>
+    </plurals>
+
+    <!-- feature/pdf/PdfToImagesScreen.kt -->
+    <string name="select_pdf_document">Select PDF Document</string>
+    <string name="p2i_output_format">Output Image Format</string>
+    <string name="p2i_resolution">Rendering Resolution</string>
+    <string name="p2i_dpi_150">150 DPI (Compact)</string>
+    <string name="p2i_dpi_300">300 DPI (High Res)</string>
+    <string name="p2i_dpi_150_desc">150 DPI: Fast extraction, reasonable file sizes (recommended)</string>
+    <string name="p2i_dpi_300_desc">300 DPI: Print-quality high-res extraction (larger file sizes)</string>
+    <string name="p2i_page_selection">Page Selection</string>
+    <string name="all_pages">All Pages</string>
+    <string name="custom_range">Custom Range</string>
+    <string name="p2i_ranges_label">Pages / Ranges (e.g. 1-3, 5)</string>
+    <string name="p2i_action_all">Extract All Pages to Images</string>
+    <string name="preparing_pdf">Preparing PDF...</string>
+    <string name="p2i_no_pages">No pages found in PDF</string>
+    <string name="p2i_failed">Failed to render PDF</string>
+    <string name="p2i_no_valid_pages">No valid pages to extract</string>
+    <string name="p2i_rendering_page">Rendering page %1$d (%2$d of %3$d)…</string>
+    <plurals name="p2i_will_extract">
+        <item quantity="one">Will extract %1$d page (%2$s)</item>
+        <item quantity="other">Will extract %1$d pages (%2$s)</item>
+    </plurals>
+    <plurals name="p2i_action_some">
+        <item quantity="one">Extract %d Page to Images</item>
+        <item quantity="other">Extract %d Pages to Images</item>
+    </plurals>
+    <plurals name="p2i_done">
+        <item quantity="one">Extracted %1$d page as %2$s (%3$d DPI)!</item>
+        <item quantity="other">Extracted %1$d pages as %2$s (%3$d DPI)!</item>
+    </plurals>
+    <plurals name="p2i_rendered">
+        <item quantity="one">%d page rendered</item>
+        <item quantity="other">%d pages rendered</item>
+    </plurals>
+    <plurals name="p2i_extracted">
+        <item quantity="one">Extracted %d page</item>
+        <item quantity="other">Extracted %d pages</item>
+    </plurals>
+
+    <!-- feature/image/PortalPhotoScreen.kt -->
+    <string name="portal_cant_open">Couldn\'t open this photo</string>
+    <string name="portal_select">Select Photo or Signature</string>
+    <string name="portal_made_for">Made for</string>
+    <string name="portal_custom">Custom</string>
+    <string name="portal_own_preset">Your own preset.</string>
+    <string name="portal_check_notice">Sizes change between notices: check the official notice.</string>
+    <string name="portal_delete_preset">Delete preset</string>
+    <string name="portal_err_name">Give the preset a name</string>
+    <string name="portal_err_taken">That name is taken by a built-in preset</string>
+    <string name="portal_custom_preset">Custom preset</string>
+    <string name="portal_name_label">Name (e.g. State PSC photo)</string>
+    <string name="portal_width">Width (px)</string>
+    <string name="portal_height">Height (px)</string>
+    <string name="portal_min_kb">Min KB</string>
+    <string name="portal_max_kb">Max KB</string>
+    <string name="portal_kb_hint">Leave a KB box empty for no limit.</string>
+    <string name="portal_save_preset">Save preset</string>
+    <string name="portal_frame_size">Frame size: %1$d%%</string>
+    <string name="portal_drag_hint">Drag the frame to move it, pinch to resize. The part inside becomes the %1$d × %2$d photo.</string>
+    <string name="portal_making">Making %1$s...</string>
+    <string name="portal_done_size">%1$d × %2$d px, %3$s (%4$s bytes)</string>
+    <string name="portal_done_limit">%1$s, limit %2$s.</string>
+    <string name="portal_padded">The photo alone was under %1$d KB even at best quality, so filler bytes were added. The picture is unchanged.</string>
+    <string name="portal_upscaled">The frame was smaller than %1$d × %2$d, so it was enlarged and may look soft.</string>
+    <string name="portal_failed">Couldn\'t make the photo</string>
+    <string name="portal_make">Make %1$s</string>
+    <string name="portal_crop_desc">Crop frame. Drag to move it, pinch to resize it.</string>
+    <string name="portal_kb_range">%1$d–%2$d KB</string>
+    <string name="portal_kb_under">under %1$d KB</string>
+    <string name="portal_kb_over">over %1$d KB</string>
+    <string name="portal_err_sides">Width and height must be %1$d–%2$d px</string>
+    <string name="portal_err_kb">Sizes must be 1–%1$d KB</string>
+    <string name="portal_err_min_max">The minimum must be below the maximum</string>
+    <string name="reset">Reset</string>
+
+    <!-- feature/image/ImageShrinkScreen.kt -->
+    <string name="original_word">original</string>
+    <string name="cannot_modify_format">Cannot modify original: format differs (%1$s → %2$s)</string>
+    <string name="shrink_select">Select Photo to Shrink</string>
+    <string name="shrink_animated_note">Note: Animated images are processed as a still frame.</string>
+    <string name="shrink_manual">Manual</string>
+    <string name="shrink_target_mode">Target size (KB)</string>
+    <string name="shrink_preset_compact">Compact (1000 px)</string>
+    <string name="shrink_preset_chat">WhatsApp / Chat</string>
+    <string name="shrink_preset_email">Email / Social</string>
+    <string name="shrink_preset_max">Max Quality</string>
+    <string name="shrink_quick_presets">Quick Presets</string>
+    <string name="shrink_portal_hint">Portal limit? Use Target size</string>
+    <string name="shrink_to_under">Shrink to under</string>
+    <string name="kb_value">%1$d KB</string>
+    <string name="shrink_custom_kb">Custom size (KB)</string>
+    <string name="shrink_kb_range">Enter a size from %1$d to %2$d KB</string>
+    <string name="shrink_target_explain">Keeps full resolution when it can and only reduces dimensions if quality alone can\'t reach the size. Saved as JPEG.</string>
+    <string name="quality_lossless_png">Compression Quality: Lossless (PNG)</string>
+    <string name="quality_lossless_webp" formatted="false">Compression Quality: 100% (Lossless WEBP)</string>
+    <string name="quality_percent">Compression Quality: %1$d%%</string>
+    <string name="shrink_max_dimension">Max Resolution Dimension: %1$dpx</string>
+    <string name="strip_exif_title">Strip EXIF / Location</string>
+    <string name="strip_exif_desc">Wipes GPS coords and device tags</string>
+    <string name="shrink_optimizing">Optimizing photo...</string>
+    <string name="shrink_unreachable">Could not reach %1$d KB: the smallest this photo gets is %2$s. Try a bigger target.</string>
+    <string name="shrink_already_under">Already under %1$d KB (%2$s): no shrinking needed.</string>
+    <string name="shrink_already_optimized">Image is already optimized (%1$s) — could not reduce size further.</string>
+    <string name="shrink_overwritten">Original photo overwritten in-place!</string>
+    <string name="original_read_only_processed">Processed! (Original is read-only — tap Save below to save copy)</string>
+    <string name="shrink_done_limit">Shrunk to %1$s (limit %2$d KB).</string>
+    <string name="shrink_done">Photo shrunk successfully!</string>
+    <string name="shrink_failed">Failed to shrink photo</string>
+    <string name="shrink_button">Shrink Photo</string>
+
+    <!-- feature/utilities/QrStudioScreen.kt -->
+    <string name="qr_tpl_text">Text / URL</string>
+    <string name="qr_tpl_wifi">Wi-Fi</string>
+    <string name="qr_tpl_upi">UPI Pay</string>
+    <string name="qr_tpl_contact">Contact</string>
+    <string name="qr_too_long">Text is too long for a QR code</string>
+    <string name="qr_failed">Failed to generate QR code: %1$s</string>
+    <string name="unknown_error">Unknown error</string>
+    <string name="qr_enter_text">Enter Text, URL, or data</string>
+    <string name="qr_ssid">Network Name (SSID)</string>
+    <string name="qr_wifi_password">Wi-Fi Password</string>
+    <string name="qr_wifi_open">Open (None)</string>
+    <string name="qr_upi_id">UPI ID / VPA (e.g. merchant@okhdfcbank)</string>
+    <string name="qr_upi_invalid">A UPI ID looks like name@bank (no spaces). No QR until it\'s valid.</string>
+    <string name="qr_payee">Payee Name (Required by UPI apps)</string>
+    <string name="qr_amount">Amount (₹, opt.)</string>
+    <string name="qr_amount_invalid">Digits only, like 500 or 150.50 (no commas). No QR until it\'s valid.</string>
+    <string name="qr_note">Note (opt.)</string>
+    <string name="qr_full_name">Full Name</string>
+    <string name="qr_phone">Phone Number</string>
+    <string name="qr_email">Email Address</string>
+    <string name="qr_generated_desc">Generated QR Code</string>
+    <string name="qr_generating">Generating QR code...</string>
+    <string name="qr_fill_fields">Fill in the fields above to generate a QR code</string>
+
+    <!-- feature/pdf/PdfShrinkScreen.kt -->
+    <string name="pdf_shrink_select">Select PDF to Compress</string>
+    <string name="image_quality">Image quality</string>
+    <string name="target_file_size">Target file size</string>
+    <string name="pdf_custom_kb">Custom limit (KB)</string>
+    <string name="pdf_enter_kb">Enter a size in KB (1000 KB = 1 MB)</string>
+    <string name="pdf_already_under">This PDF is already under %1$s. Nothing to shrink.</string>
+    <string name="pdf_target_explain">Shrinks the images inside step by step. If that isn\'t enough, pages are saved as pictures, which makes text unselectable.</string>
+    <string name="pdf_image_quality_percent">Image quality: %1$d%% (lower = smaller file)</string>
+    <string name="pdf_quality_explain">Photos and colour scans inside the PDF are re-saved at about 150 DPI. Text, black-and-white scans and transparent images stay as they are.</string>
+    <string name="pdf_shrinking_images">Shrinking images...</string>
+    <string name="pdf_no_saving">Couldn\'t get under %1$s. Nothing came out meaningfully smaller than the original (%2$s).</string>
+    <string name="pdf_overwritten_with">Original PDF overwritten in-place! %1$s</string>
+    <string name="pdf_read_only_with">%1$s Original is read-only — tap Save below to save a copy.</string>
+    <string name="pdf_original_kept_with">%1$s The original was left as it is; tap Save below to keep this copy.</string>
+    <string name="pdf_compress_failed">Failed to compress PDF</string>
+    <string name="pdf_compressing_streams">Compressing PDF streams...</string>
+    <string name="pdf_password_kept_paren">(Original password kept)</string>
+    <string name="pdf_already_optimized">PDF is already optimized (%1$s) — could not reduce size further.</string>
+    <string name="pdf_overwritten">Original PDF overwritten in-place!</string>
+    <string name="pdf_compressed">PDF compressed successfully!</string>
+    <string name="pdf_compress_to">Compress to under %1$s</string>
+
+    <!-- feature/pdf/PdfShrinkScreen.kt -->
+    <string name="pdf_target_under">Under %1$s: %2$s.</string>
+    <string name="pdf_target_missed">Couldn\'t get under %1$s. Smallest possible: %2$s.</string>
+    <string name="pdf_target_rasterized">Pages were saved as pictures, so text can\'t be selected or searched.</string>
+    <string name="pdf_target_no_password">The copy has no password.</string>
+    <string name="pdf_target_password_kept">Original password kept.</string>
+
+    <!-- feature/video/VideoShrinkScreen.kt -->
+    <string name="video_preset_discord">Discord / Social (Compact 720p)</string>
+    <string name="video_preset_whatsapp">WhatsApp / Messaging (480p)</string>
+    <string name="video_preset_light">Light Compress (1080p)</string>
+    <string name="video_preset_extreme">Extreme Shrink (360p)</string>
+    <string name="video_codec_h264">H.264 (plays everywhere)</string>
+    <string name="video_codec_hevc">HEVC / H.265 (smaller)</string>
+    <string name="video_codec_av1">AV1 (smallest, newer players only)</string>
+    <string name="cannot_modify_mp4">Cannot modify original: output is MP4 but original is %1$s</string>
+    <string name="video_shrink_select">Select Video to Compress</string>
+    <string name="quality_preset">Quality preset</string>
+    <string name="target_file_size_mb">Target file size (MB)</string>
+    <string name="video_custom_mb">Custom size (MB)</string>
+    <string name="video_enter_mb">Enter a size from %1$d to %2$d MB</string>
+    <string name="video_already_under">This video is already under %1$d MB. Nothing to shrink.</string>
+    <string name="video_target_explain">Picks the bitrate from the clip\'s length and lowers the resolution only when it has to. Audio is kept as it is.</string>
+    <string name="video_preset_title">Target Size / Resolution Preset</string>
+    <string name="output_codec">Output Codec</string>
+    <string name="preparing_video">Preparing video...</string>
+    <string name="video_codec_fallback">Saved as H.264 because this phone\'s %1$s encoder failed.</string>
+    <string name="video_already_optimized">Video is already optimized (%1$s) — could not reduce size further.</string>
+    <string name="video_overwritten">Original video overwritten in-place!</string>
+    <string name="video_now_under">Now %1$s, under %2$s.</string>
+    <string name="video_compressed">Video compressed successfully!</string>
+    <string name="video_compress_failed">Failed to compress video</string>
+
+    <!-- feature/video/VideoTrimMuteScreen.kt -->
+    <string name="trim_enter_start">Please enter a valid start time</string>
+    <string name="trim_start_negative">Start time cannot be negative</string>
+    <string name="trim_start_exceeds">Start time exceeds video duration (%1$ss)</string>
+    <string name="trim_enter_duration">Please enter a valid duration</string>
+    <string name="trim_duration_positive">Duration must be greater than 0s</string>
+    <string name="trim_end_exceeds">Trim end (%1$ss) exceeds video duration (%2$ss)</string>
+    <string name="trim_file_details">Duration: %1$ss • %2$s</string>
+    <string name="trim_select">Select Video to Trim or Mute</string>
+    <string name="trim_mute_only">Mute Audio Only</string>
+    <string name="trim_mute_desc">Strip audio track without trimming or re-encoding.</string>
+    <string name="trim_range_title">Trim Range (Seconds)</string>
+    <string name="trim_total">Total: %1$ss</string>
+    <string name="trim_start_label">Start Time (s)</string>
+    <string name="trim_duration_label">Duration (s)</string>
+    <string name="processing">Processing...</string>
+    <string name="trim_muted_done">Audio track removed successfully!</string>
+    <string name="trim_done">Video trimmed successfully!</string>
+    <string name="operation_failed">Operation failed</string>
+    <string name="trim_mute_button">Mute Video</string>
+    <string name="trim_button">Trim Video Losslessly</string>
+    <string name="chain_make_gif">Make GIF</string>
+
+    <!-- feature/video/VideoConvertScreen.kt -->
+    <string name="convert_select">Select Video to Convert</string>
+    <string name="convert_accepts">Accepts MKV, WEBM, MOV, 3GP and other videos your phone can play. Output is an MP4 (%1$s + AAC).</string>
+    <string name="convert_accepts_everywhere">Accepts MKV, WEBM, MOV, 3GP and other videos your phone can play. Output is an MP4 (%1$s + AAC) that plays everywhere.</string>
+    <string name="converting_mp4">Converting to MP4...</string>
+    <string name="converted_mp4">Converted to MP4!</string>
+    <string name="convert_failed">Failed to transcode</string>
+    <string name="convert_button">Convert to MP4</string>
+
+    <!-- feature/video/AudioExtractScreen.kt -->
+    <string name="audio_job_running">Audio extraction is currently running on another file. Switch to this new file or dismiss it.</string>
+    <string name="audio_select">Select Video or Audio to Convert</string>
+    <string name="audio_output_format">Output Audio Format</string>
+    <string name="audio_m4a_desc">Small file. AAC audio stream is copied losslessly without re-encoding when possible.</string>
+    <string name="audio_wav_desc">Uncompressed PCM WAV. Studio quality, opens in any audio editor.</string>
+    <string name="extracting_audio">Extracting audio track...</string>
+    <string name="audio_extracted">Audio extracted as %1$s!</string>
+    <string name="audio_failed">Failed to extract audio</string>
+    <string name="audio_extract_button">Extract %1$s</string>
+    <string name="chain_calc_hash">Calculate Hash</string>
+
+    <!-- feature/video/TrimPreview.kt -->
+    <string name="trim_pause_preview">Pause preview</string>
+    <string name="trim_play_selection">Play selection</string>
+    <string name="trim_range_summary">%1$s – %2$s · %3$s s</string>
+    <string name="trim_range_desc">Trim range</string>
+
+    <!-- feature/video/VideoToGifScreen.kt -->
+    <string name="gif_select">Select Video to Create GIF</string>
+    <string name="gif_frame_rate">Frame Rate: %1$d FPS</string>
+    <string name="gif_width">Output Width: %1$dpx</string>
+    <string name="gif_start">Start Offset: %1$ss (of %2$ss)</string>
+    <string name="gif_duration">GIF Duration: %1$ss</string>
+    <string name="gif_estimate">Estimated output: %1$d frames (~%2$s)</string>
+    <string name="gif_reading">Reading video frames...</string>
+    <string name="gif_created">Animated GIF created!</string>
+    <string name="gif_failed">Failed to generate GIF</string>
+    <string name="gif_button">Generate Smooth GIF</string>
+
+    <!-- feature/video/VideoCaptionScreen.kt -->
+    <string name="caption_select_video">Select Video File</string>
+    <string name="caption_select_subs">Select Subtitles (.srt or .vtt)</string>
+    <string name="caption_text_size">Subtitle Text Size: %1$d</string>
+    <string name="caption_explain">Subtitles are scaled to video height and drawn near the bottom on a dark box. The video is re-encoded.</string>
+    <string name="caption_burning">Burning subtitles into video...</string>
+    <string name="caption_done">Subtitles burned into video!</string>
+    <string name="caption_failed">Failed to burn subtitles</string>
+    <string name="caption_button">Burn Subtitles &amp; Export</string>
+
+    <!-- shared -->
+    <string name="protect_select">Select PDF to Protect</string>
+    <string name="protect_has_password">This PDF already has a password. The new one replaces it.</string>
+    <string name="protect_new_password">New password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="show_password">Show password</string>
+    <string name="protect_min_chars">Use at least 4 characters</string>
+    <string name="protect_type_again">Type it again</string>
+    <string name="protect_mismatch">The passwords don\'t match</string>
+    <string name="protect_allow_print">Allow printing</string>
+    <string name="protect_allow_copy">Allow copying text</string>
+    <string name="protect_perm_note">Most PDF readers respect these, but they don\'t stop everything. The password itself is what keeps the file private.</string>
+    <string name="protect_write_down">Write the password down. Nobody, including Apparat, can open the PDF without it. Your original file is not changed.</string>
+    <string name="protect_encrypting">Encrypting PDF...</string>
+    <string name="protect_done">PDF protected with a password (AES-256).</string>
+    <string name="protect_failed">Failed to protect PDF</string>
+
+    <!-- feature/pdf/PdfUnlockScreen.kt -->
+    <string name="unlock_select">Select Password-Protected PDF</string>
+    <string name="unlock_checking">Checking PDF encryption status...</string>
+    <string name="unlock_no_password">This PDF has no password. It is already unlocked and does not need decryption.</string>
+    <string name="unlock_restricted">This PDF opens without a password, but contains restrictions. Tap Unlock below to export an unrestricted copy.</string>
+    <string name="unlock_removing_restrictions">Removing restrictions...</string>
+    <string name="unlock_restrictions_done">Restrictions successfully removed!</string>
+    <string name="unlock_failed">Failed to unlock PDF</string>
+    <string name="unlock_button">Unlock &amp; Export PDF</string>
+    <string name="unlock_enter_password">Enter PDF Password</string>
+    <string name="unlock_explain">Enter the current password once to decrypt the PDF and export an unlocked copy.</string>
+    <string name="unlock_need_password">Please enter the password</string>
+    <string name="unlock_decrypting">Decrypting and removing security...</string>
+    <string name="unlock_done">Password successfully removed!</string>
+
+    <!-- feature/utilities/HashVerifierScreen.kt -->
+    <string name="hash_calculating_pct">Calculating checksums... %1$d%%</string>
+    <string name="hash_calculating">Calculating checksums...</string>
+    <string name="hash_failed">Failed to calculate checksums</string>
+    <string name="hash_verify_file">Verify File</string>
+    <string name="hash_text">Hash Text</string>
+    <string name="hash_select">Select Any File to Calculate Hash</string>
+    <string name="hash_calc_button">Calculate Checksums</string>
+    <string name="hash_enter_text">Enter or paste text to hash</string>
+    <string name="clipboard_empty">Clipboard is empty</string>
+    <string name="paste">Paste</string>
+    <string name="hash_text_stats">%1$d characters • %2$d UTF-8 bytes</string>
+    <string name="hash_checksum_title">%1$s Checksum</string>
+    <string name="hash_copied">Copied %1$s</string>
+    <string name="hash_paste_expected">Paste Expected Hash to Verify</string>
+    <string name="paste_from_clipboard">Paste from clipboard</string>
+    <string name="hash_match">✓ Checksum Match (%1$s): File integrity confirmed!</string>
+    <string name="hash_mismatch">✗ Checksum Mismatch: File altered or invalid hash!</string>
+    <string name="copy">Copy</string>
+
+    <!-- feature/utilities/JsonToolScreen.kt -->
+    <string name="json_enter">Enter Raw JSON</string>
+    <string name="json_invalid">Invalid JSON syntax</string>
+    <string name="json_prettify">Prettify</string>
+    <string name="json_minify">Minify</string>
+    <string name="json_formatted">Formatted JSON</string>
+    <string name="json_copied">Copied JSON to clipboard</string>
+
+    <!-- feature/utilities/Base64StudioScreen.kt -->
+    <string name="base64_decode_error">Decoding error: %1$s</string>
+    <string name="base64_encode_mode">Encode to Base64</string>
+    <string name="base64_decode_mode">Decode from Base64</string>
+    <string name="base64_url_safe">URL-Safe (- and _)</string>
+    <string name="base64_url_safe_desc">URL-safe format (- and _ instead of + and /)</string>
+    <string name="base64_standard_desc">Standard Base64 format (+ and /)</string>
+    <string name="base64_input_text">Input Text</string>
+    <string name="base64_input_base64">Input Base64</string>
+    <string name="pasted">Pasted from clipboard</string>
+    <string name="base64_hint_encode">Enter text to encode...</string>
+    <string name="base64_hint_decode">Paste Base64 string to decode...</string>
+    <string name="base64_invalid_input">Invalid Base64 input</string>
+    <string name="base64_invalid">Invalid Base64 string</string>
+    <string name="base64_encode">Encode</string>
+    <string name="base64_decode">Decode</string>
+    <string name="base64_file_info">%1$s • Format %2$s</string>
+    <string name="result">Result</string>
+    <string name="copied">Copied to clipboard</string>
+
+    <!-- shared -->
+    <string name="exif_select">Select Photo to Inspect &amp; Strip</string>
+    <string name="selected_photo_preview">Selected photo preview</string>
+    <string name="exif_detected">Detected Metadata in Image</string>
+    <string name="exif_camera">Camera</string>
+    <string name="exif_timestamp">Timestamp</string>
+    <string name="exif_aperture">Aperture / Exposure</string>
+    <string name="exif_gps_coords">GPS Coordinates</string>
+    <string name="exif_no_location">No location found</string>
+    <string name="exif_none_found">No EXIF Metadata Found</string>
+    <string name="exif_none_explain">This photo is already free of camera details, timestamps, and GPS coordinates. Stripping will produce a clean copy without private tags.</string>
+    <string name="exif_stripping">Stripping all metadata...</string>
+    <string name="exif_done_overwrite">Original photo stripped of EXIF in-place!</string>
+    <string name="exif_done_read_only">Metadata stripped! (Original is read-only — tap Save below to save copy)</string>
+    <string name="exif_done">All EXIF &amp; Location tags removed!</string>
+    <string name="exif_failed">Failed to strip EXIF</string>
+    <string name="exif_button">Strip EXIF &amp; Clean Photo</string>
+    <string name="reduced_resolution_note">Saved at about 24 MP because the phone ran low on memory.</string>
+
+    <!-- feature/image/ImageConvertScreen.kt -->
+    <string name="imgconv_photo_select">Select Photo to Convert</string>
+    <string name="imgconv_animated_note">Note: Animated images are processed as a still frame.</string>
+    <string name="imgconv_target_format">Target Format</string>
+    <string name="imgconv_quality_lossless" formatted="false">Quality: 100% (Lossless WEBP)</string>
+    <string name="imgconv_quality">Quality: %1$d%%</string>
+    <string name="imgconv_converting">Converting photo format...</string>
+    <string name="imgconv_done_overwrite">Original overwritten with new format!</string>
+    <string name="imgconv_done_read_only">Converted! (Original is read-only — tap Save below to save copy)</string>
+    <string name="imgconv_done">Converted to %1$s!</string>
+    <string name="imgconv_failed">Failed to convert</string>
+    <string name="imgconv_button">Convert to %1$s</string>
+
+    <!-- feature/image/ImageBatchShrinkScreen.kt -->
+    <string name="batch_max_toast">Up to %1$d photos at a time</string>
+    <string name="batch_select">Select Photos to Shrink</string>
+    <string name="add_more_photos">Add More Photos</string>
+    <string name="batch_pick_hint">Pick up to %1$d photos; each one is shrunk to the same limit</string>
+    <string name="selected_tap_add_more">%1$d selected • tap to add more</string>
+    <string name="clear_all">Clear all</string>
+    <string name="batch_target">Shrink each photo to under</string>
+    <string name="batch_size_range">Enter a size from %1$d to %2$d KB</string>
+    <string name="batch_keeps_resolution">Keeps full resolution when it can and only reduces dimensions if quality alone can\'t reach the size. Saved as JPEG.</string>
+    <string name="batch_progress">Shrinking %1$d of %2$d…</string>
+    <string name="batch_unreadable">Couldn\'t read this photo</string>
+    <string name="batch_shrink_n">Shrink %1$d Photos</string>
+    <string name="remove_item">Remove %1$s</string>
+    <string name="batch_still_size">Still %1$s: can\'t get smaller</string>
+
+    <!-- feature/pdf/PdfMergeScreen.kt -->
+    <string name="skipped_file">Skipped %1$s</string>
+    <string name="merge_select">Select PDFs to Merge</string>
+    <string name="add_more_pdfs">Add More PDFs</string>
+    <string name="merge_pick_hint">Pick two or more PDFs</string>
+    <string name="merge_tap_add">Tap to add to the list below</string>
+    <string name="merge_order">Merge order: top to bottom  •  %1$s</string>
+    <string name="merge_need_more">Add at least one more PDF to merge.</string>
+    <string name="merge_progress">Merging %1$d PDFs...</string>
+    <string name="merge_done">Merged %1$d PDFs into one (%2$s)!</string>
+    <string name="merge_failed">Failed to merge PDFs</string>
+    <string name="merge_n">Merge %1$d PDFs</string>
+    <string name="unlocked_with_password">Unlocked with a password</string>
+    <string name="move_item_up">Move %1$s up</string>
+    <string name="move_item_down">Move %1$s down</string>
+    <plurals name="merge_unreadable">
+        <item quantity="one">%d file isn\'t a readable PDF and was skipped</item>
+        <item quantity="other">%d files aren\'t readable PDFs and were skipped</item>
+    </plurals>
+
+    <!-- feature/image/DocumentScanScreen.kt -->
+    <string name="incoming_shared_photo">Incoming shared photo: %1$s</string>
+    <string name="scan_job_running">Enhancement is currently running on another photo. Switch to this new file or dismiss it.</string>
+    <string name="scan_select">Select Photo of Document or Receipt</string>
+    <string name="scan_preview">Document Preview</string>
+    <string name="scan_contrast">Contrast Boost: %1$sx</string>
+    <string name="scan_mono">Monochrome / B&amp;W Mode</string>
+    <string name="scan_progress">Enhancing scan contrast...</string>
+    <string name="scan_done">Document enhanced into clean scan!</string>
+    <string name="scan_failed">Failed to enhance document</string>
+    <string name="scan_button">Enhance Document Scan</string>
+
+    <!-- feature/image/PaletteExtractorScreen.kt -->
+    <string name="incoming_shared_image">Incoming shared image: %1$s</string>
+    <string name="palette_job_running">Extraction is currently running on another photo. Switch to this new image or dismiss it.</string>
+    <string name="switch_to_new_image">Switch to New Image</string>
+    <string name="palette_select">Select Photo to Extract Color Palette</string>
+    <string name="palette_extracted">Extracted Dominant Colors</string>
+    <string name="palette_copied_all">Copied all palette colors</string>
+    <string name="copy_all">Copy All</string>
+    <string name="copied_value">Copied %1$s</string>
+    <string name="copy_value">Copy %1$s</string>
+
+    <!-- feature/pdf/ImagesToPdfScreen.kt -->
+    <string name="i2p_select">Select Photos to Combine</string>
+    <string name="i2p_tap_hint">Tap to select one or multiple images</string>
+    <string name="page_order_top_bottom">Page order: top to bottom</string>
+    <string name="i2p_progress">Combining photos into PDF...</string>
+    <string name="i2p_done">PDF generated with %1$s!</string>
+    <string name="i2p_failed">Failed to generate PDF</string>
+    <string name="i2p_button">Generate PDF</string>
+
+    <!-- shared -->
+    <string name="pw_named_prompt">\"%1$s\" is password-protected. Enter its password to continue.</string>
+    <string name="pw_wrong">Wrong password. Try again.</string>
+    <string name="password">Password</string>
+    <string name="pw_prompt">This PDF is password-protected. Enter its password to continue.</string>
+    <string name="pw_needed">Password needed</string>
+    <string name="pw_dismissed">This PDF is password-protected. Pick it again and enter the password to continue.</string>
+
+    <!-- core/jobs/ToolJobService.kt -->
+    <string name="notif_working_n">Working on %1$d tasks</string>
+    <string name="notif_working_one">%1$s: working…</string>
+    <string name="notif_working">Working…</string>
+    <string name="notif_channel_running">Running tasks</string>
+    <string name="notif_channel_done">Finished tasks</string>
+    <string name="notif_failed_text">Failed: %1$s</string>
+    <string name="notif_success_text">%1$s Tap to save or share.</string>
+    <string name="notif_finished_text">Finished. Tap to see the result.</string>
+    <string name="notif_title_failed">%1$s failed</string>
+    <string name="notif_title_done">%1$s finished</string>
+
+    <!-- shared -->
+    <string name="video_wait">Waiting for the other video job to finish...</string>
+
+    <!-- core/util/FileUtils.kt -->
+    <string name="output_missing">Output file does not exist</string>
+    <string name="share_output">Share output</string>
+    <string name="share_n_files">Share %1$d files</string>
+    <string name="open_with">Open with</string>
+    <string name="no_app_to_open">No app found to open this file</string>
+    <string name="file_open_denied">Permission denied opening file</string>
+    <string name="file_open_failed">Could not open file: %1$s</string>
+
+    <!-- engine/video/VideoEngine.kt -->
+    <string name="vid_compressing_start">Compressing video...</string>
+    <string name="vid_compressing_pct">Compressing video (%1$s)... %2$d%%</string>
+    <string name="vid_label_pct">%1$s (%2$s)... %3$d%%</string>
+    <string name="vid_under_target">Compressing to under %1$s</string>
+    <string name="vid_over_retry">Slightly over, compressing again</string>
+    <string name="vid_converting">Converting to MP4...</string>
+    <string name="vid_converting_pct">Converting to MP4 (%1$s)... %2$d%%</string>
+    <string name="vid_encoder_retry">%1$s encoder failed, retrying as H.264...</string>
+    <string name="vid_burning">Burning subtitles...</string>
+    <string name="vid_burning_pct">Burning subtitles... %1$d%%</string>
+    <string name="vid_extracting">Extracting audio...</string>
+    <string name="vid_extracting_pct">Extracting audio... %1$d%%</string>
+    <string name="vid_decoding_pct">Decoding audio... %1$d%%</string>
+    <string name="vid_removing_pct">Removing audio... %1$d%%</string>
+    <string name="vid_trimming_pct">Trimming... %1$d%%</string>
+    <string name="vid_gif_frame">Encoding GIF frame %1$d of %2$d...</string>
+
+    <!-- engine/pdf/PdfEngine.kt -->
+    <string name="pdf_target_recompress">Shrinking images to %1$d dpi (try %2$d of %3$d)…</string>
+    <string name="pdf_target_raster">Saving pages as pictures at %1$d dpi: page %2$d of %3$d…</string>
 </resources>

@@ -1,7 +1,10 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.graphics.Bitmap
 import android.graphics.Paint
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -38,9 +41,9 @@ import com.omniforge.apparat.engine.pdf.crop
 import com.omniforge.apparat.engine.pdf.inkBounds
 
 /** Ink colours people sign Indian paperwork in. */
-private enum class Ink(val label: String, val color: Color) {
-    BLACK("Black", Color(0xFF111111)),
-    BLUE("Blue", Color(0xFF1A3A9C))
+private enum class Ink(@StringRes val label: Int, val color: Color) {
+    BLACK(R.string.sign_ink_black, Color(0xFF111111)),
+    BLUE(R.string.sign_ink_blue, Color(0xFF1A3A9C))
 }
 
 /** The saved signature is drawn about this wide, so it stays sharp on a printed page. */
@@ -60,6 +63,7 @@ fun SignaturePadDialog(
     var ink by remember { mutableStateOf(Ink.BLUE) }
     var padSize by remember { mutableStateOf(IntSize.Zero) }
     val strokePx = with(LocalDensity.current) { 3.dp.toPx() }
+    val padDescription = stringResource(R.string.sign_pad_desc)
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -78,7 +82,7 @@ fun SignaturePadDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Draw your signature",
+                    text = stringResource(R.string.sign_draw_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -87,7 +91,7 @@ fun SignaturePadDialog(
                         .fillMaxWidth()
                         .height(220.dp)
                         .background(Color.White, RoundedCornerShape(8.dp))
-                        .semantics { contentDescription = "Signature pad. Sign with your finger." }
+                        .semantics { contentDescription = padDescription }
                 ) {
                     // The line to sign on, a third of the way up, as on a form.
                     Canvas(modifier = Modifier.fillMaxSize()) {
@@ -101,7 +105,7 @@ fun SignaturePadDialog(
                     }
                     if (strokes.isEmpty() && current == null) {
                         Text(
-                            text = "Sign here",
+                            text = stringResource(R.string.sign_here),
                             color = Color(0xFF9E9E9E),
                             fontSize = 14.sp,
                             modifier = Modifier
@@ -144,14 +148,14 @@ fun SignaturePadDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Ink",
+                        text = stringResource(R.string.sign_ink),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                     Ink.entries.forEach { option ->
                         FilterChip(
                             selected = ink == option,
                             onClick = { ink = option },
-                            label = { Text(option.label, fontSize = 12.sp) },
+                            label = { Text(stringResource(option.label), fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = AccentPdf,
                                 selectedLabelColor = onPrimaryForAccent(AccentPdf)
@@ -162,7 +166,7 @@ fun SignaturePadDialog(
                     TextButton(
                         onClick = { strokes.clear() },
                         enabled = strokes.isNotEmpty()
-                    ) { Text("Clear") }
+                    ) { Text(stringResource(R.string.clear)) }
                 }
 
                 Row(
@@ -172,14 +176,14 @@ fun SignaturePadDialog(
                     OutlinedButton(
                         onClick = onDismiss,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                    ) { Text("Cancel") }
+                    ) { Text(stringResource(R.string.cancel)) }
                     Button(
                         onClick = {
                             renderSignature(strokes, padSize, ink.color, strokePx)?.let(onDone)
                         },
                         enabled = strokes.isNotEmpty(),
                         colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
-                    ) { Text("Use signature", color = LocalContentColor.current) }
+                    ) { Text(stringResource(R.string.sign_use), color = LocalContentColor.current) }
                 }
             }
         }

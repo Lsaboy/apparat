@@ -1,5 +1,6 @@
 package com.omniforge.apparat
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -15,6 +16,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.omniforge.apparat.core.jobs.RecentResults
 import com.omniforge.apparat.core.jobs.ToolJobs
+import com.omniforge.apparat.core.settings.AppLanguage
 import com.omniforge.apparat.core.settings.AppSettings
 import com.omniforge.apparat.core.theme.ApparatTheme
 import com.omniforge.apparat.feature.home.HomeScreen
@@ -57,6 +59,10 @@ class MainActivity : ComponentActivity() {
             "image_shrink", "image_batch_shrink", "portal_photo", "document_scan", "palette_extractor", "image_convert", "exif_strip",
             "qr_studio", "hash_verifier", "json_tool", "base64_studio"
         )
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
     }
 
     data class SharedPayload(

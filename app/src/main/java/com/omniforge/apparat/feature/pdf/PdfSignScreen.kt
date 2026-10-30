@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -102,7 +105,7 @@ fun PdfSignScreen(
     var signatureVersion by retained(JOB_KEY, "signatureVersion") { mutableStateOf(0) }
 
     var processState by retained(JOB_KEY, "processState") {
-        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, "Opening PDF...") else ProcessState.Idle)
+        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, context.getString(R.string.opening_pdf)) else ProcessState.Idle)
     }
 
     var signature by remember { mutableStateOf<ImageBitmap?>(null) }
@@ -122,7 +125,7 @@ fun PdfSignScreen(
         currentPassword = null
         pageCount = null
         pageIndex = 0
-        processState = ProcessState.Processing(0f, "Opening PDF...")
+        processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
     }
 
     LaunchedEffect(initialUri) {
@@ -155,13 +158,13 @@ fun PdfSignScreen(
                     bitmap.getPixels(argb, 0, w, 0, 0, w, h)
                     bitmap.recycle()
                     val cleaned = cleanSignaturePhoto(argb, w, h)
-                        ?: return@withContext "Couldn't find a signature in that photo. Sign in dark ink on plain white paper."
+                        ?: return@withContext context.getString(R.string.sign_no_signature_in_photo)
                     store.save(cleaned)
                     null
                 } catch (e: IllegalArgumentException) {
-                    e.localizedMessage ?: "Couldn't open that photo"
+                    e.localizedMessage ?: context.getString(R.string.cant_open_photo)
                 } catch (e: Exception) {
-                    "Couldn't open that photo"
+                    context.getString(R.string.cant_open_photo)
                 }
             }
             signatureBusy = false
@@ -205,8 +208,8 @@ fun PdfSignScreen(
     val fileReady = selectedUri != null && currentPassword != null
 
     ToolScaffold(
-        title = "Sign PDF",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_sign),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -230,12 +233,12 @@ fun PdfSignScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -248,7 +251,7 @@ fun PdfSignScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -256,7 +259,7 @@ fun PdfSignScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -284,8 +287,8 @@ fun PdfSignScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -294,7 +297,7 @@ fun PdfSignScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF",
+                placeholderText = stringResource(R.string.select_pdf),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -321,17 +324,17 @@ fun PdfSignScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        SectionLabel("Where it goes")
+                        SectionLabel(stringResource(R.string.sign_where))
                         if (count > 1) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 IconButton(
                                     onClick = { pageIndex = (safeIndex - 1).coerceAtLeast(0) },
                                     enabled = safeIndex > 0
                                 ) {
-                                    Icon(Icons.Default.ChevronLeft, contentDescription = "Previous page")
+                                    Icon(Icons.Default.ChevronLeft, contentDescription = stringResource(R.string.previous_page))
                                 }
                                 Text(
-                                    text = "Page ${safeIndex + 1} of $count",
+                                    text = stringResource(R.string.page_x_of_y, safeIndex + 1, count),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     modifier = Modifier.weight(1f),
@@ -341,7 +344,7 @@ fun PdfSignScreen(
                                     onClick = { pageIndex = (safeIndex + 1).coerceAtMost(count - 1) },
                                     enabled = safeIndex < count - 1
                                 ) {
-                                    Icon(Icons.Default.ChevronRight, contentDescription = "Next page")
+                                    Icon(Icons.Default.ChevronRight, contentDescription = stringResource(R.string.next_page))
                                 }
                             }
                         }
@@ -361,7 +364,7 @@ fun PdfSignScreen(
                                 }
                             )
                             pageFailed -> Text(
-                                text = "Couldn't show this page, but it can still be signed.",
+                                text = stringResource(R.string.sign_preview_failed),
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                             else -> Box(
@@ -375,12 +378,12 @@ fun PdfSignScreen(
                         }
 
                         Text(
-                            text = "Tap or drag the signature to move it · pinch or use the slider to resize",
+                            text = stringResource(R.string.sign_move_hint),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Size",
+                                text = stringResource(R.string.size),
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.width(48.dp)
                             )
@@ -390,7 +393,7 @@ fun PdfSignScreen(
                                 valueRange = SIGN_MIN_WIDTH..SIGN_MAX_WIDTH,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .semantics { contentDescription = "Signature size" },
+                                    .semantics { contentDescription = context.getString(R.string.sign_size_desc) },
                                 colors = SliderDefaults.colors(
                                     activeTickColor = Color.Transparent,
                                     inactiveTickColor = Color.Transparent,
@@ -401,17 +404,19 @@ fun PdfSignScreen(
                         }
 
                         if (count > 1) {
-                            SectionLabel("Sign")
+                            val everyPageLabel = stringResource(R.string.every_page)
+                            val thisPageLabel = stringResource(R.string.this_page)
+                            SectionLabel(stringResource(R.string.sign_section))
                             BraunSegmentedControl(
                                 options = listOf(false, true),
                                 selectedOption = everyPage,
                                 onOptionSelected = { everyPage = it },
-                                labelForOption = { if (it) "Every page" else "This page" }
+                                labelForOption = { if (it) everyPageLabel else thisPageLabel }
                             )
                         }
 
                         SwitchRow(
-                            title = "Add today's date under it",
+                            title = stringResource(R.string.sign_add_date),
                             subtitle = signDateLabel(),
                             checked = addDate,
                             onCheckedChange = { addDate = it }
@@ -427,9 +432,9 @@ fun PdfSignScreen(
                 Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf, modifier = Modifier.size(18.dp))
                 Text(
                     text = if (!currentPassword.isNullOrEmpty()) {
-                        "The new copy won't have a password. Use Protect PDF afterwards to add one back."
+                        stringResource(R.string.no_password_after)
                     } else {
-                        "Your original file is not changed. This adds a picture of your signature, not a digital signature."
+                        stringResource(R.string.sign_original_unchanged)
                     },
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
@@ -445,17 +450,17 @@ fun PdfSignScreen(
                     val all = everyPage && count > 1
                     val placement = SignPlacement(safeIndex, centerX, centerY, widthFraction, all)
                     val date = if (addDate) signDateLabel() else null
-                    ToolJobs.launch(context, JOB_KEY, "Sign PDF") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Signing...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_sign)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.signing))
                         PdfEngine.signPdf(appContext, uri, SignatureStore(appContext).file, placement, date, password).fold(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = if (all) "Signed all $count pages." else "Signed page ${placement.pageIndex + 1}."
+                                    message = if (all) appContext.getString(R.string.signed_all_pages, count) else appContext.getString(R.string.signed_page, placement.pageIndex + 1)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to sign the PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.sign_failed))
                             }
                         )
                     }
@@ -470,7 +475,7 @@ fun PdfSignScreen(
                 Icon(imageVector = Icons.Default.Draw, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Sign PDF",
+                    text = stringResource(R.string.tool_pdf_sign),
                     color = LocalContentColor.current,
                     fontWeight = FontWeight.Bold
                 )
@@ -508,7 +513,7 @@ fun PdfSignScreen(
                     if (saved) {
                         signatureVersion++
                     } else {
-                        Toast.makeText(context, "Couldn't save the signature", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, context.getString(R.string.sign_save_failed), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -518,8 +523,8 @@ fun PdfSignScreen(
     if (confirmRemove) {
         AlertDialog(
             onDismissRequest = { confirmRemove = false },
-            title = { Text("Remove your signature?") },
-            text = { Text("It's deleted from this phone. PDFs you already signed keep it.") },
+            title = { Text(stringResource(R.string.sign_remove_title)) },
+            text = { Text(stringResource(R.string.sign_remove_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmRemove = false
@@ -527,11 +532,11 @@ fun PdfSignScreen(
                         withContext(Dispatchers.IO) { store.delete() }
                         signatureVersion++
                     }
-                }) { Text("Remove", color = ErrorRed) }
+                }) { Text(stringResource(R.string.remove), color = ErrorRed) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmRemove = false }) {
-                    Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         )
@@ -556,7 +561,7 @@ private fun SignatureCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            SectionLabel("Your signature")
+            SectionLabel(stringResource(R.string.sign_yours))
             if (signature != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // White like paper, so blue or black ink reads the same in the dark theme.
@@ -571,22 +576,22 @@ private fun SignatureCard(
                     ) {
                         Image(
                             bitmap = signature,
-                            contentDescription = "Your saved signature",
+                            contentDescription = stringResource(R.string.sign_saved_desc),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
                     IconButton(onClick = onRemove, enabled = !busy) {
-                        Icon(Icons.Default.Delete, contentDescription = "Remove signature")
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.sign_remove))
                     }
                 }
                 Text(
-                    text = "Saved on this phone for next time.",
+                    text = stringResource(R.string.sign_saved_note),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             } else {
                 Text(
-                    text = "Draw it with your finger, or take a photo of it signed in dark ink on plain white paper.",
+                    text = stringResource(R.string.sign_how),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
@@ -602,7 +607,7 @@ private fun SignatureCard(
                 ) {
                     Icon(Icons.Default.Draw, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (signature != null) "Draw again" else "Draw", fontSize = 13.sp)
+                    Text(stringResource(if (signature != null) R.string.sign_draw_again else R.string.sign_draw), fontSize = 13.sp)
                 }
                 OutlinedButton(
                     onClick = onPhoto,
@@ -612,7 +617,7 @@ private fun SignatureCard(
                 ) {
                     Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Use a photo", fontSize = 13.sp)
+                    Text(stringResource(R.string.sign_use_photo), fontSize = 13.sp)
                 }
             }
         }
@@ -636,6 +641,7 @@ private fun PagePlacement(
 ) {
     val density = LocalDensity.current
     val pageAspect = page.widthPt / page.heightPt
+    val previewDesc = stringResource(R.string.sign_preview_desc)
     val sigAspect = signature.width.toFloat() / signature.height
     // Read inside the gesture handlers, which outlive a single composition.
     val latest by rememberUpdatedState(Triple(centerX, centerY, widthFraction))
@@ -688,7 +694,7 @@ private fun PagePlacement(
                         } while (event.changes.any { it.pressed })
                     }
                 }
-                .semantics { contentDescription = "Page preview. Tap to place the signature, or drag it to move it." }
+                .semantics { contentDescription = previewDesc }
         ) {
             Image(
                 bitmap = page.bitmap.asImageBitmap(),

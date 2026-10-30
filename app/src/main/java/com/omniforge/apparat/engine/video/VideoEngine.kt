@@ -1,5 +1,6 @@
 package com.omniforge.apparat.engine.video
 
+import com.omniforge.apparat.R
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.AudioFormat
@@ -105,14 +106,14 @@ object VideoEngine {
         val item = EditedMediaItem.Builder(MediaItem.fromUri(inputUri))
             .setEffects(Effects(emptyList(), effects))
             .build()
-        onProgress(0f, "Compressing video (${preset.label})...")
-        val used = encodeWithFallback(codec, onProgress) { attempt ->
+        onProgress(0f, context.getString(R.string.vid_compressing_start))
+        val used = encodeWithFallback(context, codec, onProgress) { attempt ->
             runTransformer(
                 context, item, output,
                 videoMimeType = attempt.mimeType,
                 videoBitrate = VideoCodecChoice.scaledBitrate(bitrate, attempt)
             ) { p ->
-                onProgress(p, "Compressing video (${attempt.shortName})... ${(p * 100).toInt()}%")
+                onProgress(p, context.getString(R.string.vid_compressing_pct, attempt.shortName, (p * 100).toInt()))
             }
         }
         onCodecUsed(used)
@@ -156,19 +157,20 @@ object VideoEngine {
         val target = FileUtils.formatFileSize(targetBytes)
 
         suspend fun encode(bitrate: Int, label: String): VideoCodecChoice =
-            encodeWithFallback(codec, onProgress) { attempt ->
+            encodeWithFallback(context, codec, onProgress) { attempt ->
                 // The bitrate is the budget, so it is not scaled per codec: HEVC/AV1 just look better at it.
                 runTransformer(context, item, output, videoMimeType = attempt.mimeType, videoBitrate = bitrate) { p ->
-                    onProgress(p, "$label (${attempt.shortName})... ${(p * 100).toInt()}%")
+                    onProgress(p, context.getString(R.string.vid_label_pct, label, attempt.shortName, (p * 100).toInt()))
                 }
             }
 
-        onProgress(0f, "Compressing to under $target...")
-        var used = encode(plan.videoBitrate, "Compressing to under $target")
+        val underTarget = context.getString(R.string.vid_under_target, target)
+        onProgress(0f, "$underTarget...")
+        var used = encode(plan.videoBitrate, underTarget)
         val firstSize = output.length()
         if (firstSize > targetBytes) {
             val retry = VideoTargetSize.retryBitrate(plan.videoBitrate, targetBytes, firstSize)
-            used = encode(retry, "Slightly over, compressing again")
+            used = encode(retry, context.getString(R.string.vid_over_retry))
         }
         if (output.length() > targetBytes) {
             output.delete()
@@ -214,13 +216,13 @@ object VideoEngine {
         withContext(Dispatchers.IO) { VideoDecodeSupport.requireDecodable(context, inputUri) }
         val output = FileUtils.createTempOutputFile(context, "converted", ".mp4")
         val item = EditedMediaItem.Builder(MediaItem.fromUri(inputUri)).build()
-        onProgress(0f, "Converting to MP4...")
-        val used = encodeWithFallback(codec, onProgress) { attempt ->
+        onProgress(0f, context.getString(R.string.vid_converting))
+        val used = encodeWithFallback(context, codec, onProgress) { attempt ->
             runTransformer(
                 context, item, output,
                 videoMimeType = attempt.mimeType,
                 audioMimeType = MimeTypes.AUDIO_AAC
-            ) { p -> onProgress(p, "Converting to MP4 (${attempt.shortName})... ${(p * 100).toInt()}%") }
+            ) { p -> onProgress(p, context.getString(R.string.vid_converting_pct, attempt.shortName, (p * 100).toInt())) }
         }
         onCodecUsed(used)
         output
@@ -231,6 +233,7 @@ object VideoEngine {
      * Returns the codec that succeeded. Decode, file and cancellation errors are never retried.
      */
     private suspend fun encodeWithFallback(
+        context: Context,
         codec: VideoCodecChoice,
         onProgress: (Float, String) -> Unit,
         export: suspend (VideoCodecChoice) -> Unit
@@ -243,7 +246,7 @@ object VideoEngine {
         } catch (e: Exception) {
             if (codec == VideoCodecChoice.H264 || !isEncoderFailure(e)) throw e
         }
-        withContext(Dispatchers.Main) { onProgress(0f, "${codec.shortName} encoder failed, retrying as H.264...") }
+        withContext(Dispatchers.Main) { onProgress(0f, context.getString(R.string.vid_encoder_retry, codec.shortName)) }
         export(VideoCodecChoice.H264)
         return VideoCodecChoice.H264
     }
@@ -274,9 +277,9 @@ object VideoEngine {
         val item = EditedMediaItem.Builder(MediaItem.fromUri(videoUri))
             .setEffects(Effects(emptyList(), listOf(OverlayEffect(ImmutableList.of<TextureOverlay>(overlay)))))
             .build()
-        onProgress(0f, "Burning subtitles...")
+        onProgress(0f, context.getString(R.string.vid_burning))
         runTransformer(context, item, output, forceVideoEncode = true) { p ->
-            onProgress(p, "Burning subtitles... ${(p * 100).toInt()}%")
+            onProgress(p, context.getString(R.string.vid_burning_pct, (p * 100).toInt()))
         }
         output
     }
@@ -291,13 +294,13 @@ object VideoEngine {
         when (targetFormat) {
             AudioOutputFormat.M4A -> {
                 val item = EditedMediaItem.Builder(MediaItem.fromUri(videoUri)).setRemoveVideo(true).build()
-                onProgress(0f, "Extracting audio...")
+                onProgress(0f, context.getString(R.string.vid_extracting))
                 runTransformer(context, item, output, audioMimeType = MimeTypes.AUDIO_AAC) { p ->
-                    onProgress(p, "Extracting audio... ${(p * 100).toInt()}%")
+                    onProgress(p, context.getString(R.string.vid_extracting_pct, (p * 100).toInt()))
                 }
             }
             AudioOutputFormat.WAV -> withContext(Dispatchers.IO) {
-                decodeToWav(context, videoUri, output) { p -> onProgress(p, "Decoding audio... ${(p * 100).toInt()}%") }
+                decodeToWav(context, videoUri, output) { p -> onProgress(p, context.getString(R.string.vid_decoding_pct, (p * 100).toInt())) }
             }
         }
         output
@@ -311,7 +314,7 @@ object VideoEngine {
     ): Result<File> = runCatchingCancellable {
         val output = FileUtils.createTempOutputFile(context, "muted", ".mp4")
         val item = EditedMediaItem.Builder(MediaItem.fromUri(videoUri)).setRemoveAudio(true).build()
-        runTransformer(context, item, output) { p -> onProgress(p, "Removing audio... ${(p * 100).toInt()}%") }
+        runTransformer(context, item, output) { p -> onProgress(p, context.getString(R.string.vid_removing_pct, (p * 100).toInt())) }
         output
     }
 
@@ -345,7 +348,7 @@ object VideoEngine {
             .build()
         val output = FileUtils.createTempOutputFile(context, "trimmed", ".mp4")
         runTransformer(context, EditedMediaItem.Builder(mediaItem).build(), output, trimOptimization = true) { p ->
-            onProgress(p, "Trimming... ${(p * 100).toInt()}%")
+            onProgress(p, context.getString(R.string.vid_trimming_pct, (p * 100).toInt()))
         }
         output
     }
@@ -389,7 +392,7 @@ object VideoEngine {
                         encoder.addFrame(sized)
                         sized.recycle()
                         withContext(Dispatchers.Main) {
-                            onProgress((i + 1f) / frameCount, "Encoding GIF frame ${i + 1} of $frameCount...")
+                            onProgress((i + 1f) / frameCount, context.getString(R.string.vid_gif_frame, i + 1, frameCount))
                         }
                     }
                     encoder.finish()

@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -72,7 +75,7 @@ fun PdfStampScreen(
     var diagonal by retained(JOB_KEY, "diagonal") { mutableStateOf(true) }
 
     var processState by retained(JOB_KEY, "processState") {
-        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, "Opening PDF...") else ProcessState.Idle)
+        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, context.getString(R.string.opening_pdf)) else ProcessState.Idle)
     }
 
     fun selectFile(uri: Uri) {
@@ -82,7 +85,7 @@ fun PdfStampScreen(
         pendingShareUri = null
         currentPassword = null
         pageCount = null
-        processState = ProcessState.Processing(0f, "Opening PDF...")
+        processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
     }
 
     LaunchedEffect(initialUri) {
@@ -101,14 +104,22 @@ fun PdfStampScreen(
     ) { uri: Uri? -> uri?.let { selectFile(it) } }
 
     val startAt = startAtText.toIntOrNull()?.takeIf { it in 0..99_999 }
-    val startProblem = if (numbersOn && startAt == null) "Enter a number from 0 to 99999" else null
-    val markProblem = if (watermarkOn) watermarkProblem(watermarkText) else null
+    val startProblem = if (numbersOn && startAt == null) stringResource(R.string.stamp_start_problem) else null
+    // The engine's reasons are English; show the same ones in the app's language.
+    val markProblem = if (watermarkOn) watermarkProblem(watermarkText)?.let { problem ->
+        val trimmed = watermarkText.trim()
+        when {
+            trimmed.isEmpty() -> stringResource(R.string.watermark_empty)
+            trimmed.length > 60 -> stringResource(R.string.watermark_too_long)
+            else -> stringResource(R.string.watermark_bad_chars, problem.substringAfter("Can't use: "))
+        }
+    } else null
     // Don't nag about an empty field the user hasn't typed into yet.
     val showMarkProblem = markProblem != null && watermarkText.isNotEmpty()
 
     ToolScaffold(
-        title = "Page Numbers & Watermark",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_stamp),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -132,12 +143,12 @@ fun PdfStampScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -150,7 +161,7 @@ fun PdfStampScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -158,7 +169,7 @@ fun PdfStampScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -186,8 +197,8 @@ fun PdfStampScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -196,7 +207,7 @@ fun PdfStampScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF",
+                placeholderText = stringResource(R.string.select_pdf),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -210,8 +221,8 @@ fun PdfStampScreen(
                 cursorColor = AccentPdf
             )
 
-            StampSection(title = "Page numbers", checked = numbersOn, onCheckedChange = { numbersOn = it }) {
-                SectionLabel("Position")
+            StampSection(title = stringResource(R.string.stamp_page_numbers), checked = numbersOn, onCheckedChange = { numbersOn = it }) {
+                SectionLabel(stringResource(R.string.position))
                 // Two rows of three, laid out like the page: top edge, then bottom edge.
                 NumberPosition.entries.chunked(3).forEach { row ->
                     Row(
@@ -220,7 +231,7 @@ fun PdfStampScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = if (row.first().top) "Top" else "Bottom",
+                            text = stringResource(if (row.first().top) R.string.top else R.string.bottom),
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                             modifier = Modifier.width(52.dp)
                         )
@@ -230,7 +241,13 @@ fun PdfStampScreen(
                                 onClick = { position = option },
                                 label = {
                                     Text(
-                                        option.label.substringAfter(' ').replaceFirstChar { it.uppercase() },
+                                        stringResource(
+                                            when (option.hAlign) {
+                                                -1 -> R.string.left
+                                                0 -> R.string.centre
+                                                else -> R.string.right
+                                            }
+                                        ),
                                         fontSize = 12.sp,
                                         modifier = Modifier.fillMaxWidth(),
                                         textAlign = TextAlign.Center
@@ -246,19 +263,20 @@ fun PdfStampScreen(
                     }
                 }
 
-                SectionLabel("Style")
+                val pageOfLabel = stringResource(R.string.page_x_of_y, 1, 10)
+                SectionLabel(stringResource(R.string.style))
                 BraunSegmentedControl(
                     options = NumberFormat.entries,
                     selectedOption = format,
                     onOptionSelected = { format = it },
-                    labelForOption = { it.label }
+                    labelForOption = { if (it == NumberFormat.PAGE_OF) pageOfLabel else it.label }
                 )
 
                 OutlinedTextField(
                     value = startAtText,
                     onValueChange = { text -> startAtText = text.filter { it.isDigit() }.take(5) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Start at", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    label = { Text(stringResource(R.string.stamp_start_at), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                     supportingText = {
@@ -269,10 +287,10 @@ fun PdfStampScreen(
                                 val first = if (skipFirst && count > 1) startAt + 1 else startAt
                                 val last = startAt + count - 1
                                 Text(
-                                    if (skipFirst && count == 1) "The only page is left blank"
-                                    else if (skipFirst) "First page blank, then $first to $last"
-                                    else if (count == 1) "The page is numbered $first"
-                                    else "Numbers run $first to $last"
+                                    if (skipFirst && count == 1) stringResource(R.string.stamp_only_page_blank)
+                                    else if (skipFirst) stringResource(R.string.stamp_first_blank_then, first, last)
+                                    else if (count == 1) stringResource(R.string.stamp_page_numbered, first)
+                                    else stringResource(R.string.stamp_numbers_run, first, last)
                                 )
                             }
                         }
@@ -283,51 +301,72 @@ fun PdfStampScreen(
                 )
 
                 SwitchRow(
-                    title = "Leave the first page blank",
-                    subtitle = "For a cover page. It still counts, so the next page shows the second number.",
+                    title = stringResource(R.string.stamp_skip_first),
+                    subtitle = stringResource(R.string.stamp_skip_first_desc),
                     checked = skipFirst,
                     onCheckedChange = { skipFirst = it }
                 )
             }
 
-            StampSection(title = "Watermark", checked = watermarkOn, onCheckedChange = { watermarkOn = it }) {
+            StampSection(title = stringResource(R.string.watermark), checked = watermarkOn, onCheckedChange = { watermarkOn = it }) {
                 OutlinedTextField(
                     value = watermarkText,
                     onValueChange = { watermarkText = it.take(60) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Text", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    label = { Text(stringResource(R.string.text), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Done),
                     supportingText = {
-                        if (showMarkProblem) Text(markProblem!!) else Text("e.g. CONFIDENTIAL, DRAFT, COPY, or \"For KYC only\"")
+                        if (showMarkProblem) Text(markProblem!!) else Text(stringResource(R.string.watermark_hint))
                     },
                     isError = showMarkProblem,
                     colors = fieldColors,
                     shape = RoundedCornerShape(8.dp)
                 )
 
-                SectionLabel("Size")
+                val sizeLabels = WatermarkSize.entries.associateWith {
+                    stringResource(
+                        when (it) {
+                            WatermarkSize.SMALL -> R.string.small
+                            WatermarkSize.MEDIUM -> R.string.medium
+                            WatermarkSize.LARGE -> R.string.large
+                        }
+                    )
+                }
+                val strengthLabels = WatermarkOpacity.entries.associateWith {
+                    stringResource(
+                        when (it) {
+                            WatermarkOpacity.LIGHT -> R.string.light
+                            WatermarkOpacity.MEDIUM -> R.string.medium
+                            WatermarkOpacity.STRONG -> R.string.strong
+                        }
+                    )
+                }
+                val diagonalLabel = stringResource(R.string.diagonal)
+                val straightLabel = stringResource(R.string.straight)
+
+                SectionLabel(stringResource(R.string.size))
                 BraunSegmentedControl(
                     options = WatermarkSize.entries,
                     selectedOption = watermarkSize,
                     onOptionSelected = { watermarkSize = it },
-                    labelForOption = { it.label }
+                    labelForOption = { sizeLabels.getValue(it) }
                 )
 
-                SectionLabel("Strength")
+                SectionLabel(stringResource(R.string.strength))
                 BraunSegmentedControl(
                     options = WatermarkOpacity.entries,
                     selectedOption = watermarkOpacity,
                     onOptionSelected = { watermarkOpacity = it },
-                    labelForOption = { it.label }
+                    labelForOption = { strengthLabels.getValue(it) }
                 )
 
-                SectionLabel("Direction")
+                SectionLabel(stringResource(R.string.direction))
                 BraunSegmentedControl(
                     options = listOf(true, false),
                     selectedOption = diagonal,
                     onOptionSelected = { diagonal = it },
-                    labelForOption = { if (it) "Diagonal" else "Straight" }
+                    labelForOption = { if (it) diagonalLabel else straightLabel }
                 )
             }
 
@@ -338,9 +377,9 @@ fun PdfStampScreen(
                 Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf, modifier = Modifier.size(18.dp))
                 Text(
                     text = if (!currentPassword.isNullOrEmpty()) {
-                        "The new copy won't have a password. Use Protect PDF afterwards to add one back."
+                        stringResource(R.string.no_password_after)
                     } else {
-                        "Your original file is not changed."
+                        stringResource(R.string.original_unchanged)
                     },
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
@@ -355,21 +394,22 @@ fun PdfStampScreen(
                     val password = currentPassword ?: ""
                     val numbers = if (numbersOn) PageNumberOptions(position, format, startAt ?: 1, skipFirst) else null
                     val mark = if (watermarkOn) WatermarkOptions(watermarkText.trim(), watermarkSize, watermarkOpacity, diagonal) else null
-                    ToolJobs.launch(context, JOB_KEY, "Page Numbers & Watermark") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Stamping pages...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_stamp)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.stamping))
                         PdfEngine.stampPdf(appContext, uri, numbers, mark, password).fold(
                             onSuccess = { outputFile ->
-                                val what = listOfNotNull(
-                                    numbers?.let { "page numbers" },
-                                    mark?.let { "a \"${it.text}\" watermark" }
-                                ).joinToString(" and ")
+                                val message = when {
+                                    numbers != null && mark != null -> appContext.getString(R.string.stamp_added_both, mark.text)
+                                    mark != null -> appContext.getString(R.string.stamp_added_watermark, mark.text)
+                                    else -> appContext.getString(R.string.stamp_added_numbers)
+                                }
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Added ${what}."
+                                    message = message
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to stamp the PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.stamp_failed))
                             }
                         )
                     }
@@ -385,9 +425,9 @@ fun PdfStampScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = when {
-                        numbersOn && watermarkOn -> "Add Numbers & Watermark"
-                        watermarkOn -> "Add Watermark"
-                        else -> "Add Page Numbers"
+                        numbersOn && watermarkOn -> stringResource(R.string.stamp_add_both)
+                        watermarkOn -> stringResource(R.string.stamp_add_watermark)
+                        else -> stringResource(R.string.stamp_add_numbers)
                     },
                     color = LocalContentColor.current,
                     fontWeight = FontWeight.Bold

@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.image
 
+import android.content.res.Resources
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -47,6 +50,9 @@ import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.image.BUILT_IN_PORTAL_PRESETS
 import com.omniforge.apparat.engine.image.BitmapDecoder
 import com.omniforge.apparat.engine.image.ImageEngine
+import com.omniforge.apparat.engine.image.PORTAL_MAX_KB
+import com.omniforge.apparat.engine.image.PORTAL_MAX_SIDE_PX
+import com.omniforge.apparat.engine.image.PORTAL_MIN_SIDE_PX
 import com.omniforge.apparat.engine.image.PortalPreset
 import com.omniforge.apparat.engine.image.PortalPresetStore
 import com.omniforge.apparat.engine.image.fitCrop
@@ -133,15 +139,15 @@ fun PortalPhotoScreen(
             runCatching { BitmapDecoder.decode(context, uri, PREVIEW_MAX_DIMENSION) }.getOrNull()
         }
         if (bitmap == null) {
-            Toast.makeText(context, "Couldn't open this photo", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.portal_cant_open), Toast.LENGTH_SHORT).show()
         } else {
             preview = bitmap.asImageBitmap()
         }
     }
 
     ToolScaffold(
-        title = "Portal Photo Maker",
-        categoryName = "Photo & Image",
+        title = stringResource(R.string.tool_portal_photo),
+        categoryName = stringResource(R.string.category_image),
         accentColor = AccentImage,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -165,12 +171,12 @@ fun PortalPhotoScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -183,7 +189,7 @@ fun PortalPhotoScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -191,7 +197,7 @@ fun PortalPhotoScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -201,7 +207,7 @@ fun PortalPhotoScreen(
             FileSelectionCard(
                 fileName = fileName,
                 fileSize = fileSize,
-                placeholderText = "Select Photo or Signature",
+                placeholderText = stringResource(R.string.portal_select),
                 icon = Icons.Default.Image,
                 accentColor = AccentImage,
                 onClick = { picker.launch(arrayOf("image/*")) }
@@ -210,7 +216,7 @@ fun PortalPhotoScreen(
             // Preset picker
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Made for",
+                    text = stringResource(R.string.portal_made_for),
                     style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.SemiBold
@@ -238,12 +244,12 @@ fun PortalPhotoScreen(
                     }
                     AssistChip(
                         onClick = { showCustomForm = true },
-                        label = { Text("Custom", fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.portal_custom), fontSize = 12.sp) },
                         leadingIcon = { Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
                 Text(
-                    text = "${preset.name}: ${preset.summary}",
+                    text = "${preset.name}: ${presetSummary(context.resources, preset)}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -257,7 +263,7 @@ fun PortalPhotoScreen(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (preset.custom) "Your own preset." else "Sizes change between notices: check the official notice.",
+                        text = if (preset.custom) stringResource(R.string.portal_own_preset) else stringResource(R.string.portal_check_notice),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
@@ -268,7 +274,7 @@ fun PortalPhotoScreen(
                             store.save(customPresets)
                             presetName = BUILT_IN_PORTAL_PRESETS.first().name
                         }) {
-                            Text("Delete preset", color = ErrorRed, fontSize = 12.sp)
+                            Text(stringResource(R.string.portal_delete_preset), color = ErrorRed, fontSize = 12.sp)
                         }
                     }
                 }
@@ -281,9 +287,9 @@ fun PortalPhotoScreen(
                 val maxKb = customMax.toIntOrNull()
                 val name = customName.trim()
                 val formError = when {
-                    name.isEmpty() -> "Give the preset a name"
-                    BUILT_IN_PORTAL_PRESETS.any { it.name.equals(name, ignoreCase = true) } -> "That name is taken by a built-in preset"
-                    else -> portalPresetError(w, h, minKb, maxKb)
+                    name.isEmpty() -> stringResource(R.string.portal_err_name)
+                    BUILT_IN_PORTAL_PRESETS.any { it.name.equals(name, ignoreCase = true) } -> stringResource(R.string.portal_err_taken)
+                    else -> portalPresetError(w, h, minKb, maxKb)?.let { presetErrorText(it) }
                 }
                 Card(
                     shape = RoundedCornerShape(8.dp),
@@ -292,7 +298,7 @@ fun PortalPhotoScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Custom preset",
+                            text = stringResource(R.string.portal_custom_preset),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -300,20 +306,20 @@ fun PortalPhotoScreen(
                             value = customName,
                             onValueChange = { customName = it.replace("|", "").replace("\n", "").take(30) },
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text("Name (e.g. State PSC photo)") },
+                            label = { Text(stringResource(R.string.portal_name_label)) },
                             singleLine = true,
                             shape = RoundedCornerShape(8.dp)
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            NumberField(customW, { customW = it }, "Width (px)", Modifier.weight(1f))
-                            NumberField(customH, { customH = it }, "Height (px)", Modifier.weight(1f))
+                            NumberField(customW, { customW = it }, stringResource(R.string.portal_width), Modifier.weight(1f))
+                            NumberField(customH, { customH = it }, stringResource(R.string.portal_height), Modifier.weight(1f))
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            NumberField(customMin, { customMin = it }, "Min KB", Modifier.weight(1f))
-                            NumberField(customMax, { customMax = it }, "Max KB", Modifier.weight(1f))
+                            NumberField(customMin, { customMin = it }, stringResource(R.string.portal_min_kb), Modifier.weight(1f))
+                            NumberField(customMax, { customMax = it }, stringResource(R.string.portal_max_kb), Modifier.weight(1f))
                         }
                         Text(
-                            text = formError ?: "Leave a KB box empty for no limit.",
+                            text = formError ?: stringResource(R.string.portal_kb_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (formError != null) ErrorRed else MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -336,10 +342,10 @@ fun PortalPhotoScreen(
                                 enabled = formError == null,
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentImage, contentColor = onPrimaryForAccent(AccentImage))
                             ) {
-                                Text("Save preset", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.portal_save_preset), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(onClick = { showCustomForm = false }) {
-                                Text("Cancel", fontSize = 12.sp)
+                                Text(stringResource(R.string.cancel), fontSize = 12.sp)
                             }
                         }
                     }
@@ -367,7 +373,7 @@ fun PortalPhotoScreen(
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Frame size: ${(frameScale * 100).toInt()}%",
+                                text = stringResource(R.string.portal_frame_size, (frameScale * 100).toInt()),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.weight(1f)
@@ -377,7 +383,7 @@ fun PortalPhotoScreen(
                                 frameCx = 0.5f
                                 frameCy = 0.5f
                             }) {
-                                Text("Reset", color = AccentImage, fontSize = 12.sp)
+                                Text(stringResource(R.string.reset), color = AccentImage, fontSize = 12.sp)
                             }
                         }
                         Slider(
@@ -393,7 +399,7 @@ fun PortalPhotoScreen(
                             )
                         )
                         Text(
-                            text = "Drag the frame to move it, pinch to resize. The part inside becomes the ${preset.widthPx} × ${preset.heightPx} photo.",
+                            text = stringResource(R.string.portal_drag_hint, preset.widthPx, preset.heightPx),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -407,27 +413,28 @@ fun PortalPhotoScreen(
                     val image = preview ?: return@Button
                     val chosen = preset
                     val crop = fitCrop(image.width, image.height, chosen.aspect, frameScale, frameCx, frameCy)
-                    ToolJobs.launch(context, JOB_KEY, "Portal Photo Maker") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Making ${chosen.name}...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_portal_photo)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.portal_making, chosen.name))
                         ImageEngine.makePortalPhoto(appContext, uri, crop, chosen).fold(
                             onSuccess = { result ->
                                 val notes = buildList {
-                                    add(
-                                        "${chosen.widthPx} × ${chosen.heightPx} px, ${FileUtils.formatFileSize(result.bytes)} " +
-                                            "(${"%,d".format(result.bytes)} bytes)" +
-                                            (chosen.kbRangeText()?.let { ", limit $it" } ?: "") + "."
+                                    val size = appContext.getString(
+                                        R.string.portal_done_size, chosen.widthPx, chosen.heightPx,
+                                        FileUtils.formatFileSize(result.bytes), "%,d".format(result.bytes)
                                     )
+                                    val limit = kbRangeText(appContext.resources, chosen)
+                                    add(if (limit == null) "$size." else appContext.getString(R.string.portal_done_limit, size, limit))
                                     if (result.padded) {
-                                        add("The photo alone was under ${chosen.minKb} KB even at best quality, so filler bytes were added. The picture is unchanged.")
+                                        add(appContext.getString(R.string.portal_padded, chosen.minKb))
                                     }
                                     if (result.upscaled) {
-                                        add("The frame was smaller than ${chosen.widthPx} × ${chosen.heightPx}, so it was enlarged and may look soft.")
+                                        add(appContext.getString(R.string.portal_upscaled, chosen.widthPx, chosen.heightPx))
                                     }
                                 }
                                 processState = ProcessState.Success(outputFile = result.file, message = notes.joinToString(" "))
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Couldn't make the photo")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.portal_failed))
                             }
                         )
                     }
@@ -441,7 +448,7 @@ fun PortalPhotoScreen(
             ) {
                 Icon(imageVector = Icons.Default.Badge, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Make ${preset.name}", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.portal_make, preset.name), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)
@@ -498,13 +505,14 @@ private fun CropFrame(
     val currentScale by rememberUpdatedState(scale)
     val currentOnChange by rememberUpdatedState(onChange)
     val dim = Color.Black.copy(alpha = 0.55f)
+    val frameDescription = stringResource(R.string.portal_crop_desc)
     val imageAspect = image.width.toFloat() / image.height
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(320.dp)
-            .semantics { contentDescription = "Crop frame. Drag to move it, pinch to resize it." }
+            .semantics { contentDescription = frameDescription }
     ) {
         Canvas(
             modifier = Modifier
@@ -553,4 +561,27 @@ private fun CropFrame(
             )
         }
     }
+}
+
+/** The preset's size and KB range in the app's language; the engine's own summary stays English. */
+private fun presetSummary(res: Resources, preset: PortalPreset): String =
+    "${preset.widthPx} × ${preset.heightPx} px" + (kbRangeText(res, preset)?.let { " · $it" } ?: "")
+
+private fun kbRangeText(res: Resources, preset: PortalPreset): String? {
+    val min = preset.minKb
+    val max = preset.maxKb
+    return when {
+        min != null && max != null -> res.getString(R.string.portal_kb_range, min, max)
+        max != null -> res.getString(R.string.portal_kb_under, max)
+        min != null -> res.getString(R.string.portal_kb_over, min)
+        else -> null
+    }
+}
+
+/** [portalPresetError]'s English message, shown in the app's language. */
+@Composable
+private fun presetErrorText(error: String): String = when {
+    error.startsWith("Width") -> stringResource(R.string.portal_err_sides, PORTAL_MIN_SIDE_PX, PORTAL_MAX_SIDE_PX)
+    error.startsWith("Sizes") -> stringResource(R.string.portal_err_kb, PORTAL_MAX_KB)
+    else -> stringResource(R.string.portal_err_min_max)
 }

@@ -1,5 +1,7 @@
 package com.omniforge.apparat.core.ui
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -93,7 +95,7 @@ fun PdfPasswordGate(
         },
         onDismiss = {
             prompt = null
-            onFailed("This PDF is password-protected. Pick it again and enter the password to continue.")
+            onFailed(context.getString(R.string.pw_dismissed))
         }
     )
 }
@@ -114,12 +116,11 @@ fun PdfPasswordDialog(
     AlertDialog(
         onDismissRequest = { if (!checking) onDismiss() },
         icon = { Icon(Icons.Default.Lock, contentDescription = null, tint = accentColor) },
-        title = { Text("Password needed") },
+        title = { Text(stringResource(R.string.pw_needed)) },
         text = {
             Column {
                 Text(
-                    text = (fileName?.let { "\"$it\" is password-protected." } ?: "This PDF is password-protected.") +
-                        " Enter its password to continue.",
+                    text = fileName?.let { stringResource(R.string.pw_named_prompt, it) } ?: stringResource(R.string.pw_prompt),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.height(12.dp))
@@ -128,10 +129,10 @@ fun PdfPasswordDialog(
                     onValueChange = { password = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Password") },
+                    label = { Text(stringResource(R.string.password)) },
                     isError = wrongPassword,
                     supportingText = if (wrongPassword) {
-                        { Text("Wrong password. Try again.") }
+                        { Text(stringResource(R.string.pw_wrong)) }
                     } else null,
                     visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
@@ -140,7 +141,7 @@ fun PdfPasswordDialog(
                         IconButton(onClick = { visible = !visible }) {
                             Icon(
                                 if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (visible) "Hide password" else "Show password"
+                                contentDescription = if (visible) stringResource(R.string.hide_password) else stringResource(R.string.show_password)
                             )
                         }
                     }
@@ -150,11 +151,11 @@ fun PdfPasswordDialog(
         confirmButton = {
             TextButton(onClick = submit, enabled = password.isNotEmpty() && !checking) {
                 if (checking) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                else Text("Open", color = accentColor)
+                else Text(stringResource(R.string.open), color = accentColor)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !checking) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !checking) { Text(stringResource(R.string.cancel)) }
         }
     )
 }

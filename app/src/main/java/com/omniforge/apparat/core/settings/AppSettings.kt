@@ -1,16 +1,18 @@
 package com.omniforge.apparat.core.settings
 
+import com.omniforge.apparat.R
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.omniforge.apparat.core.theme.*
 import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.core.util.OutputSaver
 
-enum class ThemeStyle(val displayName: String) {
-    SYSTEM("System Default"),
-    LIGHT("Classic Ivory"),
-    DARK("Atelier Charcoal");
+enum class ThemeStyle(@StringRes val displayName: Int) {
+    SYSTEM(R.string.theme_system),
+    LIGHT(R.string.theme_light),
+    DARK(R.string.theme_dark);
 
     companion object {
         fun fromStoredName(name: String?): ThemeStyle {
@@ -24,20 +26,20 @@ enum class ThemeStyle(val displayName: String) {
     }
 }
 
-enum class SaveMode(val label: String, val description: String) {
-    NEW_COPY("Create New Copy", "Keep the original and save the result as a new file"),
-    OVERWRITE_ORIGINAL("Modify Original", "Replace original file in-place if format matches")
+enum class SaveMode(@StringRes val label: Int, @StringRes val description: Int) {
+    NEW_COPY(R.string.save_new_copy, R.string.save_new_copy_desc),
+    OVERWRITE_ORIGINAL(R.string.save_overwrite, R.string.save_overwrite_desc)
 }
 
-data class AccentSwatch(val name: String, val color: Color)
+data class AccentSwatch(@StringRes val name: Int, val color: Color)
 
 val AppAccentSwatches = listOf(
-    AccentSwatch("Braun Orange", BraunOrange),
-    AccentSwatch("Technical Slate", Color(0xFF5E6572)),
-    AccentSwatch("Cobalt Blue", TechnicalIndicatorBlue),
-    AccentSwatch("Instrument Green", TechnicalIndicatorGreen),
-    AccentSwatch("Amber Indicator", TechnicalIndicatorYellow),
-    AccentSwatch("Signal Red", TechnicalIndicatorRed)
+    AccentSwatch(R.string.accent_orange, BraunOrange),
+    AccentSwatch(R.string.accent_slate, Color(0xFF5E6572)),
+    AccentSwatch(R.string.accent_blue, TechnicalIndicatorBlue),
+    AccentSwatch(R.string.accent_green, TechnicalIndicatorGreen),
+    AccentSwatch(R.string.accent_amber, TechnicalIndicatorYellow),
+    AccentSwatch(R.string.accent_red, TechnicalIndicatorRed)
 )
 
 class AppSettings(context: Context) {
@@ -90,9 +92,9 @@ class AppSettings(context: Context) {
     val currentAccentColor: Color
         get() = AppAccentSwatches[accentIndex].color
 
-    enum class AppIconVariant(val displayName: String, val aliasName: String) {
-        IVORY("Classic Ivory", "LauncherIvory"),
-        CHARCOAL("Atelier Charcoal", "LauncherCharcoal")
+    enum class AppIconVariant(@StringRes val displayName: Int, val aliasName: String) {
+        IVORY(R.string.theme_light, "LauncherIvory"),
+        CHARCOAL(R.string.theme_dark, "LauncherCharcoal")
     }
 
     var appIconVariant: AppIconVariant
@@ -142,8 +144,8 @@ class AppSettings(context: Context) {
                     flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
                 }
                 androidx.core.content.pm.ShortcutInfoCompat.Builder(context, "shortcut_${tool.id}")
-                    .setShortLabel(tool.shortTitle)
-                    .setLongLabel(tool.title)
+                    .setShortLabel(context.getString(tool.shortTitle))
+                    .setLongLabel(context.getString(tool.title))
                     .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(context, iconRes))
                     .setIntent(intent)
                     .build()

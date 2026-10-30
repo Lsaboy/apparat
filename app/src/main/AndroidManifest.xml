@@ -17,6 +17,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
         android:enableOnBackInvokedCallback="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
@@ -130,7 +131,7 @@
         <activity-alias
             android:name=".ProcessTextQrActivity"
             android:targetActivity=".MainActivity"
-            android:label="Make QR Code"
+            android:label="@string/process_text_qr"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
@@ -142,7 +143,7 @@
         <activity-alias
             android:name=".ProcessTextJsonActivity"
             android:targetActivity=".MainActivity"
-            android:label="Format JSON"
+            android:label="@string/process_text_json"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
@@ -154,7 +155,7 @@
         <activity-alias
             android:name=".ProcessTextBase64Activity"
             android:targetActivity=".MainActivity"
-            android:label="Base64 Studio"
+            android:label="@string/process_text_base64"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
@@ -166,7 +167,7 @@
         <activity-alias
             android:name=".ProcessTextHashActivity"
             android:targetActivity=".MainActivity"
-            android:label="Calculate Hash"
+            android:label="@string/process_text_hash"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />

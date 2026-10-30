@@ -108,12 +108,12 @@ class ToolJobService : Service() {
             val state = first?.let { ToolJobs.processState(it.key) } as? ProcessState.Processing
             setContentTitle(
                 when {
-                    entries.size > 1 -> "Working on ${entries.size} tasks"
-                    first != null -> "${first.value}: working…"
-                    else -> "Working…"
+                    entries.size > 1 -> getString(R.string.notif_working_n, entries.size)
+                    first != null -> getString(R.string.notif_working_one, first.value)
+                    else -> getString(R.string.notif_working)
                 }
             )
-            setContentText(if (entries.size > 1) entries.joinToString { it.value } else state?.message ?: "Processing…")
+            setContentText(if (entries.size > 1) entries.joinToString { it.value } else state?.message ?: getString(R.string.processing))
             if (state != null && state.progress > 0f && entries.size == 1) {
                 setProgress(100, (state.progress * 100).toInt(), false)
             } else {
@@ -132,10 +132,10 @@ class ToolJobService : Service() {
         private fun ensureChannels(context: Context) {
             val nm = context.getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_PROGRESS, "Running tasks", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CHANNEL_PROGRESS, context.getString(R.string.notif_channel_running), NotificationManager.IMPORTANCE_LOW)
             )
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_DONE, "Finished tasks", NotificationManager.IMPORTANCE_DEFAULT)
+                NotificationChannel(CHANNEL_DONE, context.getString(R.string.notif_channel_done), NotificationManager.IMPORTANCE_DEFAULT)
             )
         }
 
@@ -155,13 +155,13 @@ class ToolJobService : Service() {
         fun notifyFinished(context: Context, route: String, title: String, state: ProcessState?) {
             ensureChannels(context)
             val text = when (state) {
-                is ProcessState.Error -> "Failed: ${state.error}"
-                is ProcessState.Success -> state.message + " Tap to save or share."
-                else -> "Finished. Tap to see the result."
+                is ProcessState.Error -> context.getString(R.string.notif_failed_text, state.error)
+                is ProcessState.Success -> context.getString(R.string.notif_success_text, state.message)
+                else -> context.getString(R.string.notif_finished_text)
             }
             val notification = NotificationCompat.Builder(context, CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_stat_notify)
-                .setContentTitle(if (state is ProcessState.Error) "$title failed" else "$title finished")
+                .setContentTitle(if (state is ProcessState.Error) context.getString(R.string.notif_title_failed, title) else context.getString(R.string.notif_title_done, title))
                 .setContentText(text)
                 .setAutoCancel(true)
                 .setContentIntent(openToolIntent(context, route))

@@ -1,5 +1,8 @@
 package com.omniforge.apparat.feature.pdf
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -62,7 +65,7 @@ fun PdfProtectScreen(
     var allowCopying by retained(JOB_KEY, "allowCopying") { mutableStateOf(true) }
 
     var processState by retained(JOB_KEY, "processState") {
-        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, "Opening PDF...") else ProcessState.Idle)
+        mutableStateOf<ProcessState>(if (initialUri != null) ProcessState.Processing(0f, context.getString(R.string.opening_pdf)) else ProcessState.Idle)
     }
 
     fun selectFile(uri: Uri) {
@@ -72,7 +75,7 @@ fun PdfProtectScreen(
         pendingShareUri = null
         currentPassword = null
         pageCount = null
-        processState = ProcessState.Processing(0f, "Opening PDF...")
+        processState = ProcessState.Processing(0f, context.getString(R.string.opening_pdf))
     }
 
     LaunchedEffect(initialUri) {
@@ -94,8 +97,8 @@ fun PdfProtectScreen(
     val showMismatch = confirmTouched && newPassword.length >= 4 && confirmPassword != newPassword
 
     ToolScaffold(
-        title = "Protect PDF",
-        categoryName = "PDF Tools",
+        title = stringResource(R.string.tool_pdf_protect_short),
+        categoryName = stringResource(R.string.category_pdf),
         accentColor = AccentPdf,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -119,12 +122,12 @@ fun PdfProtectScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "A job is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.job_running_switch),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -137,7 +140,7 @@ fun PdfProtectScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentPdf, contentColor = onPrimaryForAccent(AccentPdf))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -145,7 +148,7 @@ fun PdfProtectScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -173,8 +176,8 @@ fun PdfProtectScreen(
 
             val details = when {
                 pageCount != null && fileSize != null && fileSize!! > 0 ->
-                    "$pageCount ${if (pageCount == 1) "page" else "pages"} • ${FileUtils.formatFileSize(fileSize!!)}"
-                pageCount != null -> "$pageCount ${if (pageCount == 1) "page" else "pages"}"
+                    pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!) + " • " + FileUtils.formatFileSize(fileSize!!)
+                pageCount != null -> pluralStringResource(R.plurals.pages_count, pageCount!!, pageCount!!)
                 fileSize != null && fileSize!! > 0 -> FileUtils.formatFileSize(fileSize!!)
                 else -> null
             }
@@ -183,7 +186,7 @@ fun PdfProtectScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = details,
-                placeholderText = "Select PDF to Protect",
+                placeholderText = stringResource(R.string.protect_select),
                 icon = Icons.Default.PictureAsPdf,
                 accentColor = AccentPdf,
                 onClick = { filePicker.launch(arrayOf("application/pdf")) }
@@ -191,7 +194,7 @@ fun PdfProtectScreen(
 
             if (!currentPassword.isNullOrEmpty()) {
                 Text(
-                    text = "This PDF already has a password. The new one replaces it.",
+                    text = stringResource(R.string.protect_has_password),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
@@ -209,7 +212,7 @@ fun PdfProtectScreen(
                 value = newPassword,
                 onValueChange = { newPassword = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("New password", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                label = { Text(stringResource(R.string.protect_new_password), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 singleLine = true,
                 visualTransformation = transformation,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
@@ -217,13 +220,13 @@ fun PdfProtectScreen(
                     IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                         Icon(
                             imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                            contentDescription = if (isPasswordVisible) "Hide password" else "Show password",
+                            contentDescription = if (isPasswordVisible) stringResource(R.string.hide_password) else stringResource(R.string.show_password),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 },
                 supportingText = {
-                    if (newPassword.isNotEmpty() && newPassword.length < 4) Text("Use at least 4 characters")
+                    if (newPassword.isNotEmpty() && newPassword.length < 4) Text(stringResource(R.string.protect_min_chars))
                 },
                 isError = newPassword.isNotEmpty() && newPassword.length < 4,
                 colors = fieldColors,
@@ -237,11 +240,11 @@ fun PdfProtectScreen(
                     confirmTouched = true
                 },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Type it again", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                label = { Text(stringResource(R.string.protect_type_again), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 singleLine = true,
                 visualTransformation = transformation,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                supportingText = { if (showMismatch) Text("The passwords don't match") },
+                supportingText = { if (showMismatch) Text(stringResource(R.string.protect_mismatch)) },
                 isError = showMismatch,
                 colors = fieldColors,
                 shape = RoundedCornerShape(8.dp)
@@ -254,18 +257,18 @@ fun PdfProtectScreen(
             ) {
                 Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     PermissionRow(
-                        title = "Allow printing",
+                        title = stringResource(R.string.protect_allow_print),
                         checked = allowPrinting,
                         onCheckedChange = { allowPrinting = it }
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                     PermissionRow(
-                        title = "Allow copying text",
+                        title = stringResource(R.string.protect_allow_copy),
                         checked = allowCopying,
                         onCheckedChange = { allowCopying = it }
                     )
                     Text(
-                        text = "Most PDF readers respect these, but they don't stop everything. The password itself is what keeps the file private.",
+                        text = stringResource(R.string.protect_perm_note),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
@@ -278,7 +281,7 @@ fun PdfProtectScreen(
             ) {
                 Icon(Icons.Default.Info, contentDescription = null, tint = AccentPdf, modifier = Modifier.size(18.dp))
                 Text(
-                    text = "Write the password down. Nobody, including Apparat, can open the PDF without it. Your original file is not changed.",
+                    text = stringResource(R.string.protect_write_down),
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
@@ -290,8 +293,8 @@ fun PdfProtectScreen(
                     val oldPassword = currentPassword ?: ""
                     val printing = allowPrinting
                     val copying = allowCopying
-                    ToolJobs.launch(context, JOB_KEY, "Protect PDF") { appContext ->
-                        processState = ProcessState.Processing(0.5f, "Encrypting PDF...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_protect_short)) { appContext ->
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.protect_encrypting))
                         val result = PdfEngine.addPassword(
                             appContext, uri, password,
                             allowPrinting = printing,
@@ -302,11 +305,11 @@ fun PdfProtectScreen(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "PDF protected with a password (AES-256)."
+                                    message = appContext.getString(R.string.protect_done)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to protect PDF")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.protect_failed))
                             }
                         )
                     }
@@ -321,7 +324,7 @@ fun PdfProtectScreen(
             ) {
                 Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Protect PDF", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.tool_pdf_protect_short), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentPdf)

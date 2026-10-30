@@ -58,6 +58,15 @@ fun pdfRasterStepWorthTrying(lastBytes: Long, lastDpi: Float, dpi: Float, target
 fun pdfTargetSavingWorthKeeping(originalBytes: Long, resultBytes: Long): Boolean =
     originalBytes <= 0L || resultBytes < originalBytes * 0.98
 
+/** The words [pdfTargetMessage] is built from; the screen passes them in the app's language. */
+class PdfTargetWords(
+    val under: (label: String, sizes: String) -> String = { label, sizes -> "Under $label: $sizes." },
+    val missed: (label: String, sizes: String) -> String = { label, sizes -> "Couldn't get under $label. Smallest possible: $sizes." },
+    val rasterized: String = "Pages were saved as pictures, so text can't be selected or searched.",
+    val noPassword: String = "The copy has no password.",
+    val passwordKept: String = "Original password kept."
+)
+
 /** The line shown on the result card. */
 fun pdfTargetMessage(
     originalBytes: Long,
@@ -65,14 +74,14 @@ fun pdfTargetMessage(
     limitKb: Int,
     fits: Boolean,
     rasterized: Boolean,
-    hadPassword: Boolean
+    hadPassword: Boolean,
+    words: PdfTargetWords = PdfTargetWords()
 ): String {
     val sizes = "${FileUtils.formatFileSize(originalBytes)} → ${FileUtils.formatFileSize(resultBytes)}"
-    val head = if (fits) "Under ${pdfTargetLabel(limitKb)}: $sizes."
-    else "Couldn't get under ${pdfTargetLabel(limitKb)}. Smallest possible: $sizes."
+    val head = if (fits) words.under(pdfTargetLabel(limitKb), sizes) else words.missed(pdfTargetLabel(limitKb), sizes)
     val notes = buildList {
-        if (rasterized) add("Pages were saved as pictures, so text can't be selected or searched.")
-        if (hadPassword) add(if (rasterized) "The copy has no password." else "Original password kept.")
+        if (rasterized) add(words.rasterized)
+        if (hadPassword) add(if (rasterized) words.noPassword else words.passwordKept)
     }
     return (listOf(head) + notes).joinToString(" ")
 }

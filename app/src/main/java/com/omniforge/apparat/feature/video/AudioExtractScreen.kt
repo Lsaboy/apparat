@@ -1,5 +1,7 @@
 package com.omniforge.apparat.feature.video
 
+import androidx.compose.ui.res.stringResource
+import com.omniforge.apparat.R
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -128,8 +130,8 @@ fun AudioExtractScreen(
     }
 
     ToolScaffold(
-        title = "Extract Audio from Video",
-        categoryName = "Video & Audio",
+        title = stringResource(R.string.tool_audio_extract),
+        categoryName = stringResource(R.string.category_video),
         accentColor = AccentVideo,
         onBack = onBack,
         jobKey = JOB_KEY
@@ -153,12 +155,12 @@ fun AudioExtractScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Incoming shared file: $pendingName",
+                            text = stringResource(R.string.incoming_shared_file, pendingName),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Audio extraction is currently running on another file. Switch to this new file or dismiss it.",
+                            text = stringResource(R.string.audio_job_running),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -175,7 +177,7 @@ fun AudioExtractScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = AccentVideo, contentColor = onPrimaryForAccent(AccentVideo))
                             ) {
-                                Text("Switch to New File", color = LocalContentColor.current, fontSize = 12.sp)
+                                Text(stringResource(R.string.switch_to_new_file), color = LocalContentColor.current, fontSize = 12.sp)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -183,7 +185,7 @@ fun AudioExtractScreen(
                                     pendingShareUri = null
                                 }
                             ) {
-                                Text("Dismiss", fontSize = 12.sp)
+                                Text(stringResource(R.string.dismiss), fontSize = 12.sp)
                             }
                         }
                     }
@@ -194,7 +196,7 @@ fun AudioExtractScreen(
                 fileName = fileName,
                 fileSize = fileSize,
                 fileDetails = fileDetails,
-                placeholderText = "Select Video or Audio to Convert",
+                placeholderText = stringResource(R.string.audio_select),
                 icon = Icons.Default.Audiotrack,
                 accentColor = AccentVideo,
                 onClick = { picker.launch(arrayOf("video/*", "audio/*")) }
@@ -207,7 +209,7 @@ fun AudioExtractScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Output Audio Format",
+                        text = stringResource(R.string.audio_output_format),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -240,9 +242,9 @@ fun AudioExtractScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (targetFormat == AudioOutputFormat.M4A)
-                            "Small file. AAC audio stream is copied losslessly without re-encoding when possible."
+                            stringResource(R.string.audio_m4a_desc)
                         else
-                            "Uncompressed PCM WAV. Studio quality, opens in any audio editor.",
+                            stringResource(R.string.audio_wav_desc),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
@@ -251,8 +253,8 @@ fun AudioExtractScreen(
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
-                    ToolJobs.launch(context, JOB_KEY, "Extract Audio") { appContext ->
-                        processState = ProcessState.Processing(0f, "Extracting audio track...")
+                    ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_audio_extract)) { appContext ->
+                        processState = ProcessState.Processing(0f, appContext.getString(R.string.extracting_audio))
                         val result = VideoEngine.extractAudio(
                             context = appContext,
                             videoUri = uri,
@@ -263,11 +265,11 @@ fun AudioExtractScreen(
                             onSuccess = { outputFile ->
                                 processState = ProcessState.Success(
                                     outputFile = outputFile,
-                                    message = "Audio extracted as ${targetFormat.label}!"
+                                    message = appContext.getString(R.string.audio_extracted, targetFormat.label)
                                 )
                             },
                             onFailure = { err ->
-                                processState = ProcessState.Error(err.localizedMessage ?: "Failed to extract audio")
+                                processState = ProcessState.Error(err.localizedMessage ?: appContext.getString(R.string.audio_failed))
                             }
                         )
                     }
@@ -281,7 +283,7 @@ fun AudioExtractScreen(
             ) {
                 Icon(imageVector = Icons.Default.Audiotrack, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Extract ${targetFormat.name}", color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.audio_extract_button, targetFormat.name), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentVideo)
@@ -300,7 +302,7 @@ fun AudioExtractScreen(
                     chainActions = if (onNavigateToTool != null) {
                         listOf(
                             ToolChainAction(
-                                label = "Calculate Hash",
+                                label = stringResource(R.string.chain_calc_hash),
                                 icon = Icons.Default.Fingerprint,
                                 onClick = {
                                     val uri = FileUtils.getContentUri(context, success.outputFile)

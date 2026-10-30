@@ -1,19 +1,32 @@
 package com.omniforge.apparat.feature.home
 
+import com.omniforge.apparat.R
 import com.omniforge.apparat.core.model.ALL_TOOLS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 class HomeSearchTest {
 
+    /** The English strings, keyed by resource id, read straight from values/strings.xml. */
+    private val english: Map<Int, String> by lazy {
+        val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(File("src/main/res/values/strings.xml"))
+        val nodes = doc.getElementsByTagName("string")
+        val byName = (0 until nodes.length).associate { i ->
+            val node = nodes.item(i)
+            node.attributes.getNamedItem("name").nodeValue to node.textContent
+        }
+        R.string::class.java.fields.mapNotNull { field ->
+            byName[field.name]?.let { field.getInt(null) to it }
+        }.toMap()
+    }
+
     private fun searchTools(query: String) = ALL_TOOLS.filter { tool ->
         val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-        tokens.isEmpty() || tokens.all { token ->
-            tool.title.contains(token, ignoreCase = true) ||
-            tool.description.contains(token, ignoreCase = true) ||
-            tool.keywords.any { it.contains(token, ignoreCase = true) }
-        }
+        tokens.isEmpty() || tokens.all { token -> tool.matches(token) { english.getValue(it) } }
     }
 
     @Test

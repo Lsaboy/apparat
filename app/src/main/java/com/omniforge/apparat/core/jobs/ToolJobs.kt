@@ -1,5 +1,6 @@
 package com.omniforge.apparat.core.jobs
 
+import com.omniforge.apparat.R
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -120,7 +121,7 @@ object ToolJobs {
                 exclusive.run(
                     group = VIDEO_ENCODE_GROUP,
                     onWait = {
-                        setProcessState(key, ProcessState.Processing(0f, "Waiting for the other video job to finish..."))
+                        setProcessState(key, ProcessState.Processing(0f, appContext.getString(R.string.video_wait)))
                     }
                 ) { block(appContext) }
             } else {
