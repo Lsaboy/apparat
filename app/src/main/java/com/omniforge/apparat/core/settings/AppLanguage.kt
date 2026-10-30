@@ -22,6 +22,7 @@ object AppLanguage {
         "bn" to "বাংলা",
         "ta" to "தமிழ்",
         "te" to "తెలుగు",
+        "mr" to "मराठी",
     )
     val TAGS = listOf(SYSTEM) + NATIVE_NAMES.keys
 
