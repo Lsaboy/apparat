@@ -261,3 +261,16 @@ the two L items after it add their strings in both languages.
   page toolbar, and a recorded scanner run (corner loupe, Reset, Colour scan 651 KB, −90%) all read
   well. No new bugs. Still open: the scanner has no automatic edge detection, and the red filled
   info icon on PDF screens reads a little like an error badge.
+
+- **Indian languages finished (branch `suggestions`):** Malayalam and Punjabi join Bengali, Tamil,
+  Telugu, Marathi, Gujarati and Kannada, one commit each (strings, `NATIVE_NAMES`, `locales_config.xml`).
+  All eight are machine translations and need a native speaker's review. Urdu (RTL untested) and
+  Odia are left out; `scripts/translations.py` can add them. Unit tests pass after each language.
+- **Spot checks on the emulator (2026-10-31, partial):** Telugu, Malayalam and Punjabi Home and
+  Punjabi Settings render with no clipped text (long tool titles in the Malayalam/Tamil grid end in
+  an ellipsis, as in the other languages); the language dialog lists all 11 choices on screen;
+  "Same as phone" after picking Punjabi clears the app locale and shows English; an app locale
+  list `ta-IN,hi-IN` shows Tamil; scanner edge detection found the page on a cloth-and-objects
+  photo and fell back to the full frame with the "couldn't find" note on a page-less wood photo;
+  the blue info icon shows on Protect PDF in dark mode. **Not done in this run:** every tool end to
+  end with output files pulled and inspected, and the Hindi WEBP label.
