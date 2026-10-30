@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
@@ -542,21 +543,40 @@ fun ToolJobLifecycle(jobKey: String) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(jobKey, lifecycleOwner) {
+        val lifecycle = lifecycleOwner.lifecycle
+        waitingToLeave.remove(jobKey)?.let { (old, observer) -> old.removeObserver(observer) }
         ToolJobs.onScreenOpened(jobKey)
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START -> ToolJobs.onScreenShown(context, jobKey)
-                Lifecycle.Event.ON_STOP -> ToolJobs.onScreenHidden(jobKey)
-                else -> Unit
+        val observer = object : LifecycleEventObserver {
+            override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                when (event) {
+                    Lifecycle.Event.ON_START -> ToolJobs.onScreenShown(context, jobKey)
+                    Lifecycle.Event.ON_STOP -> ToolJobs.onScreenHidden(jobKey)
+                    Lifecycle.Event.ON_DESTROY -> {
+                        lifecycle.removeObserver(this)
+                        waitingToLeave.remove(jobKey)
+                        ToolJobs.onScreenLeft(jobKey)
+                    }
+                    else -> Unit
+                }
             }
         }
-        lifecycleOwner.lifecycle.addObserver(observer)
+        lifecycle.addObserver(observer)
         onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            ToolJobs.onScreenLeft(jobKey)
+            if (lifecycle.currentState == Lifecycle.State.DESTROYED) {
+                lifecycle.removeObserver(observer)
+                ToolJobs.onScreenLeft(jobKey)
+            } else {
+                // A chain action opened another tool on top. This screen is still on the back
+                // stack, so keep its file and result for when the user comes back, and let go
+                // only once it's popped.
+                waitingToLeave[jobKey] = lifecycle to observer
+            }
         }
     }
 }
+
+/** Tools covered by another screen, with the observer that will clear them once they're popped. */
+private val waitingToLeave = mutableMapOf<String, Pair<Lifecycle, LifecycleEventObserver>>()
 
 @Composable
 fun FileSelectionCard(
