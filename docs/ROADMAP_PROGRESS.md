@@ -240,3 +240,6 @@ the two L items after it add their strings in both languages.
 - **Custom preset form starts calm:** opening the form used to greet you with "Give the preset a
   name" in red before anything was typed. An untouched form now shows the grey KB hint, with Save
   still disabled; the error appears as soon as any box has text. Checked on the emulator.
+- **Ink chips show the ink:** in the signature pad the picked chip fills with the PDF accent red,
+  so "Blue" looked red. Each chip now carries a small swatch of its ink colour. Checked on the
+  emulator with both inks picked.
