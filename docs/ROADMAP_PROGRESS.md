@@ -223,3 +223,12 @@ the two L items after it add their strings in both languages.
   emulator: a tilted test page cropped and scanned in B&W came out 424 KB (93% smaller), sent to
   Photos to PDF and Shrink Photo, with back keeping the scan both times and closing the tool still
   clearing it.
+
+### Suggestions (branch `suggestions`, one commit each; keep what you like)
+
+- **Search ranking:** tools named for the search now come ahead of tools that only mention it.
+  "portal" used to list Shrink Photo before Portal Photo Maker because both descriptions mention
+  portals; "sign" now puts Sign PDF first. Ties keep the usual order. In Hindi an English search
+  word never matches the Devanagari titles, so the order stays as before there.
+- **Shrink Photo naming:** Home called it "Shrink Photo" and its screen "Shrink Image". Both now say
+  Shrink Photo, matching Batch Photo Shrink and Portal Photo Maker. Hindi already used one name.
