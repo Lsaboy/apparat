@@ -52,7 +52,7 @@
     <string name="tool_images_to_pdf">Photos to PDF</string>
     <string name="tool_images_to_pdf_desc">Combine photos into one A4 PDF, in the order you choose.</string>
     <string name="tool_image_shrink_short">Shrink Photo</string>
-    <string name="tool_image_shrink">Shrink Image</string>
+    <string name="tool_image_shrink">Shrink Photo</string>
     <string name="tool_image_shrink_desc">Shrink a photo under a size limit (e.g. 50 KB for portals), or set quality and resolution yourself.</string>
     <string name="tool_image_batch_shrink_short">Batch Shrink</string>
     <string name="tool_image_batch_shrink">Batch Photo Shrink</string>

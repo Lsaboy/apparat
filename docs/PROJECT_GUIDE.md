@@ -18,7 +18,7 @@ app has no internet permission. 21 tools in 4 categories:
 |---|---|
 | **PDF** | Remove PDF Password · Compress PDF · Split PDF · Merge PDFs · PDF to Images · Photos to PDF |
 | **Video & audio** | Video Shrinker · Trim & Mute · Burn Subtitles · Video to GIF · Convert to MP4 · Extract Audio |
-| **Photo** | Shrink Image (manual or **target size in KB**) · Document Scanner · Palette Extractor · Convert Image · EXIF Metadata Stripper |
+| **Photo** | Shrink Photo (manual or **target size in KB**) · Document Scanner · Palette Extractor · Convert Image · EXIF Metadata Stripper |
 | **Utilities** | QR Code Studio (text, Wi-Fi, UPI, vCard) · Checksum & Hash Verifier · JSON Formatter · Base64 Studio |
 
 Ways in: the Home grid/list (search, categories, 4 quick shortcuts), Android's share menu (one
@@ -84,7 +84,7 @@ shortcuts, and "Continue with…" chaining from one tool's result into another.
   survives rotation and leaving the screen while a job runs, and is dropped when the user leaves a
   tool with nothing running.
 - **Process death:** if Android kills the app in the background, the finished result of the 10
-  single-output tools (PDF ×4, Shrink Image, Video ×5) is restored when Android brings the screen
+  single-output tools (PDF ×4, Shrink Photo, Video ×5) is restored when Android brings the screen
   back (`ToolJobs.restorableKeys`). A fresh launch forgets old results.
 
 ### 3.2 Background jobs

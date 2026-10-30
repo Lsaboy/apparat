@@ -51,7 +51,7 @@ class ToolScreensSmokeTest(private val route: String, private val title: String)
             "video_to_gif" to "Video to GIF",
             "video_convert" to "Convert to MP4",
             "audio_extract" to "Extract Audio from Video",
-            "image_shrink" to "Shrink Image",
+            "image_shrink" to "Shrink Photo",
             "image_batch_shrink" to "Batch Photo Shrink",
             "portal_photo" to "Portal Photo Maker",
             "document_scan" to "Document Scanner",
