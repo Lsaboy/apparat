@@ -133,6 +133,7 @@ fun HomeScreen(
     }
 
     val filteredTools = remember(searchQuery, selectedCategory, compatibleCategory, sharedUri, context) {
+        val tokens = searchQuery.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
         ALL_TOOLS.filter { tool ->
             val matchesCategory = when {
                 sharedUri != null && compatibleCategory == null -> {
@@ -150,13 +151,12 @@ fun HomeScreen(
                 else -> true
             }
 
-            val tokens = searchQuery.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
             val matchesQuery = tokens.isEmpty() || tokens.all { token ->
                 tool.matches(token) { context.getString(it) }
             }
 
             matchesCategory && matchesQuery
-        }
+        }.sortedBy { tool -> tool.titleMisses(tokens) { context.getString(it) } }
     }
 
     Scaffold(

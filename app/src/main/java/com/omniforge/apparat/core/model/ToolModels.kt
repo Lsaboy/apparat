@@ -36,6 +36,11 @@ data class ToolItem(
             text(shortTitle).contains(token, ignoreCase = true) ||
             text(description).contains(token, ignoreCase = true) ||
             keywords.any { it.contains(token, ignoreCase = true) }
+
+    /** How many of [tokens] are not in the title, so tools named for a search come before ones that only mention it. */
+    fun titleMisses(tokens: List<String>, text: (Int) -> String): Int = tokens.count { token ->
+        !text(title).contains(token, ignoreCase = true) && !text(shortTitle).contains(token, ignoreCase = true)
+    }
 }
 
 sealed interface ProcessState {

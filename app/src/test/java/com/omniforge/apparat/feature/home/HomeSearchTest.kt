@@ -24,9 +24,17 @@ class HomeSearchTest {
         }.toMap()
     }
 
-    private fun searchTools(query: String) = ALL_TOOLS.filter { tool ->
+    private fun searchTools(query: String): List<com.omniforge.apparat.core.model.ToolItem> {
         val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-        tokens.isEmpty() || tokens.all { token -> tool.matches(token) { english.getValue(it) } }
+        return ALL_TOOLS.filter { tool ->
+            tokens.isEmpty() || tokens.all { token -> tool.matches(token) { english.getValue(it) } }
+        }.sortedBy { it.titleMisses(tokens) { id -> english.getValue(id) } }
+    }
+
+    @Test
+    fun titleMatchesComeFirst() {
+        assertEquals("portal_photo", searchTools("portal").first().id)
+        assertEquals("pdf_sign", searchTools("sign").first().id)
     }
 
     @Test
