@@ -643,25 +643,29 @@ object ImageEngine {
             val scaled = Bitmap.createScaledBitmap(original, 64, 64, true)
             if (scaled != original) original.recycle()
 
-            val colorCounts = mutableMapOf<Int, Int>()
+            // Buckets group near-identical colours; each is reported as the average of what fell in it.
+            class Bucket(var count: Int = 0, var r: Long = 0, var g: Long = 0, var b: Long = 0)
+            val buckets = mutableMapOf<Int, Bucket>()
             for (x in 0 until scaled.width step 2) {
                 for (y in 0 until scaled.height step 2) {
                     val pixel = scaled.getPixel(x, y)
                     if ((pixel ushr 24) < 128) continue // mostly transparent: not a visible colour
-                    // Quantize to reduce subtle variations
-                    val r = (pixel shr 16 and 0xFF) / 16 * 16
-                    val g = (pixel shr 8 and 0xFF) / 16 * 16
-                    val b = (pixel and 0xFF) / 16 * 16
-                    val quantized = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
-                    colorCounts[quantized] = (colorCounts[quantized] ?: 0) + 1
+                    val r = pixel shr 16 and 0xFF
+                    val g = pixel shr 8 and 0xFF
+                    val b = pixel and 0xFF
+                    val bucket = buckets.getOrPut((r / 16 shl 8) or (g / 16 shl 4) or (b / 16)) { Bucket() }
+                    bucket.count++
+                    bucket.r += r
+                    bucket.g += g
+                    bucket.b += b
                 }
             }
             scaled.recycle()
 
-            colorCounts.entries
-                .sortedByDescending { it.value }
+            buckets.values
+                .sortedByDescending { it.count }
                 .take(count)
-                .map { String.format("#%06X", (0xFFFFFF and it.key)) }
+                .map { String.format("#%02X%02X%02X", it.r / it.count, it.g / it.count, it.b / it.count) }
         }
     }
 }
