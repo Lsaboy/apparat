@@ -306,3 +306,15 @@ Tested on the emulator, with outputs pulled and checked with `pdfinfo`, `pdftote
 - **Fixed:** the keyboard pushed the header under the status bar, cut off the focused field and left buttons out of reach, across all tools (`1cc5b40`). Rechecked on PDF to Images, Protect and QR Code Studio only.
 - **Fixed:** QR chips no longer wrap mid-word, switches keep a 12dp gap, and the Malayalam Replace Original label fits. Checked in English, Tamil and Malayalam where relevant.
 - **Open:** the home filter resets to ALL after leaving a tool. Translations still need a native speaker's review.
+- **Remaining utilities, tested after the emulator freed up (2026-11-01):**
+  - Convert Image: JPG to PNG is pixel-identical; JPG to WEBP keeps the size and looks close (mean
+    difference under 2 of 255). PNG to JPG was not checked.
+  - QR Studio: the saved UPI code decodes with ZXing to a correct `upi://pay` link, with `&` and spaces
+    in the note encoded.
+  - Hash Verifier: MD5, SHA-1, SHA-256 and SHA-512 match coreutils for a file, and MD5 and SHA-256 for
+    text; right and altered hashes both get the correct verdict.
+  - JSON: key order, `1.10` and a 20-digit number survive prettify and minify; errors give line and column.
+  - Base64: encoding and decoding to a PNG file are correct. **Fixed:** invalid text decoded to junk
+    bytes, and URL-safe text decoded wrongly in Standard mode. Unit tests 250/250.
+- **Still not checked on screen:** PNG to JPG, the Hindi WEBP label and the info icons in light and dark.
+  Another app's test took over emulator-5556 midway, so this run stopped using it.
