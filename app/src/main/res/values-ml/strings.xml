@@ -199,7 +199,7 @@
     <string name="continue_with">ഇതുമായി തുടരുക…</string>
     <string name="output_save_mode">ഔട്ട്പുട്ട് സേവ് രീതി</string>
     <string name="new_copy">പുതിയ പകർപ്പ്</string>
-    <string name="replace_original">ഒറിജിനൽ മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="replace_original">ഒറിജിനൽ മാറ്റുക</string>
     <string name="output_format">ഔട്ട്പുട്ട് ഫോർമാറ്റ്</string>
     <string name="mp_warning">ഈ ഫോട്ടോ %1$s MP ആണ്. ഈ ഫോണിന്റെ മെമ്മറിക്ക് ഇണങ്ങാൻ ഏകദേശം %2$s MP ആയി സേവ് ചെയ്യും.</string>
 
