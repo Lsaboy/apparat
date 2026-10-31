@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -155,15 +156,16 @@ fun QrStudioScreen(
 
             // Template Selector Row
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 QrTemplate.values().forEach { template ->
                     FilterChip(
                         selected = selectedTemplate == template,
                         onClick = { selectedTemplate = template },
-                        label = { Text(stringResource(template.label), fontSize = 12.sp) },
-                        modifier = Modifier.weight(1f),
+                        label = { Text(stringResource(template.label), fontSize = 12.sp, maxLines = 1) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = AccentUtility,
                             selectedLabelColor = onPrimaryForAccent(AccentUtility)
