@@ -130,6 +130,9 @@ object ImageEngine {
         runCatching {
             require(targetKb > 0) { "Target size must be greater than 0 KB" }
 
+            // A JPEG that already fits is kept: encoding it again makes it bigger and worse.
+            keepFittingJpeg(context, inputUri, targetKb * 1000L, stripExif)?.let { return@runCatching it }
+
             val originalBitmap = BitmapDecoder.decode(context, inputUri, maxDimension = maxDimension)
             val currentBitmap = if (originalBitmap.hasAlpha()) {
                 val composited = Bitmap.createBitmap(originalBitmap.width, originalBitmap.height, Bitmap.Config.ARGB_8888)
@@ -215,6 +218,24 @@ object ImageEngine {
 
             outputFile
         }
+    }
+
+    private fun keepFittingJpeg(context: Context, inputUri: Uri, limitBytes: Long, stripExif: Boolean): File? {
+        val mime = context.contentResolver.getType(inputUri)?.lowercase()
+        val ext = FileUtils.getFileName(context, inputUri).substringAfterLast('.', "").lowercase()
+        val isJpeg = mime in listOf("image/jpeg", "image/jpg") || ext in listOf("jpg", "jpeg", "jpe")
+        if (!isJpeg || FileUtils.getFileSize(context, inputUri) !in 1..limitBytes) return null
+
+        val outputFile = if (stripExif) {
+            stripExifAt(context, inputUri, BitmapDecoder.effectivePixelBudget(context))
+        } else {
+            FileUtils.createTempOutputFile(context, "target_kept", ".jpg").also { file ->
+                context.contentResolver.openInputStream(inputUri)?.use { input ->
+                    FileOutputStream(file).use { input.copyTo(it) }
+                } ?: throw java.io.IOException("Cannot read input: $inputUri")
+            }
+        }
+        return outputFile.takeIf { it.length() <= limitBytes } ?: run { outputFile.delete(); null }
     }
 
     data class PortalResult(
