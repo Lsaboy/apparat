@@ -9,7 +9,7 @@
     <string name="category_image_short">புகைப்படம்</string>
     <string name="category_utilities">விரைவுக் கருவிகள்</string>
     <string name="category_utilities_short">விரைவு</string>
-    <string name="tool_pdf_unlock_short">PDF-ஐத் திற</string>
+    <string name="tool_pdf_unlock_short">PDF பூட்டு நீக்கு</string>
     <string name="tool_pdf_unlock">PDF கடவுச்சொல்லை நீக்கு</string>
     <string name="tool_pdf_unlock_desc">நீங்கள் திறக்கக்கூடிய PDF-இலிருந்து கடவுச்சொல் அல்லது அச்சிடுதல்/நகலெடுத்தல் தடைகளை நீக்கவும்.</string>
     <string name="tool_pdf_protect_short">PDF பாதுகாப்பு</string>
@@ -84,9 +84,9 @@
     <string name="tool_base64_studio">Base64 ஸ்டுடியோ</string>
     <string name="tool_base64_studio_desc">Base64-ஐ என்கோட் அல்லது டிகோட் செய்யவும்; டிகோட் செய்த PDF, படங்களைக் கோப்புகளாகச் சேமிக்கலாம்.</string>
     <string name="badge_multi_split">பல பிரிப்பு</string>
-    <string name="badge_fast">வேகம்</string>
+    <string name="badge_fast">வேகமாக</string>
     <string name="badge_scan">ஸ்கேன்</string>
-    <string name="badge_palette">வண்ணங்கள்</string>
+    <string name="badge_palette">வண்ணத் தொகுப்பு</string>
     <string name="badge_privacy">தனியுரிமை</string>
     <string name="badge_sha256">SHA-256</string>
 
@@ -95,13 +95,13 @@
     <string name="home_tab_pdf">PDF</string>
     <string name="home_tab_video">வீடியோ</string>
     <string name="home_tab_photo">புகைப்படம்</string>
-    <string name="home_tab_utility">பயன்பாடு</string>
+    <string name="home_tab_utility">கருவிகள்</string>
     <string name="home_model_line">Model 69 // %1$d கருவிகள்</string>
     <string name="home_toggle_view">கட்டம் அல்லது பட்டியல் காட்சிக்கு மாற்று</string>
     <string name="home_settings">தனிப்பயனாக்கம் &amp; அமைப்புகள்</string>
     <string name="home_search_hint">&gt; கருவி அல்லது வடிவத்தைத் தேடு...</string>
     <string name="clear">அழி</string>
-    <string name="home_incoming_file">வரும் கோப்பு: %1$s</string>
+    <string name="home_incoming_file">வந்த கோப்பு: %1$s</string>
     <string name="home_pick_tool">செயலாக்கக் கருவியைத் தேர்ந்தெடுக்கவும்:</string>
     <string name="home_dismiss_shared">பகிர்ந்த கோப்பை நிராகரி</string>
     <string name="home_quick_shortcuts">விரைவு குறுக்குவழிகள்</string>
@@ -129,11 +129,11 @@
     <string name="save_overwrite">அசலை மாற்று</string>
     <string name="save_overwrite_desc">வடிவம் பொருந்தினால் அசல் கோப்பை அதே இடத்தில் மாற்றவும்</string>
     <string name="accent_orange">Braun ஆரஞ்சு</string>
-    <string name="accent_slate">Technical ஸ்லேட்</string>
+    <string name="accent_slate">ஸ்லேட் சாம்பல்</string>
     <string name="accent_blue">கோபால்ட் நீலம்</string>
-    <string name="accent_green">Instrument பச்சை</string>
-    <string name="accent_amber">Amber Indicator</string>
-    <string name="accent_red">Signal சிவப்பு</string>
+    <string name="accent_green">பச்சை</string>
+    <string name="accent_amber">மஞ்சள்</string>
+    <string name="accent_red">சிவப்பு</string>
 
     <!-- feature/settings/CustomizationScreen.kt -->
     <string name="settings_folder_unusable">Apparat அந்தக் கோப்புறையில் சேமிக்க முடியாது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.</string>
@@ -147,16 +147,16 @@
     <string name="settings_group_theme">01 // தீம் &amp; தோற்றம்</string>
     <string name="settings_appearance">தோற்றம்</string>
     <string name="settings_theme_system">சிஸ்டம்</string>
-    <string name="settings_theme_light">வெளிர்</string>
+    <string name="settings_theme_light">வெளிச்சம்</string>
     <string name="settings_theme_dark">இருள்</string>
     <string name="settings_theme_system_desc">சிஸ்டம் தோற்றத்தைத் தானாகப் பின்பற்றுகிறது.</string>
     <string name="settings_theme_light_desc">Classic Ivory பயன்முறை அமைந்தது. பகல் வெளிச்சத்தில் தெளிவாகப் படிக்கலாம்.</string>
     <string name="settings_theme_dark_desc">Atelier Charcoal பயன்முறை அமைந்தது. கண்கூசாத ஸ்டுடியோ தோற்றம்.</string>
     <string name="settings_accent">முதன்மை வண்ணம்</string>
-    <string name="settings_accent_desc">%1$s: முகப்பு, அமைப்புகள், சேமி பொத்தான்கள், உரையாடல்களில் பயன்படும். ஒவ்வொரு கருவியும் அதன் வகை வண்ணத்தை வைத்திருக்கும் (சிவப்பு PDF, நீலம் வீடியோ, பச்சை புகைப்படம், மஞ்சள் பயன்பாடுகள்), அதனால் எளிதில் வேறுபடுத்தலாம்.</string>
+    <string name="settings_accent_desc">%1$s: முகப்பு, அமைப்புகள், சேமி பொத்தான்கள், உரையாடல்களில் பயன்படும். ஒவ்வொரு கருவியும் அதன் வகை வண்ணத்தை வைத்திருக்கும் (சிவப்பு PDF, நீலம் வீடியோ, பச்சை புகைப்படம், மஞ்சள் கருவிகள்), அதனால் எளிதில் வேறுபடுத்தலாம்.</string>
     <string name="settings_launcher_icon">செயலி ஐகான் // BENTO CALIPER</string>
     <string name="settings_icon_set">செயலி ஐகான் %1$s ஆக அமைந்தது</string>
-    <string name="settings_icon_desc">Bento Caliper Matrix, Apparat-இன் 4 கருவித் தூண்களைக் (ஆவணங்கள், வீடியோ, கிராபிக்ஸ், பயன்பாடு) காட்டுகிறது. Android 13+ டைனமிக் தீம் ஐகான்களை ஆதரிக்கிறது.</string>
+    <string name="settings_icon_desc">Bento Caliper Matrix, Apparat-இன் 4 கருவித் தூண்களைக் (ஆவணங்கள், வீடியோ, கிராபிக்ஸ், கருவிகள்) காட்டுகிறது. Android 13+ டைனமிக் தீம் ஐகான்களை ஆதரிக்கிறது.</string>
     <string name="settings_group_output">02 // வெளியீடு &amp; சேமிப்பு</string>
     <string name="settings_save_files_to">கோப்புகளைச் சேமிக்கும் இடம்</string>
     <string name="settings_folder_gone">நீங்கள் தேர்ந்தெடுத்த கோப்புறை இப்போது கிடைக்கவில்லை (நகர்த்தப்பட்டது, நீக்கப்பட்டது அல்லது அனுமதி நீக்கப்பட்டது). வேறொன்றைத் தேர்ந்தெடுக்கும் வரை கோப்புகள் Downloads/%1$s-இல் சேமிக்கப்படும்.</string>
@@ -319,9 +319,9 @@
     <string name="watermark">வாட்டர்மார்க்</string>
     <string name="text">உரை</string>
     <string name="watermark_hint">எ.கா. CONFIDENTIAL, DRAFT, COPY, அல்லது \"For KYC only\"</string>
-    <string name="small">சிறிய</string>
-    <string name="medium">நடுத்தர</string>
-    <string name="large">பெரிய</string>
+    <string name="small">சிறியது</string>
+    <string name="medium">நடுத்தரம்</string>
+    <string name="large">பெரியது</string>
     <string name="strength">அடர்த்தி</string>
     <string name="light">மெல்லிய</string>
     <string name="strong">அடர்</string>
@@ -432,7 +432,7 @@
     <!-- feature/image/PortalPhotoScreen.kt -->
     <string name="portal_cant_open">இந்தப் புகைப்படத்தைத் திறக்க முடியவில்லை</string>
     <string name="portal_select">புகைப்படம் அல்லது கையொப்பத்தைத் தேர்ந்தெடு</string>
-    <string name="portal_made_for">எதற்காக</string>
+    <string name="portal_made_for">இதற்காக</string>
     <string name="portal_custom">தனிப்பயன்</string>
     <string name="portal_own_preset">உங்கள் சொந்த முன்னமைப்பு.</string>
     <string name="portal_check_notice">அறிவிப்புகளுக்கு இடையே அளவுகள் மாறும்: அதிகாரப்பூர்வ அறிவிப்பைப் பார்க்கவும்.</string>
@@ -511,7 +511,7 @@
     <string name="qr_enter_text">உரை, URL அல்லது தரவை உள்ளிடவும்</string>
     <string name="qr_ssid">நெட்வொர்க் பெயர் (SSID)</string>
     <string name="qr_wifi_password">Wi-Fi கடவுச்சொல்</string>
-    <string name="qr_wifi_open">திறந்தது (இல்லை)</string>
+    <string name="qr_wifi_open">திறந்தது (கடவுச்சொல் இல்லை)</string>
     <string name="qr_upi_id">UPI ID / VPA (எ.கா. merchant@okhdfcbank)</string>
     <string name="qr_upi_invalid">UPI ID name@bank போல இருக்கும் (இடைவெளி இல்லாமல்). சரியாகும் வரை QR வராது.</string>
     <string name="qr_payee">பெறுநர் பெயர் (UPI செயலிகளுக்குத் தேவை)</string>
@@ -542,7 +542,7 @@
     <string name="pdf_original_kept_with">%1$s அசல் அப்படியே விடப்பட்டது; இந்த நகலை வைத்திருக்க கீழே சேமி என்பதைத் தட்டவும்.</string>
     <string name="pdf_compress_failed">PDF-ஐச் சுருக்க முடியவில்லை</string>
     <string name="pdf_compressing_streams">PDF ஸ்ட்ரீம்களைச் சுருக்குகிறது...</string>
-    <string name="pdf_password_kept_paren">(அசல் கடவுச்சொல் வைக்கப்பட்டது)</string>
+    <string name="pdf_password_kept_paren">(அசல் கடவுச்சொல் அப்படியே உள்ளது)</string>
     <string name="pdf_already_optimized">PDF ஏற்கெனவே மேம்படுத்தப்பட்டுள்ளது (%1$s) — மேலும் குறைக்க முடியவில்லை.</string>
     <string name="pdf_overwritten">அசல் PDF அதே இடத்தில் மாற்றப்பட்டது!</string>
     <string name="pdf_compressed">PDF வெற்றிகரமாகச் சுருக்கப்பட்டது!</string>
@@ -553,7 +553,7 @@
     <string name="pdf_target_missed">%1$s-க்குக் கீழ் கொண்டுவர முடியவில்லை. மிகக் குறைந்தது: %2$s.</string>
     <string name="pdf_target_rasterized">பக்கங்கள் படங்களாகச் சேமிக்கப்பட்டன, அதனால் உரையைத் தேர்ந்தெடுக்கவோ தேடவோ முடியாது.</string>
     <string name="pdf_target_no_password">நகலுக்குக் கடவுச்சொல் இல்லை.</string>
-    <string name="pdf_target_password_kept">அசல் கடவுச்சொல் வைக்கப்பட்டது.</string>
+    <string name="pdf_target_password_kept">அசல் கடவுச்சொல் அப்படியே உள்ளது.</string>
 
     <!-- feature/video/VideoShrinkScreen.kt -->
     <string name="video_preset_discord">Discord / சமூக ஊடகம் (சிறிய 720p)</string>
@@ -674,11 +674,11 @@
     <string name="unlock_select">கடவுச்சொல் உள்ள PDF-ஐத் தேர்ந்தெடு</string>
     <string name="unlock_checking">PDF என்க்ரிப்ஷன் நிலையைச் சரிபார்க்கிறது...</string>
     <string name="unlock_no_password">இந்த PDF-க்குக் கடவுச்சொல் இல்லை. ஏற்கெனவே திறந்துள்ளது, டிக்ரிப்ட் செய்யத் தேவையில்லை.</string>
-    <string name="unlock_restricted">இந்த PDF கடவுச்சொல் இல்லாமல் திறக்கும், ஆனால் தடைகள் உள்ளன. தடையில்லாத நகலை ஏற்றுமதி செய்ய கீழே திற என்பதைத் தட்டவும்.</string>
+    <string name="unlock_restricted">இந்த PDF கடவுச்சொல் இல்லாமல் திறக்கும், ஆனால் தடைகள் உள்ளன. தடையில்லாத நகலை ஏற்றுமதி செய்ய கீழே பூட்டு நீக்கு என்பதைத் தட்டவும்.</string>
     <string name="unlock_removing_restrictions">தடைகளை நீக்குகிறது...</string>
     <string name="unlock_restrictions_done">தடைகள் வெற்றிகரமாக நீக்கப்பட்டன!</string>
-    <string name="unlock_failed">PDF-ஐத் திறக்க முடியவில்லை</string>
-    <string name="unlock_button">PDF-ஐத் திறந்து ஏற்றுமதி செய்</string>
+    <string name="unlock_failed">PDF பூட்டை நீக்க முடியவில்லை</string>
+    <string name="unlock_button">PDF பூட்டை நீக்கி ஏற்றுமதி செய்</string>
     <string name="unlock_enter_password">PDF கடவுச்சொல்லை உள்ளிடவும்</string>
     <string name="unlock_explain">PDF-ஐ டிக்ரிப்ட் செய்து திறந்த நகலை ஏற்றுமதி செய்ய, தற்போதைய கடவுச்சொல்லை ஒருமுறை உள்ளிடவும்.</string>
     <string name="unlock_need_password">கடவுச்சொல்லை உள்ளிடவும்</string>
@@ -717,8 +717,8 @@
     <string name="base64_decode_error">டிகோட் பிழை: %1$s</string>
     <string name="base64_encode_mode">Base64 ஆக என்கோட் செய்</string>
     <string name="base64_decode_mode">Base64-இலிருந்து டிகோட் செய்</string>
-    <string name="base64_url_safe">URL-பாதுகாப்பு (- மற்றும் _)</string>
-    <string name="base64_url_safe_desc">URL-பாதுகாப்பு வடிவம் (+ மற்றும் /-க்குப் பதில் - மற்றும் _)</string>
+    <string name="base64_url_safe">URL-க்கு ஏற்றது (- மற்றும் _)</string>
+    <string name="base64_url_safe_desc">URL-க்கு ஏற்ற வடிவம் (+ மற்றும் /-க்குப் பதில் - மற்றும் _)</string>
     <string name="base64_standard_desc">நிலையான Base64 வடிவம் (+ மற்றும் /)</string>
     <string name="base64_input_text">உள்ளீட்டு உரை</string>
     <string name="base64_input_base64">உள்ளீட்டு Base64</string>
@@ -726,7 +726,7 @@
     <string name="base64_hint_encode">என்கோட் செய்ய உரையை உள்ளிடவும்...</string>
     <string name="base64_hint_decode">டிகோட் செய்ய Base64-ஐ ஒட்டவும்...</string>
     <string name="base64_invalid_input">தவறான Base64 உள்ளீடு</string>
-    <string name="base64_invalid">தவறான Base64 சரம்</string>
+    <string name="base64_invalid">தவறான Base64 உரை</string>
     <string name="base64_encode">என்கோட்</string>
     <string name="base64_decode">டிகோட்</string>
     <string name="base64_file_info">%1$s • வடிவம் %2$s</string>
@@ -820,7 +820,7 @@
     <string name="scan_bad_corners">மூலைகள் ஒன்றையொன்று கடக்கின்றன அல்லது மிக அருகில் உள்ளன. பக்கத்தின் நான்கு மூலைகளுக்கு இழுக்கவும்.</string>
     <string name="scan_preview_failed">இந்தப் புகைப்படத்தைத் திறக்க முடியவில்லை</string>
     <string name="scan_style">ஸ்கேன் பாணி</string>
-    <string name="scan_mode_bw">க.வெ.</string>
+    <string name="scan_mode_bw">கருப்பு-வெள்ளை</string>
     <string name="scan_mode_gray">சாம்பல்</string>
     <string name="scan_mode_color">வண்ணம்</string>
     <string name="scan_mode_bw_hint">வெள்ளையில் கருப்பு எழுத்து. மிகச் சிறிய கோப்பு; படிவங்கள், அச்சிட்ட பக்கங்களுக்குச் சிறந்தது.</string>
@@ -875,7 +875,7 @@
     <string name="output_missing">வெளியீட்டுக் கோப்பு இல்லை</string>
     <string name="share_output">வெளியீட்டைப் பகிர்</string>
     <string name="share_n_files">%1$d கோப்புகளைப் பகிர்</string>
-    <string name="open_with">இதனுடன் திற</string>
+    <string name="open_with">இதன் மூலம் திற</string>
     <string name="no_app_to_open">இந்தக் கோப்பைத் திறக்க செயலி இல்லை</string>
     <string name="file_open_denied">கோப்பைத் திறக்க அனுமதி மறுக்கப்பட்டது</string>
     <string name="file_open_failed">கோப்பைத் திறக்க முடியவில்லை: %1$s</string>
