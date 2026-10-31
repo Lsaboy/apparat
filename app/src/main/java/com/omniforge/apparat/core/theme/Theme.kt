@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.omniforge.apparat.core.settings.AppLanguage
 import com.omniforge.apparat.core.settings.ThemeStyle
 
 fun onPrimaryForAccent(accent: Color): Color {
@@ -175,8 +176,12 @@ val InfoTint: Color
 /**
  * The monospace "industrial" label face. Indian scripts have no monospace glyphs, so there the words
  * fall back to a proportional font while the spaces stay monospace-wide, which leaves wide gaps
- * between words; only English labels get the monospace face.
+ * between words; only labels that end up in English get the monospace face.
  */
 val LabelFont: FontFamily
     @Composable @ReadOnlyComposable
-    get() = if (LocalConfiguration.current.locales[0].language == "en") FontFamily.Monospace else FontFamily.Default
+    get() {
+        // A phone language we have no strings for, such as French, still shows English.
+        val language = LocalConfiguration.current.locales[0].language
+        return if (language != "en" && language in AppLanguage.NATIVE_NAMES) FontFamily.Default else FontFamily.Monospace
+    }
