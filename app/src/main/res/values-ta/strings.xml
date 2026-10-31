@@ -433,6 +433,11 @@
     <string name="portal_cant_open">இந்தப் புகைப்படத்தைத் திறக்க முடியவில்லை</string>
     <string name="portal_select">புகைப்படம் அல்லது கையொப்பத்தைத் தேர்ந்தெடு</string>
     <string name="portal_made_for">இதற்காக</string>
+    <string name="portal_preset_passport">பாஸ்போர்ட்</string>
+    <string name="portal_preset_photo">%1$s புகைப்படம்</string>
+    <string name="portal_preset_signature">%1$s கையொப்பம்</string>
+    <string name="portal_preset_thumb">%1$s பெருவிரல் ரேகை</string>
+    <string name="portal_preset_declaration">%1$s உறுதிமொழி</string>
     <string name="portal_custom">தனிப்பயன்</string>
     <string name="portal_own_preset">உங்கள் சொந்த முன்னமைப்பு.</string>
     <string name="portal_check_notice">அறிவிப்புகளுக்கு இடையே அளவுகள் மாறும்: அதிகாரப்பூர்வ அறிவிப்பைப் பார்க்கவும்.</string>

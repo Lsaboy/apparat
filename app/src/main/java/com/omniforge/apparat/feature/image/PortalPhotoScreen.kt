@@ -235,7 +235,7 @@ fun PortalPhotoScreen(
                                 presetName = p.name
                                 processState = ProcessState.Idle
                             },
-                            label = { Text(p.name, fontSize = 12.sp) },
+                            label = { Text(presetLabel(context.resources, p), fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = AccentImage,
                                 selectedLabelColor = onPrimaryForAccent(AccentImage)
@@ -249,7 +249,7 @@ fun PortalPhotoScreen(
                     )
                 }
                 Text(
-                    text = "${preset.name}: ${presetSummary(context.resources, preset)}",
+                    text = "${presetLabel(context.resources, preset)}: ${presetSummary(context.resources, preset)}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -291,7 +291,7 @@ fun PortalPhotoScreen(
                 val formError = when {
                     untouched -> null
                     name.isEmpty() -> stringResource(R.string.portal_err_name)
-                    BUILT_IN_PORTAL_PRESETS.any { it.name.equals(name, ignoreCase = true) } -> stringResource(R.string.portal_err_taken)
+                    BUILT_IN_PORTAL_PRESETS.any { it.name.equals(name, ignoreCase = true) || presetLabel(context.resources, it).equals(name, ignoreCase = true) } -> stringResource(R.string.portal_err_taken)
                     else -> portalPresetError(w, h, minKb, maxKb)?.let { presetErrorText(it) }
                 }
                 Card(
@@ -417,7 +417,7 @@ fun PortalPhotoScreen(
                     val chosen = preset
                     val crop = fitCrop(image.width, image.height, chosen.aspect, frameScale, frameCx, frameCy)
                     ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_portal_photo)) { appContext ->
-                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.portal_making, chosen.name))
+                        processState = ProcessState.Processing(0.5f, appContext.getString(R.string.portal_making, presetLabel(appContext.resources, chosen)))
                         ImageEngine.makePortalPhoto(appContext, uri, crop, chosen).fold(
                             onSuccess = { result ->
                                 val notes = buildList {
@@ -451,7 +451,7 @@ fun PortalPhotoScreen(
             ) {
                 Icon(imageVector = Icons.Default.Badge, contentDescription = null, tint = LocalContentColor.current)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.portal_make, preset.name), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.portal_make, presetLabel(context.resources, preset)), color = LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
 
             ProcessStateView(state = processState, accentColor = AccentImage)
@@ -563,6 +563,19 @@ private fun CropFrame(
                 style = Stroke(2.dp.toPx())
             )
         }
+    }
+}
+
+/** A preset's name in the app's language. [PortalPreset.name] stays English: it also names the saved file. */
+private fun presetLabel(res: Resources, preset: PortalPreset): String {
+    if (preset.custom) return preset.name
+    val portal = preset.name.substringBefore(' ')
+    return when (preset.name.substringAfter(' ', "")) {
+        "photo" -> res.getString(R.string.portal_preset_photo, portal)
+        "signature" -> res.getString(R.string.portal_preset_signature, portal)
+        "thumb" -> res.getString(R.string.portal_preset_thumb, portal)
+        "declaration" -> res.getString(R.string.portal_preset_declaration, portal)
+        else -> res.getString(R.string.portal_preset_passport)
     }
 }
 

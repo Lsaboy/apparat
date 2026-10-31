@@ -433,6 +433,11 @@
     <string name="portal_cant_open">ಈ ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
     <string name="portal_select">ಫೋಟೋ ಅಥವಾ ಸಹಿ ಆರಿಸಿ</string>
     <string name="portal_made_for">ಯಾವುದಕ್ಕಾಗಿ</string>
+    <string name="portal_preset_passport">ಪಾಸ್‌ಪೋರ್ಟ್</string>
+    <string name="portal_preset_photo">%1$s ಫೋಟೋ</string>
+    <string name="portal_preset_signature">%1$s ಸಹಿ</string>
+    <string name="portal_preset_thumb">%1$s ಹೆಬ್ಬೆರಳಿನ ಗುರುತು</string>
+    <string name="portal_preset_declaration">%1$s ಘೋಷಣೆ</string>
     <string name="portal_custom">ನಿಮ್ಮದೇ</string>
     <string name="portal_own_preset">ನಿಮ್ಮ ಪ್ರೀಸೆಟ್.</string>
     <string name="portal_check_notice">ಪ್ರಕಟಣೆಗಳ ನಡುವೆ ಗಾತ್ರಗಳು ಬದಲಾಗುತ್ತವೆ: ಅಧಿಕೃತ ಪ್ರಕಟಣೆ ನೋಡಿ.</string>

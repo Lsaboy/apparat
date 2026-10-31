@@ -433,6 +433,11 @@
     <string name="portal_cant_open">ഈ ഫോട്ടോ തുറക്കാനായില്ല</string>
     <string name="portal_select">ഫോട്ടോയോ ഒപ്പോ തിരഞ്ഞെടുക്കുക</string>
     <string name="portal_made_for">ഇതിനായി</string>
+    <string name="portal_preset_passport">പാസ്‌പോർട്ട്</string>
+    <string name="portal_preset_photo">%1$s ഫോട്ടോ</string>
+    <string name="portal_preset_signature">%1$s ഒപ്പ്</string>
+    <string name="portal_preset_thumb">%1$s പെരുവിരലടയാളം</string>
+    <string name="portal_preset_declaration">%1$s ഡിക്ലറേഷൻ</string>
     <string name="portal_custom">ഇഷ്ടാനുസൃതം</string>
     <string name="portal_own_preset">നിങ്ങളുടെ സ്വന്തം പ്രീസെറ്റ്.</string>
     <string name="portal_check_notice">അറിയിപ്പുകൾക്കിടയിൽ വലുപ്പങ്ങൾ മാറും: ഔദ്യോഗിക അറിയിപ്പ് പരിശോധിക്കുക.</string>

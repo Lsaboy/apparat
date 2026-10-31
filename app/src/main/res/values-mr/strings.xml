@@ -433,6 +433,11 @@
     <string name="portal_cant_open">हा फोटो उघडला नाही</string>
     <string name="portal_select">फोटो किंवा सही निवडा</string>
     <string name="portal_made_for">कशासाठी</string>
+    <string name="portal_preset_passport">पासपोर्ट</string>
+    <string name="portal_preset_photo">%1$s फोटो</string>
+    <string name="portal_preset_signature">%1$s स्वाक्षरी</string>
+    <string name="portal_preset_thumb">%1$s अंगठ्याचा ठसा</string>
+    <string name="portal_preset_declaration">%1$s घोषणापत्र</string>
     <string name="portal_custom">तुमचे</string>
     <string name="portal_own_preset">तुमचा स्वतःचा प्रीसेट.</string>
     <string name="portal_check_notice">सूचनेनुसार आकार बदलतात: अधिकृत सूचना तपासा.</string>

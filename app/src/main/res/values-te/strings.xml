@@ -433,6 +433,11 @@
     <string name="portal_cant_open">ఈ ఫోటో తెరవలేకపోయింది</string>
     <string name="portal_select">ఫోటో లేదా సంతకం ఎంచుకోండి</string>
     <string name="portal_made_for">దేని కోసం</string>
+    <string name="portal_preset_passport">పాస్‌పోర్ట్</string>
+    <string name="portal_preset_photo">%1$s ఫోటో</string>
+    <string name="portal_preset_signature">%1$s సంతకం</string>
+    <string name="portal_preset_thumb">%1$s బొటనవేలి ముద్ర</string>
+    <string name="portal_preset_declaration">%1$s డిక్లరేషన్</string>
     <string name="portal_custom">మీ సొంతం</string>
     <string name="portal_own_preset">మీ స్వంత ప్రీసెట్.</string>
     <string name="portal_check_notice">నోటిఫికేషన్‌ను బట్టి పరిమాణాలు మారతాయి: అధికారిక నోటిఫికేషన్ చూడండి.</string>

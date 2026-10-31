@@ -434,6 +434,11 @@
     <string name="portal_cant_open">Couldn\'t open this photo</string>
     <string name="portal_select">Select Photo or Signature</string>
     <string name="portal_made_for">Made for</string>
+    <string name="portal_preset_passport">Passport</string>
+    <string name="portal_preset_photo">%1$s photo</string>
+    <string name="portal_preset_signature">%1$s signature</string>
+    <string name="portal_preset_thumb">%1$s thumb</string>
+    <string name="portal_preset_declaration">%1$s declaration</string>
     <string name="portal_custom">Custom</string>
     <string name="portal_own_preset">Your own preset.</string>
     <string name="portal_check_notice">Sizes change between notices: check the official notice.</string>
