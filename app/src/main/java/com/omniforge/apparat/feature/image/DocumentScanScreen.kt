@@ -261,11 +261,13 @@ fun DocumentScanScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val startingCorners = detected ?: DocScan.FULL_PAGE
+                    // Until the search for this photo finishes, what's in `detected` belongs to the last one.
+                    val found = detected?.takeIf { detectedFor == selectedUri }
+                    val startingCorners = found ?: DocScan.FULL_PAGE
                     Text(
                         text = stringResource(
                             when {
-                                detected != null && corners == detected -> R.string.scan_edges_found
+                                found != null && corners == found -> R.string.scan_edges_found
                                 detectedFor == selectedUri && detected == null && corners == DocScan.FULL_PAGE -> R.string.scan_edges_not_found
                                 else -> R.string.scan_crop_hint
                             }
