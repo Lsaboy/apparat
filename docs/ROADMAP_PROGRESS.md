@@ -293,3 +293,6 @@ the two L items after it add their strings in both languages.
   page edges, minor), EXIF Strip (only 3 tags left, no GPS). Fresh install shows the theme picker,
   then the form-tool shortcuts. Instrumented tests 35/35 before the last three fixes; unit tests
   248/248 after them.
+- **Not run by the scheduled run:** Convert Image, QR Studio with UPI, Hash Verifier, JSON and Base64,
+  the Hindi WEBP label on screen, and the info icons in light and dark. Both emulators were restarted
+  and then taken by another session's end-to-end and layout checks, and a third wouldn't fit in RAM.
