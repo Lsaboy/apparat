@@ -274,3 +274,22 @@ the two L items after it add their strings in both languages.
   photo and fell back to the full frame with the "couldn't find" note on a page-less wood photo;
   the blue info icon shows on Protect PDF in dark mode. **Not done in this run:** every tool end to
   end with output files pulled and inspected, and the Hindi WEBP label.
+
+- **Language reviews and follow-ups (2026-10-31, branch `suggestions`):** wording review of all nine
+  languages, one commit each (still machine work, not a native speaker's read). Fixes: the scanner no
+  longer offers the last photo's edges on a new photo; monospace labels survive an unsupported phone
+  language falling back to English; Malayalam "centre" no longer wraps mid-word; built-in portal
+  preset names are translated.
+- **Bugs found by end-to-end runs (scheduled run, 2026-10-31):**
+  - Video and audio exports carried 393 KB of padding each (an M4A went from 504 KB to 111 KB).
+    Lossless trim and WhatsApp shrink were re-run; ffmpeg decodes the results without error.
+  - Shrink Photo made a JPEG bigger when it already fitted (48 KB at a 200 KB limit became 75.7 KB).
+    It now keeps the original bytes, with GPS still removed. PNGs still convert to JPG.
+  - Palette reported bucket corners, not real colours (flat `#DC3C28` showed `#D03020`). It now
+    reports the average of each bucket, and the same photo shows `#DC3C28`.
+- **Verified with output files pulled and inspected (emulator):** Extract Audio (M4A, WAV), Photos to
+  PDF (reorder honoured), Shrink Photo (50 KB target gave 48 KB), Batch Shrink (3 photos under
+  100 KB, no GPS), Portal SSC photo (350×450, 49 KB), Scanner (edges found; thin dark line along two
+  page edges, minor), EXIF Strip (only 3 tags left, no GPS). Fresh install shows the theme picker,
+  then the form-tool shortcuts. Instrumented tests 35/35 before the last three fixes; unit tests
+  248/248 after them.
