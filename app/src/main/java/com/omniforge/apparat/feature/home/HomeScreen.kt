@@ -102,7 +102,7 @@ fun HomeScreen(
         val effectiveTools = if (selectedTools.isNotEmpty()) {
             selectedTools.take(4)
         } else {
-            ALL_TOOLS.filter { it.id in setOf("pdf_unlock", "video_trim", "image_shrink", "video_shrink") }
+            ALL_TOOLS.filter { it.id in AppSettings.DEFAULT_SHORTCUTS }
         }
         effectiveTools.map { tool ->
             QuickActionItem(

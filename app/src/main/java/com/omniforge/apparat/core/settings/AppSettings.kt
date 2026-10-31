@@ -43,6 +43,11 @@ val AppAccentSwatches = listOf(
 )
 
 class AppSettings(context: Context) {
+    companion object {
+        /** What a new phone shows first: the paperwork jobs people install this for. */
+        val DEFAULT_SHORTCUTS = setOf("pdf_shrink", "image_shrink", "portal_photo", "document_scan")
+    }
+
     private val prefs: SharedPreferences = context.applicationContext.getSharedPreferences("apparat_settings", Context.MODE_PRIVATE)
 
     var themeStyle: ThemeStyle
@@ -78,7 +83,7 @@ class AppSettings(context: Context) {
         set(value) = prefs.edit().putString("default_save_mode", value.name).apply()
 
     var enabledShortcuts: Set<String>
-        get() = prefs.getStringSet("enabled_shortcuts", setOf("pdf_unlock", "image_shrink", "video_shrink", "video_trim")) ?: emptySet()
+        get() = prefs.getStringSet("enabled_shortcuts", DEFAULT_SHORTCUTS) ?: emptySet()
         set(value) = prefs.edit().putStringSet("enabled_shortcuts", value).apply()
 
     var isGridView: Boolean
@@ -134,7 +139,7 @@ class AppSettings(context: Context) {
             val effectiveTools = if (selectedTools.isNotEmpty()) {
                 selectedTools
             } else {
-                com.omniforge.apparat.core.model.ALL_TOOLS.filter { it.id in setOf("pdf_unlock", "image_shrink", "video_shrink", "video_trim") }.take(4)
+                com.omniforge.apparat.core.model.ALL_TOOLS.filter { it.id in DEFAULT_SHORTCUTS }.take(4)
             }
 
             val iconRes = if (appIconVariant == AppIconVariant.CHARCOAL) com.omniforge.apparat.R.mipmap.ic_launcher_charcoal else com.omniforge.apparat.R.mipmap.ic_launcher
