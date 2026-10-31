@@ -19,6 +19,13 @@ base {
 }
 
 android {
+    // Library translations count as "languages the app has" when Android walks the phone's language
+    // list, so a phone set to Urdu then Hindi would pick Urdu and show English. Keep in step with
+    // res/xml/locales_config.xml.
+    androidResources {
+        localeFilters += listOf("en", "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa")
+    }
+
     namespace = "com.omniforge.apparat"
     compileSdk = 37
 

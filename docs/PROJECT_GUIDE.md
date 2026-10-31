@@ -270,7 +270,7 @@ resolution from the bitrate (≥2.5 Mbps → 720p, ≥1 Mbps → 480p, else 360p
 - **Translations:** `scripts/translations.py status` shows each language's gaps; `export <lang>`
   gives the missing strings as numbered lines, `import <lang> <file>` merges them back and refuses
   a line whose arguments differ from English. A new language also goes in
-  `res/xml/locales_config.xml` and `AppLanguage.NATIVE_NAMES`. All but Hindi are machine translations awaiting a native
+  `res/xml/locales_config.xml`, `AppLanguage.NATIVE_NAMES` and `localeFilters` in `app/build.gradle.kts`. All but Hindi are machine translations awaiting a native
   speaker's read.
 - **Performance** (S, Sonnet): add a Baseline Profile (`androidx.baselineprofile`) to cut first-
   scroll jank on Home; check Home in the `preview` build on the S26 first.

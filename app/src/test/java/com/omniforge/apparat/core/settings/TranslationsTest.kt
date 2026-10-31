@@ -39,9 +39,11 @@ class TranslationsTest {
     @Test
     fun everyOfferedLanguageIsDeclaredAndTranslated() {
         val config = File(res, "xml/locales_config.xml").readText()
+        val filters = File("build.gradle.kts").readLines().first { it.contains("localeFilters") }
         for (tag in AppLanguage.NATIVE_NAMES.keys) {
             assertTrue("$tag missing from locales_config", config.contains("android:name=\"$tag\""))
             if (tag != "en") assertTrue("$tag has no strings", File(res, "values-$tag/strings.xml").exists())
+            assertTrue("$tag missing from localeFilters", filters.contains("\"$tag\""))
         }
     }
 }
