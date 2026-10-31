@@ -1,7 +1,7 @@
 <resources>
 
     <!-- core/model/ToolModels.kt -->
-    <string name="category_pdf">PDF టూల్స్</string>
+    <string name="category_pdf">PDF సాధనాలు</string>
     <string name="category_pdf_short">PDF</string>
     <string name="category_video">వీడియో &amp; ఆడియో</string>
     <string name="category_video_short">వీడియో</string>
@@ -31,7 +31,7 @@
     <string name="tool_pdf_merge_desc">ఎన్నో PDFలను మీరు ఎంచుకున్న క్రమంలో ఒకటిగా కలపండి. పాస్‌వర్డ్ ఉన్న ఫైళ్లు కూడా సరే.</string>
     <string name="tool_pdf_to_images">PDF నుండి చిత్రాలు</string>
     <string name="tool_pdf_to_images_desc">PDF పేజీలను JPEG లేదా PNG చిత్రాలుగా సేవ్ చేయండి: అన్ని పేజీలు లేదా ఒక పరిధి, 150 లేదా 300 DPIలో.</string>
-    <string name="tool_video_shrink_short">వీడియో చిన్నది</string>
+    <string name="tool_video_shrink_short">వీడియో కుదించు</string>
     <string name="tool_video_shrink">వీడియో కుదింపు</string>
     <string name="tool_video_shrink_desc">Discord, WhatsApp, ఈమెయిల్ లేదా మీ రిజల్యూషన్ కోసం వీడియోలను కుదించండి.</string>
     <string name="tool_video_trim_short">వీడియో కట్</string>
@@ -50,17 +50,17 @@
     <string name="tool_audio_extract_desc">వీడియో శబ్దాన్ని M4A (చిన్నది) లేదా WAV (కుదించనిది)గా సేవ్ చేయండి.</string>
     <string name="tool_images_to_pdf">ఫోటోల నుండి PDF</string>
     <string name="tool_images_to_pdf_desc">ఫోటోలను మీరు ఎంచుకున్న క్రమంలో ఒకే A4 PDFగా కలపండి.</string>
-    <string name="tool_image_shrink_short">ఫోటో చిన్నది</string>
+    <string name="tool_image_shrink_short">ఫోటో కుదించు</string>
     <string name="tool_image_shrink">ఫోటో చిన్నది చేయండి</string>
     <string name="tool_image_shrink_desc">ఫోటోను పరిమాణ హద్దు లోపలికి తగ్గించండి (ఉదా. పోర్టల్స్ కోసం 50 KB), లేదా నాణ్యత, రిజల్యూషన్ మీరే సెట్ చేయండి.</string>
-    <string name="tool_image_batch_shrink_short">బ్యాచ్ చిన్నది</string>
-    <string name="tool_image_batch_shrink">ఎన్నో ఫోటోలు ఒకేసారి</string>
+    <string name="tool_image_batch_shrink_short">ఫోటోలు కుదించు</string>
+    <string name="tool_image_batch_shrink">ఎన్నో ఫోటోలు ఒకేసారి కుదించండి</string>
     <string name="tool_image_batch_shrink_desc">ఎన్నో ఫోటోలను ఒకే హద్దు లోపలికి ఒకేసారి తగ్గించండి, ఉదా. పోర్టల్ ఫారమ్ అడిగే ప్రతి పత్రం.</string>
     <string name="tool_portal_photo_short">పోర్టల్ ఫోటో</string>
     <string name="tool_portal_photo">పోర్టల్ ఫోటో మేకర్</string>
     <string name="tool_portal_photo_desc">పరీక్ష లేదా KYC పోర్టల్ అడిగే ఖచ్చితమైన పిక్సెల్ పరిమాణం, KB పరిధికి ఫోటో లేదా సంతకాన్ని కత్తిరించండి.</string>
     <string name="tool_document_scan_short">స్కాన్</string>
-    <string name="tool_document_scan">డాక్యుమెంట్ స్కానర్</string>
+    <string name="tool_document_scan">పత్రాల స్కానర్</string>
     <string name="tool_document_scan_desc">కెమెరా లేదా ఫోటోతో పత్రాన్ని స్కాన్ చేయండి: పేజీ వరకు కత్తిరించి, నేరుగా చేసి, నీడలు తీసేస్తుంది.</string>
     <string name="tool_palette_extractor_short">పాలెట్</string>
     <string name="tool_palette_extractor">పాలెట్ &amp; రంగుల సేకరణ</string>
@@ -95,7 +95,7 @@
     <string name="home_tab_pdf">PDF</string>
     <string name="home_tab_video">వీడియో</string>
     <string name="home_tab_photo">ఫోటో</string>
-    <string name="home_tab_utility">సాధనం</string>
+    <string name="home_tab_utility">ఉపకరణాలు</string>
     <string name="home_model_line">Model 69 // %1$d సాధనాలు</string>
     <string name="home_toggle_view">గ్రిడ్ లేదా జాబితా వీక్షణ మార్చండి</string>
     <string name="home_settings">అనుకూలీకరణ &amp; సెట్టింగ్‌లు</string>
@@ -153,10 +153,10 @@
     <string name="settings_theme_light_desc">Classic Ivory మోడ్ స్థిరం. పగటి వెలుతురులో చదవడానికి ఉత్తమం.</string>
     <string name="settings_theme_dark_desc">Atelier Charcoal మోడ్ స్థిరం. తక్కువ మెరుపుతో స్టూడియో ఫినిష్.</string>
     <string name="settings_accent">యాక్సెంట్ రంగు</string>
-    <string name="settings_accent_desc">%1$s: హోమ్, సెట్టింగ్‌లు, సేవ్ బటన్లు, డైలాగ్‌లకు వాడబడుతుంది. ప్రతి సాధనం తన వర్గం రంగును ఉంచుకుంటుంది (ఎరుపు PDF, నీలం వీడియో, ఆకుపచ్చ ఫోటో, ఆంబర్ సాధనాలు), కాబట్టి సులభంగా గుర్తించవచ్చు.</string>
+    <string name="settings_accent_desc">%1$s: హోమ్, సెట్టింగ్‌లు, సేవ్ బటన్లు, డైలాగ్‌లకు వాడబడుతుంది. ప్రతి సాధనం తన వర్గం రంగును ఉంచుకుంటుంది (ఎరుపు PDF, నీలం వీడియో, ఆకుపచ్చ ఫోటో, ఆంబర్ ఉపకరణాలు), కాబట్టి సులభంగా గుర్తించవచ్చు.</string>
     <string name="settings_launcher_icon">లాంచర్ ఐకాన్ // BENTO CALIPER</string>
     <string name="settings_icon_set">లాంచర్ ఐకాన్ %1$sగా సెట్ అయింది</string>
-    <string name="settings_icon_desc">Bento Caliper Matrix Apparat యొక్క 4 సాధన స్తంభాలను (పత్రాలు, వీడియో, గ్రాఫిక్స్, సాధనాలు) సూచిస్తుంది. Android 13+ డైనమిక్ థీమ్ ఐకాన్‌లకు మద్దతు ఉంది.</string>
+    <string name="settings_icon_desc">Bento Caliper Matrix Apparat యొక్క 4 సాధన స్తంభాలను (పత్రాలు, వీడియో, గ్రాఫిక్స్, ఉపకరణాలు) సూచిస్తుంది. Android 13+ డైనమిక్ థీమ్ ఐకాన్‌లకు మద్దతు ఉంది.</string>
     <string name="settings_group_output">02 // అవుట్‌పుట్ &amp; నిల్వ</string>
     <string name="settings_save_files_to">ఫైళ్లు ఇక్కడ సేవ్ చేయండి</string>
     <string name="settings_folder_gone">మీరు ఎంచుకున్న ఫోల్డర్ ఇప్పుడు అందుబాటులో లేదు (తరలించారు, తొలగించారు లేదా అనుమతి తీసేశారు). మరొకటి ఎంచుకునే వరకు ఫైళ్లు Downloads/%1$sలో సేవ్ అవుతాయి.</string>
@@ -284,7 +284,7 @@
     <string name="sign_failed">PDFపై సంతకం చేయలేకపోయింది</string>
     <string name="sign_save_failed">సంతకం సేవ్ కాలేదు</string>
     <string name="sign_remove_title">మీ సంతకం తీసివేయాలా?</string>
-    <string name="sign_remove_text">ఇది ఈ ఫోన్ నుండి తొలగించబడుతుంది. ఇప్పటికే సంతకం చేసిన PDFలలో అలాగే ఉంటుంది.</string>
+    <string name="sign_remove_text">ఇది ఈ ఫోన్ నుండి తొలగిపోతుంది. ఇప్పటికే సంతకం చేసిన PDFలలో అలాగే ఉంటుంది.</string>
     <string name="remove">తీసివేయండి</string>
     <string name="sign_yours">మీ సంతకం</string>
     <string name="sign_saved_desc">సేవ్ చేసిన మీ సంతకం</string>
@@ -309,7 +309,7 @@
     <string name="centre">మధ్య</string>
     <string name="right">కుడి</string>
     <string name="style">శైలి</string>
-    <string name="stamp_start_at">మొదలు</string>
+    <string name="stamp_start_at">దీనితో మొదలు</string>
     <string name="stamp_only_page_blank">ఉన్న ఒక్క పేజీ ఖాళీగా ఉంటుంది</string>
     <string name="stamp_first_blank_then">మొదటి పేజీ ఖాళీ, ఆపై %1$d నుండి %2$d</string>
     <string name="stamp_page_numbered">పేజీ నంబర్ %1$d</string>
@@ -368,7 +368,7 @@
     <string name="split_err_bad_page">తప్పు పేజీ నంబర్ \'%1$s\'</string>
     <string name="split_err_page_min">పేజీ నంబర్ 1 లేదా అంతకంటే ఎక్కువ ఉండాలి</string>
     <string name="split_err_page_too_far">పేజీ %1$d పత్రం పొడవును మించింది (%2$s)</string>
-    <string name="split_err_interval">సరైన వ్యవధి ఇవ్వండి (కనీసం 1 పేజీ)</string>
+    <string name="split_err_interval">సరైన పేజీల సంఖ్య ఇవ్వండి (కనీసం 1 పేజీ)</string>
     <string name="split_chunks_of">పత్రాన్ని %1$s భాగాలుగా విభజిస్తుంది</string>
     <string name="split_err_start">సరైన మొదటి పేజీ ఇవ్వండి</string>
     <string name="split_err_end">సరైన చివరి పేజీ ఇవ్వండి</string>
@@ -405,7 +405,7 @@
     <string name="p2i_action_all">అన్ని పేజీలను చిత్రాలుగా తీయండి</string>
     <string name="preparing_pdf">PDF సిద్ధం చేస్తోంది...</string>
     <string name="p2i_no_pages">PDFలో పేజీలు లేవు</string>
-    <string name="p2i_failed">PDF చూపలేకపోయింది</string>
+    <string name="p2i_failed">PDFను చిత్రాలుగా మార్చలేకపోయింది</string>
     <string name="p2i_no_valid_pages">తీయడానికి సరైన పేజీలు లేవు</string>
     <string name="p2i_rendering_page">పేజీ %1$d తయారవుతోంది (%3$dలో %2$d)…</string>
     <plurals name="p2i_will_extract">
@@ -433,7 +433,7 @@
     <string name="portal_cant_open">ఈ ఫోటో తెరవలేకపోయింది</string>
     <string name="portal_select">ఫోటో లేదా సంతకం ఎంచుకోండి</string>
     <string name="portal_made_for">దేని కోసం</string>
-    <string name="portal_custom">మీ ఇష్టం</string>
+    <string name="portal_custom">మీ సొంతం</string>
     <string name="portal_own_preset">మీ స్వంత ప్రీసెట్.</string>
     <string name="portal_check_notice">నోటిఫికేషన్‌ను బట్టి పరిమాణాలు మారతాయి: అధికారిక నోటిఫికేషన్ చూడండి.</string>
     <string name="portal_delete_preset">ప్రీసెట్ తొలగించండి</string>
@@ -456,13 +456,13 @@
     <string name="portal_upscaled">ఫ్రేమ్ %1$d × %2$d కంటే చిన్నది, కాబట్టి పెద్దది చేయబడింది, కొంచెం మసకగా కనిపించవచ్చు.</string>
     <string name="portal_failed">ఫోటో తయారు చేయలేకపోయింది</string>
     <string name="portal_make">%1$s తయారు చేయండి</string>
-    <string name="portal_crop_desc">క్రాప్ ఫ్రేమ్. కదపడానికి లాగండి, పరిమాణం మార్చడానికి పించ్ చేయండి.</string>
+    <string name="portal_crop_desc">కత్తిరించే ఫ్రేమ్. కదపడానికి లాగండి, పరిమాణం మార్చడానికి పించ్ చేయండి.</string>
     <string name="portal_kb_range">%1$d–%2$d KB</string>
     <string name="portal_kb_under">%1$d KB లోపు</string>
     <string name="portal_kb_over">%1$d KB పైన</string>
     <string name="portal_err_sides">వెడల్పు, ఎత్తు %1$d–%2$d px ఉండాలి</string>
     <string name="portal_err_kb">పరిమాణాలు 1–%1$d KB ఉండాలి</string>
-    <string name="portal_err_min_max">కనీసం గరిష్ఠం కంటే తక్కువ ఉండాలి</string>
+    <string name="portal_err_min_max">కనీస విలువ గరిష్ఠ విలువ కంటే తక్కువ ఉండాలి</string>
     <string name="reset">రీసెట్</string>
 
     <!-- feature/image/ImageShrinkScreen.kt -->
@@ -492,7 +492,7 @@
     <string name="shrink_optimizing">ఫోటో చిన్నది చేస్తోంది...</string>
     <string name="shrink_unreachable">%1$d KB చేరలేకపోయింది: ఈ ఫోటో కనీసం %2$s అవుతుంది. పెద్ద లక్ష్యం పెట్టండి.</string>
     <string name="shrink_already_under">ఇప్పటికే %1$d KB లోపు ఉంది (%2$s): తగ్గించాల్సిన అవసరం లేదు.</string>
-    <string name="shrink_already_optimized">చిత్రం ఇప్పటికే ఆప్టిమైజ్ అయింది (%1$s): ఇంకా తగ్గించలేము.</string>
+    <string name="shrink_already_optimized">చిత్రం ఇప్పటికే చిన్నగా ఉంది (%1$s): ఇంకా తగ్గించలేము.</string>
     <string name="shrink_overwritten">అసలు ఫోటోపైనే సేవ్ అయింది!</string>
     <string name="original_read_only_processed">పూర్తయింది! (అసలు ఫైల్ చదవడానికి మాత్రమే, కాపీ కోసం కింద సేవ్ ట్యాప్ చేయండి)</string>
     <string name="shrink_done_limit">%1$sకు తగ్గింది (హద్దు %2$d KB).</string>
@@ -511,7 +511,7 @@
     <string name="qr_enter_text">టెక్స్ట్, URL లేదా డేటా ఇవ్వండి</string>
     <string name="qr_ssid">నెట్‌వర్క్ పేరు (SSID)</string>
     <string name="qr_wifi_password">Wi-Fi పాస్‌వర్డ్</string>
-    <string name="qr_wifi_open">ఓపెన్ (లేదు)</string>
+    <string name="qr_wifi_open">ఓపెన్ (పాస్‌వర్డ్ లేదు)</string>
     <string name="qr_upi_id">UPI ID / VPA (ఉదా. merchant@okhdfcbank)</string>
     <string name="qr_upi_invalid">UPI ID name@bank లాగా ఉంటుంది (ఖాళీలు లేకుండా). సరైనది అయ్యే వరకు QR రాదు.</string>
     <string name="qr_payee">స్వీకర్త పేరు (UPI యాప్‌లకు అవసరం)</string>
@@ -543,7 +543,7 @@
     <string name="pdf_compress_failed">PDF కుదించలేకపోయింది</string>
     <string name="pdf_compressing_streams">PDF కుదిస్తోంది...</string>
     <string name="pdf_password_kept_paren">(అసలు పాస్‌వర్డ్ ఉంచబడింది)</string>
-    <string name="pdf_already_optimized">PDF ఇప్పటికే ఆప్టిమైజ్ అయింది (%1$s): ఇంకా తగ్గించలేము.</string>
+    <string name="pdf_already_optimized">PDF ఇప్పటికే చిన్నగా ఉంది (%1$s): ఇంకా తగ్గించలేము.</string>
     <string name="pdf_overwritten">అసలు PDFపైనే సేవ్ అయింది!</string>
     <string name="pdf_compressed">PDF కుదించబడింది!</string>
     <string name="pdf_compress_to">%1$s లోపు కుదించండి</string>
@@ -575,7 +575,7 @@
     <string name="output_codec">అవుట్‌పుట్ కోడెక్</string>
     <string name="preparing_video">వీడియో సిద్ధం చేస్తోంది...</string>
     <string name="video_codec_fallback">ఈ ఫోన్ %1$s ఎన్‌కోడర్ విఫలమైంది, కాబట్టి H.264గా సేవ్ అయింది.</string>
-    <string name="video_already_optimized">వీడియో ఇప్పటికే ఆప్టిమైజ్ అయింది (%1$s): ఇంకా తగ్గించలేము.</string>
+    <string name="video_already_optimized">వీడియో ఇప్పటికే చిన్నగా ఉంది (%1$s): ఇంకా తగ్గించలేము.</string>
     <string name="video_overwritten">అసలు వీడియోపైనే సేవ్ అయింది!</string>
     <string name="video_now_under">ఇప్పుడు %1$s, %2$s లోపు.</string>
     <string name="video_compressed">వీడియో కుదించబడింది!</string>
@@ -641,7 +641,7 @@
     <string name="gif_reading">వీడియో ఫ్రేమ్‌లు చదువుతోంది...</string>
     <string name="gif_created">యానిమేటెడ్ GIF తయారైంది!</string>
     <string name="gif_failed">GIF తయారు చేయలేకపోయింది</string>
-    <string name="gif_button">సున్నితమైన GIF తయారు చేయండి</string>
+    <string name="gif_button">స్మూత్ GIF తయారు చేయండి</string>
 
     <!-- feature/video/VideoCaptionScreen.kt -->
     <string name="caption_select_video">వీడియో ఫైల్ ఎంచుకోండి</string>
@@ -651,7 +651,7 @@
     <string name="caption_burning">సబ్‌టైటిల్స్ వీడియోలో కలుపుతోంది...</string>
     <string name="caption_done">సబ్‌టైటిల్స్ వీడియోలో కలిశాయి!</string>
     <string name="caption_failed">సబ్‌టైటిల్స్ కలపలేకపోయింది</string>
-    <string name="caption_button">సబ్‌టైటిల్స్ కలిపి ఎక్స్‌పోర్ట్ చేయండి</string>
+    <string name="caption_button">సబ్‌టైటిల్స్ కలిపి సేవ్ చేయండి</string>
 
     <!-- shared -->
     <string name="protect_select">రక్షించడానికి PDF ఎంచుకోండి</string>
@@ -678,7 +678,7 @@
     <string name="unlock_removing_restrictions">పరిమితులు తీసివేస్తోంది...</string>
     <string name="unlock_restrictions_done">పరిమితులు తీసివేయబడ్డాయి!</string>
     <string name="unlock_failed">PDF అన్‌లాక్ చేయలేకపోయింది</string>
-    <string name="unlock_button">PDF అన్‌లాక్ చేసి ఎక్స్‌పోర్ట్ చేయండి</string>
+    <string name="unlock_button">PDF అన్‌లాక్ చేసి సేవ్ చేయండి</string>
     <string name="unlock_enter_password">PDF పాస్‌వర్డ్ ఇవ్వండి</string>
     <string name="unlock_explain">PDF డీక్రిప్ట్ చేసి అన్‌లాక్ కాపీ పొందడానికి ప్రస్తుత పాస్‌వర్డ్ ఒకసారి ఇవ్వండి.</string>
     <string name="unlock_need_password">పాస్‌వర్డ్ ఇవ్వండి</string>
@@ -717,9 +717,9 @@
     <string name="base64_decode_error">డీకోడ్ లోపం: %1$s</string>
     <string name="base64_encode_mode">Base64కు ఎన్‌కోడ్ చేయండి</string>
     <string name="base64_decode_mode">Base64 నుండి డీకోడ్ చేయండి</string>
-    <string name="base64_url_safe">URL-సేఫ్ (- మరియు _)</string>
-    <string name="base64_url_safe_desc">URL-సేఫ్ ఫార్మాట్ (+ మరియు / బదులు - మరియు _)</string>
-    <string name="base64_standard_desc">సాధారణ Base64 ఫార్మాట్ (+ మరియు /)</string>
+    <string name="base64_url_safe">URL-సేఫ్ (-, _)</string>
+    <string name="base64_url_safe_desc">URL-సేఫ్ ఫార్మాట్ (+, / బదులు -, _)</string>
+    <string name="base64_standard_desc">సాధారణ Base64 ఫార్మాట్ (+, /)</string>
     <string name="base64_input_text">ఇన్‌పుట్ టెక్స్ట్</string>
     <string name="base64_input_base64">ఇన్‌పుట్ Base64</string>
     <string name="pasted">క్లిప్‌బోర్డ్ నుండి పేస్ట్ అయింది</string>
@@ -740,10 +740,10 @@
     <string name="exif_camera">కెమెరా</string>
     <string name="exif_timestamp">సమయం</string>
     <string name="exif_aperture">అపర్చర్ / ఎక్స్‌పోజర్</string>
-    <string name="exif_gps_coords">GPS నిరూపకాలు</string>
+    <string name="exif_gps_coords">GPS స్థాన వివరాలు</string>
     <string name="exif_no_location">లొకేషన్ దొరకలేదు</string>
     <string name="exif_none_found">EXIF మెటాడేటా లేదు</string>
-    <string name="exif_none_explain">ఈ ఫోటోలో కెమెరా వివరాలు, సమయం, GPS నిరూపకాలు లేవు. శుభ్రం చేస్తే ప్రైవేట్ ట్యాగ్‌లు లేని కాపీ వస్తుంది.</string>
+    <string name="exif_none_explain">ఈ ఫోటోలో కెమెరా వివరాలు, సమయం, GPS స్థాన వివరాలు లేవు. శుభ్రం చేస్తే ప్రైవేట్ ట్యాగ్‌లు లేని కాపీ వస్తుంది.</string>
     <string name="exif_stripping">మెటాడేటా అంతా తీసివేస్తోంది...</string>
     <string name="exif_done_overwrite">అసలు ఫోటో నుండే EXIF తీసివేయబడింది!</string>
     <string name="exif_done_read_only">మెటాడేటా తీసివేయబడింది! (అసలు ఫైల్ చదవడానికి మాత్రమే, కాపీ కోసం కింద సేవ్ ట్యాప్ చేయండి)</string>
