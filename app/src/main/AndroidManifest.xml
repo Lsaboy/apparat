@@ -25,6 +25,7 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@android:style/Theme.Material.NoActionBar">
 
             <!-- Deep link scheme for launcher shortcuts (not BROWSABLE: web pages can't open it) -->
