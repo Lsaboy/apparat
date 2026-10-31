@@ -2,6 +2,7 @@ package com.omniforge.apparat.engine.common
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.security.MessageDigest
@@ -167,5 +168,24 @@ class UtilityEngineTest {
         assertEquals(h, UtilityEngine.normalizeExpectedHash(h.chunked(2).joinToString(":")))
         assertEquals(h, UtilityEngine.normalizeExpectedHash(h.chunked(8).joinToString(" ")))
         assertEquals("not a hash", UtilityEngine.normalizeExpectedHash("  not a hash "))
+    }
+
+    @Test
+    fun `normalizeBase64 accepts both alphabets and line breaks`() {
+        assertEquals("Pj4+Pz8/", UtilityEngine.normalizeBase64("Pj4+Pz8/"))
+        assertEquals("Pj4+Pz8/", UtilityEngine.normalizeBase64("Pj4-Pz8_"))
+        assertEquals("QUJDRA==", UtilityEngine.normalizeBase64("QUJD\nRA=="))
+        assertEquals("QUJDRA", UtilityEngine.normalizeBase64("QUJDRA"))
+    }
+
+    @Test
+    fun `normalizeBase64 rejects text that is not Base64`() {
+        assertNull(UtilityEngine.normalizeBase64("hello world!!"))
+        assertNull(UtilityEngine.normalizeBase64("%%%%"))
+        assertNull(UtilityEngine.normalizeBase64(">>>???QUJD"))
+        assertNull(UtilityEngine.normalizeBase64("QUJDR")) // one leftover character can't encode a byte
+        assertNull(UtilityEngine.normalizeBase64("QUJD="))
+        assertNull(UtilityEngine.normalizeBase64("QU=JD"))
+        assertNull(UtilityEngine.normalizeBase64("QQ==="))
     }
 }

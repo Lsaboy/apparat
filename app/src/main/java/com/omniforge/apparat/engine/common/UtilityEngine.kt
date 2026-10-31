@@ -149,27 +149,36 @@ object UtilityEngine {
     }
 
     /**
-     * Decodes Base64 to raw bytes, supporting optional data-URL prefix and automatic flag fallback.
+     * Rewrites either Base64 alphabet (+/ or -_) to the standard one, dropping line breaks and spaces.
+     * Returns null if the text isn't Base64. android.util.Base64 can't catch this itself: it skips
+     * characters it doesn't know, so bad input decodes to wrong bytes instead of failing.
      */
-    fun decodeBase64ToBytes(input: String, urlSafe: Boolean = false): Result<ByteArray> = runCatching {
+    fun normalizeBase64(input: String): String? {
+        val compact = input.filterNot { it.isWhitespace() }.replace('-', '+').replace('_', '/')
+        val body = compact.trimEnd('=')
+        val padding = compact.length - body.length
+        val isValid = body.all { it in 'A'..'Z' || it in 'a'..'z' || it in '0'..'9' || it == '+' || it == '/' } &&
+            body.length % 4 != 1 &&
+            (padding == 0 || (padding <= 2 && compact.length % 4 == 0))
+        return if (isValid) compact else null
+    }
+
+    /**
+     * Decodes Base64 to raw bytes, supporting optional data-URL prefix and both alphabets.
+     */
+    fun decodeBase64ToBytes(input: String): Result<ByteArray> = runCatching {
         val clean = stripDataUrlPrefix(input)
         if (clean.isEmpty()) return@runCatching ByteArray(0)
 
-        val primaryFlags = if (urlSafe) Base64.URL_SAFE else Base64.DEFAULT
-        val fallbackFlags = if (urlSafe) Base64.DEFAULT else Base64.URL_SAFE
-
-        try {
-            Base64.decode(clean, primaryFlags)
-        } catch (_: IllegalArgumentException) {
-            Base64.decode(clean, fallbackFlags)
-        }
+        val normalized = requireNotNull(normalizeBase64(clean)) { "Not valid Base64" }
+        Base64.decode(normalized, Base64.DEFAULT)
     }
 
     /**
      * Decodes Base64 to UTF-8 text with strict validation. Throws if binary data is detected.
      */
-    fun decodeBase64(input: String, urlSafe: Boolean = false): Result<String> = runCatching {
-        val bytes = decodeBase64ToBytes(input, urlSafe).getOrThrow()
+    fun decodeBase64(input: String): Result<String> = runCatching {
+        val bytes = decodeBase64ToBytes(input).getOrThrow()
         if (bytes.isEmpty()) return@runCatching ""
 
         val decoder = Charsets.UTF_8.newDecoder()

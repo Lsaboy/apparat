@@ -77,19 +77,19 @@ fun Base64StudioScreen(
                     }
                 } else {
                     val clean = UtilityEngine.stripDataUrlPrefix(initialText)
-                    val byteResult = UtilityEngine.decodeBase64ToBytes(clean, urlSafe)
+                    val byteResult = UtilityEngine.decodeBase64ToBytes(clean)
                     byteResult.fold(
                         onSuccess = { bytes ->
                             val detected = UtilityEngine.detectBinaryType(bytes)
                             if (detected != null) {
-                                val textResult = UtilityEngine.decodeBase64(clean, urlSafe)
+                                val textResult = UtilityEngine.decodeBase64(clean)
                                 withContext(Dispatchers.Main) {
                                     detectedBinaryType = detected
                                     decodedBinaryBytes = bytes
                                     outputText = textResult.getOrDefault("")
                                 }
                             } else {
-                                val textResult = UtilityEngine.decodeBase64(clean, urlSafe)
+                                val textResult = UtilityEngine.decodeBase64(clean)
                                 withContext(Dispatchers.Main) {
                                     outputText = textResult.getOrElse { context.getString(R.string.base64_decode_error, it.localizedMessage.orEmpty()) }
                                     detectedBinaryType = null
@@ -99,7 +99,7 @@ fun Base64StudioScreen(
                         },
                         onFailure = { err ->
                             withContext(Dispatchers.Main) {
-                                outputText = context.getString(R.string.base64_decode_error, err.localizedMessage.orEmpty())
+                                outputText = context.getString(R.string.base64_invalid_input)
                                 detectedBinaryType = null
                                 decodedBinaryBytes = null
                             }
@@ -267,7 +267,7 @@ fun Base64StudioScreen(
                             }
                         } else {
                             val clean = UtilityEngine.stripDataUrlPrefix(textToProcess)
-                            val bytesResult = UtilityEngine.decodeBase64ToBytes(clean, urlSafe = urlSafe)
+                            val bytesResult = UtilityEngine.decodeBase64ToBytes(clean)
                             if (bytesResult.isFailure) {
                                 withContext(Dispatchers.Main) {
                                     outputText = context.getString(R.string.base64_invalid_input)
@@ -278,14 +278,14 @@ fun Base64StudioScreen(
                                 val bytes = bytesResult.getOrThrow()
                                 val binaryType = UtilityEngine.detectBinaryType(bytes)
                                 if (binaryType != null) {
-                                    val textResult = UtilityEngine.decodeBase64(clean, urlSafe = urlSafe)
+                                    val textResult = UtilityEngine.decodeBase64(clean)
                                     withContext(Dispatchers.Main) {
                                         detectedBinaryType = binaryType
                                         decodedBinaryBytes = bytes
                                         outputText = textResult.getOrDefault("")
                                     }
                                 } else {
-                                    val textResult = UtilityEngine.decodeBase64(clean, urlSafe = urlSafe)
+                                    val textResult = UtilityEngine.decodeBase64(clean)
                                     withContext(Dispatchers.Main) {
                                         detectedBinaryType = null
                                         decodedBinaryBytes = null
