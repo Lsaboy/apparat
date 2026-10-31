@@ -296,3 +296,13 @@ the two L items after it add their strings in both languages.
 - **Not run by the scheduled run:** Convert Image, QR Studio with UPI, Hash Verifier, JSON and Base64,
   the Hindi WEBP label on screen, and the info icons in light and dark. Both emulators were restarted
   and then taken by another session's end-to-end and layout checks, and a third wouldn't fit in RAM.
+
+## 2026-11-01: end-to-end test of the PDF tools, keyboard and layout fixes
+
+Tested on the emulator, with outputs pulled and checked with `pdfinfo`, `pdftotext` and image dimensions.
+
+- **Merge, Split, Organize, PDF to Images:** all pass, including a password-locked PDF. Merge reports a wrong password correctly. PDF to Images handled a 13 MB PDF at 300 DPI in 27 s with no crash.
+- **Fixed:** Split and PDF to Images kept old results ready to save after the settings changed (`5ac132f`, `0d8fea6`).
+- **Fixed:** the keyboard pushed the header under the status bar, cut off the focused field and left buttons out of reach, across all tools (`1cc5b40`). Rechecked on PDF to Images, Protect and QR Code Studio only.
+- **Fixed:** QR chips no longer wrap mid-word, switches keep a 12dp gap, and the Malayalam Replace Original label fits. Checked in English, Tamil and Malayalam where relevant.
+- **Open:** the home filter resets to ALL after leaving a tool. Translations still need a native speaker's review.
