@@ -114,7 +114,7 @@
     <string name="home_clear_caps">മായ്ക്കുക</string>
     <string name="home_show_fewer">കുറച്ച് കാണിക്കുക</string>
     <string name="home_show_all">എല്ലാം കാണിക്കുക (%1$d)</string>
-    <string name="ago_just_now">ഇപ്പോൾ</string>
+    <string name="ago_just_now">അൽപം മുമ്പ്</string>
     <string name="ago_minutes">%1$d മിനിറ്റ് മുമ്പ്</string>
     <string name="ago_hours">%1$d മണിക്കൂർ മുമ്പ്</string>
     <string name="home_share_result">%1$s ഫലം പങ്കിടുക</string>
@@ -122,13 +122,13 @@
 
     <!-- core/settings/AppSettings.kt -->
     <string name="theme_system">സിസ്റ്റം ഡിഫോൾട്ട്</string>
-    <string name="theme_light">ക്ലാസിക് ഐവറി</string>
-    <string name="theme_dark">അറ്റലിയർ ചാർക്കോൾ</string>
+    <string name="theme_light">Classic Ivory</string>
+    <string name="theme_dark">Atelier Charcoal</string>
     <string name="save_new_copy">പുതിയ പകർപ്പ് ഉണ്ടാക്കുക</string>
     <string name="save_new_copy_desc">ഒറിജിനൽ അതേപടി നിലനിർത്തി ഫലം പുതിയ ഫയലായി സേവ് ചെയ്യുക</string>
     <string name="save_overwrite">ഒറിജിനൽ മാറ്റുക</string>
     <string name="save_overwrite_desc">ഫോർമാറ്റ് ഒന്നാണെങ്കിൽ ഒറിജിനൽ ഫയൽ അതേ സ്ഥലത്ത് മാറ്റിസ്ഥാപിക്കുക</string>
-    <string name="accent_orange">ബ്രൗൺ ഓറഞ്ച്</string>
+    <string name="accent_orange">Braun ഓറഞ്ച്</string>
     <string name="accent_slate">ടെക്നിക്കൽ സ്ലേറ്റ്</string>
     <string name="accent_blue">കോബാൾട്ട് ബ്ലൂ</string>
     <string name="accent_green">ഇൻസ്ട്രുമെന്റ് ഗ്രീൻ</string>
@@ -150,8 +150,8 @@
     <string name="settings_theme_light">ലൈറ്റ്</string>
     <string name="settings_theme_dark">ഡാർക്ക്</string>
     <string name="settings_theme_system_desc">സിസ്റ്റത്തിന്റെ രൂപം സ്വയമേവ പിന്തുടരുന്നു.</string>
-    <string name="settings_theme_light_desc">ക്ലാസിക് ഐവറി മോഡ് ഉറപ്പിച്ചു. പകൽവെളിച്ചത്തിൽ മികച്ച വായനക്ഷമത.</string>
-    <string name="settings_theme_dark_desc">അറ്റലിയർ ചാർക്കോൾ മോഡ് ഉറപ്പിച്ചു. കണ്ണിന് ആയാസം കുറഞ്ഞ സ്റ്റുഡിയോ ഫിനിഷ്.</string>
+    <string name="settings_theme_light_desc">Classic Ivory മോഡ് ഉറപ്പിച്ചു. പകൽവെളിച്ചത്തിൽ മികച്ച വായനക്ഷമത.</string>
+    <string name="settings_theme_dark_desc">Atelier Charcoal മോഡ് ഉറപ്പിച്ചു. കണ്ണിന് ആയാസം കുറഞ്ഞ സ്റ്റുഡിയോ ഫിനിഷ്.</string>
     <string name="settings_accent">ആക്സന്റ് നിറം</string>
     <string name="settings_accent_desc">%1$s: ഹോം, ക്രമീകരണങ്ങൾ, സേവ് ബട്ടണുകൾ, ഡയലോഗുകൾ എന്നിവയിൽ ഉപയോഗിക്കുന്നു. ഓരോ ഉപകരണവും അതിന്റെ വിഭാഗ നിറം നിലനിർത്തുന്നു (ചുവപ്പ് PDF, നീല വീഡിയോ, പച്ച ഫോട്ടോ, ആമ്പർ ഉപകരണങ്ങൾ), അതുകൊണ്ട് അവയെ തിരിച്ചറിയാം.</string>
     <string name="settings_launcher_icon">ലോഞ്ചർ ഐക്കൺ // BENTO CALIPER</string>
@@ -199,13 +199,13 @@
     <string name="continue_with">ഇതുമായി തുടരുക…</string>
     <string name="output_save_mode">ഔട്ട്പുട്ട് സേവ് രീതി</string>
     <string name="new_copy">പുതിയ പകർപ്പ്</string>
-    <string name="replace_original">ഒറിജിനൽ മാറ്റുക</string>
+    <string name="replace_original">ഒറിജിനൽ മാറ്റിസ്ഥാപിക്കുക</string>
     <string name="output_format">ഔട്ട്പുട്ട് ഫോർമാറ്റ്</string>
     <string name="mp_warning">ഈ ഫോട്ടോ %1$s MP ആണ്. ഈ ഫോണിന്റെ മെമ്മറിക്ക് ഇണങ്ങാൻ ഏകദേശം %2$s MP ആയി സേവ് ചെയ്യും.</string>
 
     <!-- feature/settings/CustomizationScreen.kt -->
     <string name="settings_language">ഭാഷ</string>
-    <string name="settings_language_system">ഫോണിന്റേതുപോലെ</string>
+    <string name="settings_language_system">ഫോണിലെ ഭാഷ</string>
     <string name="process_text_qr">QR കോഡ് ഉണ്ടാക്കുക</string>
     <string name="process_text_json">JSON ഫോർമാറ്റ് ചെയ്യുക</string>
     <string name="process_text_base64">Base64 സ്റ്റുഡിയോ</string>
@@ -250,7 +250,7 @@
     <string name="sign_use">ഒപ്പ് ഉപയോഗിക്കുക</string>
 
     <!-- shared -->
-    <string name="incoming_shared_file">വന്ന പങ്കിട്ട ഫയൽ: %1$s</string>
+    <string name="incoming_shared_file">പങ്കിട്ട് വന്ന ഫയൽ: %1$s</string>
     <string name="job_running_switch">മറ്റൊരു ഫയലിൽ ഒരു ജോലി ഇപ്പോൾ നടക്കുന്നു. ഈ പുതിയ ഫയലിലേക്ക് മാറുക അല്ലെങ്കിൽ ഒഴിവാക്കുക.</string>
     <string name="switch_to_new_file">പുതിയ ഫയലിലേക്ക് മാറുക</string>
     <string name="dismiss">ഒഴിവാക്കുക</string>
@@ -309,8 +309,8 @@
     <string name="centre">മധ്യത്തിൽ</string>
     <string name="right">വലത്</string>
     <string name="style">ശൈലി</string>
-    <string name="stamp_start_at">ആരംഭിക്കേണ്ടത്</string>
-    <string name="stamp_only_page_blank">ഏക പേജ് ഒഴിച്ചിടുന്നു</string>
+    <string name="stamp_start_at">തുടങ്ങേണ്ട നമ്പർ</string>
+    <string name="stamp_only_page_blank">ഒരേയൊരു പേജ് ഒഴിച്ചിടുന്നു</string>
     <string name="stamp_first_blank_then">ആദ്യ പേജ് ഒഴിച്ചിട്ട്, പിന്നെ %1$d മുതൽ %2$d വരെ</string>
     <string name="stamp_page_numbered">പേജിന് %1$d എന്ന് നമ്പറിടും</string>
     <string name="stamp_numbers_run">നമ്പറുകൾ %1$d മുതൽ %2$d വരെ</string>
@@ -413,7 +413,7 @@
         <item quantity="other">%1$d പേജുകൾ എടുക്കും (%2$s)</item>
     </plurals>
     <plurals name="p2i_action_some">
-        <item quantity="one">%d പേജ് ചിത്രങ്ങളാക്കുക</item>
+        <item quantity="one">%d പേജ് ചിത്രമാക്കുക</item>
         <item quantity="other">%d പേജുകൾ ചിത്രങ്ങളാക്കുക</item>
     </plurals>
     <plurals name="p2i_done">
@@ -453,7 +453,7 @@
     <string name="portal_done_size">%1$d × %2$d px, %3$s (%4$s ബൈറ്റ്)</string>
     <string name="portal_done_limit">%1$s, പരിധി %2$s.</string>
     <string name="portal_padded">മികച്ച ഗുണനിലവാരത്തിൽ പോലും ഫോട്ടോ മാത്രം %1$d KB-യിൽ താഴെയായിരുന്നു, അതിനാൽ അധിക ബൈറ്റുകൾ ചേർത്തു. ചിത്രത്തിന് മാറ്റമില്ല.</string>
-    <string name="portal_upscaled">ഫ്രെയിം %1$d × %2$d-ൽ ചെറുതായിരുന്നു, അതിനാൽ വലുതാക്കി, മങ്ങിയതായി തോന്നാം.</string>
+    <string name="portal_upscaled">ഫ്രെയിം %1$d × %2$d-നേക്കാൾ ചെറുതായിരുന്നു, അതിനാൽ വലുതാക്കി, മങ്ങിയതായി തോന്നാം.</string>
     <string name="portal_failed">ഫോട്ടോ ഉണ്ടാക്കാനായില്ല</string>
     <string name="portal_make">%1$s ഉണ്ടാക്കുക</string>
     <string name="portal_crop_desc">ക്രോപ്പ് ഫ്രെയിം. നീക്കാൻ വലിക്കുക, വലുപ്പം മാറ്റാൻ പിഞ്ച് ചെയ്യുക.</string>
@@ -462,7 +462,7 @@
     <string name="portal_kb_over">%1$d KB-ൽ കൂടുതൽ</string>
     <string name="portal_err_sides">വീതിയും ഉയരവും %1$d–%2$d px ആയിരിക്കണം</string>
     <string name="portal_err_kb">വലുപ്പങ്ങൾ 1–%1$d KB ആയിരിക്കണം</string>
-    <string name="portal_err_min_max">കുറഞ്ഞത് കൂടിയതിനേക്കാൾ താഴെയായിരിക്കണം</string>
+    <string name="portal_err_min_max">കുറഞ്ഞ വലുപ്പം കൂടിയ വലുപ്പത്തേക്കാൾ താഴെയായിരിക്കണം</string>
     <string name="reset">റീസെറ്റ്</string>
 
     <!-- feature/image/ImageShrinkScreen.kt -->
@@ -511,7 +511,7 @@
     <string name="qr_enter_text">ടെക്സ്റ്റ്, URL, അല്ലെങ്കിൽ ഡാറ്റ നൽകുക</string>
     <string name="qr_ssid">നെറ്റ്‌വർക്ക് പേര് (SSID)</string>
     <string name="qr_wifi_password">Wi-Fi പാസ്‌വേഡ്</string>
-    <string name="qr_wifi_open">തുറന്നത് (ഇല്ല)</string>
+    <string name="qr_wifi_open">തുറന്നത് (പാസ്‌വേഡ് ഇല്ല)</string>
     <string name="qr_upi_id">UPI ID / VPA (ഉദാ. merchant@okhdfcbank)</string>
     <string name="qr_upi_invalid">UPI ID കാണുന്നത് name@bank പോലെയാണ് (സ്പേസ് ഇല്ല). ശരിയാകുംവരെ QR ഉണ്ടാകില്ല.</string>
     <string name="qr_payee">സ്വീകർത്താവിന്റെ പേര് (UPI ആപ്പുകൾക്ക് നിർബന്ധം)</string>
@@ -587,7 +587,7 @@
     <string name="trim_start_exceeds">ആരംഭ സമയം വീഡിയോയുടെ ദൈർഘ്യം (%1$sസെ) കവിയുന്നു</string>
     <string name="trim_enter_duration">ശരിയായ ദൈർഘ്യം നൽകുക</string>
     <string name="trim_duration_positive">ദൈർഘ്യം 0 സെക്കൻഡിൽ കൂടുതലായിരിക്കണം</string>
-    <string name="trim_end_exceeds">മുറിക്കൽ അവസാനം (%1$sസെ) വീഡിയോ ദൈർഘ്യം (%2$sസെ) കവിയുന്നു</string>
+    <string name="trim_end_exceeds">മുറിക്കുന്നതിന്റെ അവസാനം (%1$sസെ) വീഡിയോ ദൈർഘ്യം (%2$sസെ) കവിയുന്നു</string>
     <string name="trim_file_details">ദൈർഘ്യം: %1$sസെ • %2$s</string>
     <string name="trim_select">മുറിക്കാനോ നിശബ്ദമാക്കാനോ വീഡിയോ തിരഞ്ഞെടുക്കുക</string>
     <string name="trim_mute_only">ഓഡിയോ മാത്രം നിശബ്ദമാക്കുക</string>
@@ -635,7 +635,7 @@
     <string name="gif_select">GIF ഉണ്ടാക്കാൻ വീഡിയോ തിരഞ്ഞെടുക്കുക</string>
     <string name="gif_frame_rate">ഫ്രെയിം റേറ്റ്: %1$d FPS</string>
     <string name="gif_width">ഔട്ട്പുട്ട് വീതി: %1$dpx</string>
-    <string name="gif_start">ആരംഭ ഓഫ്സെറ്റ്: %1$sസെ (%2$sസെ ൽ)</string>
+    <string name="gif_start">തുടക്കം: %1$sസെ (%2$sസെ ൽ)</string>
     <string name="gif_duration">GIF ദൈർഘ്യം: %1$sസെ</string>
     <string name="gif_estimate">കണക്കാക്കിയ ഔട്ട്പുട്ട്: %1$d ഫ്രെയിമുകൾ (~%2$s)</string>
     <string name="gif_reading">വീഡിയോ ഫ്രെയിമുകൾ വായിക്കുന്നു...</string>
@@ -718,8 +718,8 @@
     <string name="base64_encode_mode">Base64 ലേക്ക് എൻകോഡ് ചെയ്യുക</string>
     <string name="base64_decode_mode">Base64 ൽ നിന്ന് ഡീകോഡ് ചെയ്യുക</string>
     <string name="base64_url_safe">URL-സേഫ് (- ഉം _ ഉം)</string>
-    <string name="base64_url_safe_desc">URL-സേഫ് ഫോർമാറ്റ് (+ ഉം / ഉം ഇല്ലാതെ - ഉം _ ഉം)</string>
-    <string name="base64_standard_desc">സാധാരണ Base64 ഫോർമാറ്റ് (+ ഉം /)</string>
+    <string name="base64_url_safe_desc">URL-സേഫ് ഫോർമാറ്റ് (+, / എന്നിവയ്ക്ക് പകരം -, _)</string>
+    <string name="base64_standard_desc">സാധാരണ Base64 ഫോർമാറ്റ് (+ ഉം / ഉം)</string>
     <string name="base64_input_text">ഇൻപുട്ട് ടെക്സ്റ്റ്</string>
     <string name="base64_input_base64">ഇൻപുട്ട് Base64</string>
     <string name="pasted">ക്ലിപ്പ്ബോർഡിൽ നിന്ന് പേസ്റ്റ് ചെയ്തു</string>
@@ -743,13 +743,13 @@
     <string name="exif_gps_coords">GPS കോർഡിനേറ്റുകൾ</string>
     <string name="exif_no_location">സ്ഥലം കണ്ടില്ല</string>
     <string name="exif_none_found">EXIF മെറ്റാഡാറ്റ കണ്ടില്ല</string>
-    <string name="exif_none_explain">ഈ ഫോട്ടോയിൽ ക്യാമറ വിവരങ്ങളോ സമയമുദ്രകളോ GPS കോർഡിനേറ്റുകളോ ഇല്ല. നീക്കൽ നടത്തിയാൽ സ്വകാര്യ ടാഗുകളില്ലാത്ത ഒരു ശുദ്ധ പകർപ്പ് ലഭിക്കും.</string>
+    <string name="exif_none_explain">ഈ ഫോട്ടോയിൽ ക്യാമറ വിവരങ്ങളോ സമയമുദ്രകളോ GPS കോർഡിനേറ്റുകളോ ഇല്ല. നീക്കിയാൽ സ്വകാര്യ ടാഗുകളില്ലാത്ത ഒരു വൃത്തിയുള്ള പകർപ്പ് ലഭിക്കും.</string>
     <string name="exif_stripping">എല്ലാ മെറ്റാഡാറ്റയും നീക്കുന്നു...</string>
     <string name="exif_done_overwrite">ഒറിജിനൽ ഫോട്ടോയിൽ നിന്ന് EXIF അതേ സ്ഥലത്ത് നീക്കി!</string>
     <string name="exif_done_read_only">മെറ്റാഡാറ്റ നീക്കി! (ഒറിജിനൽ വായിക്കാൻ മാത്രം — പകർപ്പ് സേവ് ചെയ്യാൻ താഴെ സേവ് ടാപ്പ് ചെയ്യുക)</string>
     <string name="exif_done">എല്ലാ EXIF &amp; ലൊക്കേഷൻ ടാഗുകളും നീക്കി!</string>
     <string name="exif_failed">EXIF നീക്കാനായില്ല</string>
-    <string name="exif_button">EXIF നീക്കി ഫോട്ടോ ശുദ്ധമാക്കുക</string>
+    <string name="exif_button">EXIF നീക്കി ഫോട്ടോ വൃത്തിയാക്കുക</string>
     <string name="reduced_resolution_note">ഫോണിൽ മെമ്മറി കുറഞ്ഞതിനാൽ ഏകദേശം 24 MP ആയി സേവ് ചെയ്തു.</string>
 
     <!-- feature/image/ImageConvertScreen.kt -->
@@ -802,7 +802,7 @@
     </plurals>
 
     <!-- feature/image/DocumentScanScreen.kt -->
-    <string name="incoming_shared_photo">വന്ന പങ്കിട്ട ഫോട്ടോ: %1$s</string>
+    <string name="incoming_shared_photo">പങ്കിട്ട് വന്ന ഫോട്ടോ: %1$s</string>
     <string name="scan_job_running">മറ്റൊരു ഫോട്ടോയിൽ സ്കാൻ നടക്കുന്നു. ഈ പുതിയ ഫയലിലേക്ക് മാറുക അല്ലെങ്കിൽ ഒഴിവാക്കുക.</string>
     <string name="scan_select">രേഖയുടെയോ രസീതിന്റെയോ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</string>
     <string name="scan_preview">രേഖയുടെ പ്രിവ്യൂ</string>
@@ -823,13 +823,13 @@
     <string name="scan_mode_bw">B&amp;W</string>
     <string name="scan_mode_gray">ഗ്രേ</string>
     <string name="scan_mode_color">കളർ</string>
-    <string name="scan_mode_bw_hint">ശുദ്ധ കറുത്ത ടെക്സ്റ്റ് വെള്ളയിൽ. ഏറ്റവും ചെറിയ ഫയൽ; ഫോമുകൾക്കും അച്ചടിച്ച പേജുകൾക്കും ഉത്തമം.</string>
+    <string name="scan_mode_bw_hint">വെള്ളയിൽ കടും കറുപ്പ് ടെക്സ്റ്റ്. ഏറ്റവും ചെറിയ ഫയൽ; ഫോമുകൾക്കും അച്ചടിച്ച പേജുകൾക്കും ഉത്തമം.</string>
     <string name="scan_mode_gray_hint">നിഴലുകൾ നീക്കി, ഷേഡിംഗ് നിലനിർത്തി. കൈയെഴുത്തിനും പെൻസിലിനും നല്ലത്.</string>
     <string name="scan_mode_color_hint">നിഴലുകൾ നീക്കി, നിറങ്ങൾ നിലനിർത്തി. സ്റ്റാമ്പുകൾ, നീല മഷിയിലെ ഒപ്പുകൾ, ഫോട്ടോകൾ എന്നിവയ്ക്ക്.</string>
-    <string name="scan_strength">ക്ലീനപ്പ് തീവ്രത: %1$d%%</string>
+    <string name="scan_strength">വൃത്തിയാക്കലിന്റെ തീവ്രത: %1$d%%</string>
 
     <!-- feature/image/PaletteExtractorScreen.kt -->
-    <string name="incoming_shared_image">വന്ന പങ്കിട്ട ചിത്രം: %1$s</string>
+    <string name="incoming_shared_image">പങ്കിട്ട് വന്ന ചിത്രം: %1$s</string>
     <string name="palette_job_running">മറ്റൊരു ഫോട്ടോയിൽ എടുക്കൽ ഇപ്പോൾ നടക്കുന്നു. ഈ പുതിയ ചിത്രത്തിലേക്ക് മാറുക അല്ലെങ്കിൽ ഒഴിവാക്കുക.</string>
     <string name="switch_to_new_image">പുതിയ ചിത്രത്തിലേക്ക് മാറുക</string>
     <string name="palette_select">വർണ്ണ പാലറ്റ് എടുക്കാൻ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</string>
