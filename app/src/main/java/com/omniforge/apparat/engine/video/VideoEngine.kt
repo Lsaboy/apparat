@@ -25,6 +25,7 @@ import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.InAppMp4Muxer
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
@@ -454,6 +455,9 @@ object VideoEngine {
         onProgress: (Float) -> Unit
     ): Unit = withContext(Dispatchers.Main) {
         val builder = Transformer.Builder(context.applicationContext)
+            // The default reserves about 393 KB near the start of every file for streaming, which
+            // nothing here needs. A 100 KB audio track came out at 500 KB.
+            .setMuxerFactory(InAppMp4Muxer.Factory().setAttemptStreamableOutputEnabled(false))
         if (forceVideoEncode || videoMimeType != null) builder.setVideoMimeType(videoMimeType ?: MimeTypes.VIDEO_H264)
         audioMimeType?.let { builder.setAudioMimeType(it) }
         if (videoBitrate != null) {
