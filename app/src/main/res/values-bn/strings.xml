@@ -32,7 +32,7 @@
     <string name="tool_pdf_to_images">PDF থেকে ছবি</string>
     <string name="tool_pdf_to_images_desc">PDF পৃষ্ঠা JPEG বা PNG ছবি হিসেবে সেভ করুন: সব পৃষ্ঠা বা একটি রেঞ্জ, 150 বা 300 DPI-তে।</string>
     <string name="tool_video_shrink_short">ভিডিও ছোট করুন</string>
-    <string name="tool_video_shrink">ভিডিও শ্রিঙ্কার</string>
+    <string name="tool_video_shrink">ভিডিও ছোট করুন</string>
     <string name="tool_video_shrink_desc">Discord, WhatsApp, ইমেল বা নিজের রেজোলিউশনের জন্য ভিডিও কমপ্রেস করুন।</string>
     <string name="tool_video_trim_short">ভিডিও কাটুন</string>
     <string name="tool_video_trim">কাটুন ও মিউট করুন</string>
@@ -55,13 +55,13 @@
     <string name="tool_image_shrink_desc">ফটোকে সাইজ সীমার নিচে আনুন (যেমন পোর্টালের জন্য 50 KB), অথবা কোয়ালিটি ও রেজোলিউশন নিজে ঠিক করুন।</string>
     <string name="tool_image_batch_shrink_short">একসাথে ছোট করুন</string>
     <string name="tool_image_batch_shrink">একসাথে অনেক ফটো ছোট করুন</string>
-    <string name="tool_image_batch_shrink_desc">কয়েকটি ফটো একসাথে একই সাইজ সীমার নিচে আনুন, যেমন পোর্টাল ফর্মে চাওয়া সব নথি।</string>
+    <string name="tool_image_batch_shrink_desc">কয়েকটি ফটো একসাথে একই সাইজ সীমার নিচে আনুন, যেমন পোর্টাল ফর্মে চাওয়া সব ডকুমেন্ট।</string>
     <string name="tool_portal_photo_short">পোর্টাল ফটো</string>
-    <string name="tool_portal_photo">পোর্টাল ফটো মেকার</string>
+    <string name="tool_portal_photo">পোর্টাল ফটো তৈরি</string>
     <string name="tool_portal_photo_desc">পরীক্ষা বা KYC পোর্টালের চাওয়া ঠিক পিক্সেল সাইজ ও KB সীমায় ফটো বা সই ক্রপ করুন।</string>
-    <string name="tool_document_scan_short">নথি স্ক্যান</string>
+    <string name="tool_document_scan_short">ডকুমেন্ট স্ক্যান</string>
     <string name="tool_document_scan">ডকুমেন্ট স্ক্যানার</string>
-    <string name="tool_document_scan_desc">ক্যামেরা বা ফটো দিয়ে নথি স্ক্যান করুন: পৃষ্ঠা অনুযায়ী ক্রপ, সোজা করা ও ছায়া দূর করা।</string>
+    <string name="tool_document_scan_desc">ক্যামেরা বা ফটো দিয়ে ডকুমেন্ট স্ক্যান করুন: পৃষ্ঠা অনুযায়ী ক্রপ, সোজা করা ও ছায়া দূর করা।</string>
     <string name="tool_palette_extractor_short">প্যালেট</string>
     <string name="tool_palette_extractor">প্যালেট ও রং বের করুন</string>
     <string name="tool_palette_extractor_desc">ফটো থেকে প্রধান রং ও HEX কোড বের করুন।</string>
@@ -69,7 +69,7 @@
     <string name="tool_image_convert">ছবি রূপান্তর</string>
     <string name="tool_image_convert_desc">JPEG, PNG ও WEBP-এর মধ্যে ফটো বদলান, আপনার ফোনে সমর্থিত হলে HEIC-ও। AVIF ও HEIC ফটো খোলে।</string>
     <string name="tool_exif_strip_short">EXIF সরান</string>
-    <string name="tool_exif_strip">EXIF মেটাডেটা রিমুভার</string>
+    <string name="tool_exif_strip">EXIF মেটাডেটা সরান</string>
     <string name="tool_exif_strip_desc">লুকানো ক্যামেরা/GPS তথ্য দেখুন এবং শেয়ারের আগে সব লোকেশন ও মেটাডেটা সরান।</string>
     <string name="tool_qr_studio_short">QR কোড</string>
     <string name="tool_qr_studio">QR কোড স্টুডিও</string>
@@ -96,18 +96,18 @@
     <string name="home_tab_video">ভিডিও</string>
     <string name="home_tab_photo">ফটো</string>
     <string name="home_tab_utility">ইউটিলিটি</string>
-    <string name="home_model_line">Model 69 // %1$d টি যন্ত্র</string>
+    <string name="home_model_line">Model 69 // %1$d টি টুল</string>
     <string name="home_toggle_view">গ্রিড বা লিস্ট ভিউ বদলান</string>
     <string name="home_settings">কাস্টমাইজেশন ও সেটিংস</string>
-    <string name="home_search_hint">&gt; যন্ত্র বা ফরম্যাট খুঁজুন...</string>
+    <string name="home_search_hint">&gt; টুল বা ফরম্যাট খুঁজুন...</string>
     <string name="clear">মুছুন</string>
     <string name="home_incoming_file">আসা ফাইল: %1$s</string>
-    <string name="home_pick_tool">প্রসেস করার যন্ত্র বেছে নিন:</string>
+    <string name="home_pick_tool">প্রসেস করার টুল বেছে নিন:</string>
     <string name="home_dismiss_shared">শেয়ার করা ফাইল বাতিল করুন</string>
     <string name="home_quick_shortcuts">দ্রুত শর্টকাট</string>
     <string name="home_search_results">খোঁজার ফল (%1$d)</string>
     <string name="home_category_count">%1$s (%2$d)</string>
-    <string name="home_all_tools">সব যন্ত্র (%1$d)</string>
+    <string name="home_all_tools">সব টুল (%1$d)</string>
     <string name="home_grid">গ্রিড</string>
     <string name="home_list">লিস্ট</string>
     <string name="home_recent_results">সাম্প্রতিক ফলাফল</string>
@@ -156,7 +156,7 @@
     <string name="settings_accent_desc">%1$s: হোম, সেটিংস, সেভ বোতাম ও ডায়ালগে ব্যবহার হয়। প্রতিটি টুলের নিজের বিভাগের রং থাকে (লাল PDF, নীল ভিডিও, সবুজ ফটো, হলুদ ইউটিলিটি), তাই সহজে আলাদা করা যায়।</string>
     <string name="settings_launcher_icon">লঞ্চার আইকন // BENTO CALIPER</string>
     <string name="settings_icon_set">লঞ্চার আইকন %1$s করা হয়েছে</string>
-    <string name="settings_icon_desc">Bento Caliper Matrix দেখায় Apparat-এর ৪টি স্তম্ভ (নথি, ভিডিও, গ্রাফিক্স, ইউটিলিটি)। Android 13+ ডায়নামিক থিম আইকন সমর্থন করে।</string>
+    <string name="settings_icon_desc">Bento Caliper Matrix দেখায় Apparat-এর 4টি স্তম্ভ (ডকুমেন্ট, ভিডিও, গ্রাফিক্স, ইউটিলিটি)। Android 13+ ডায়নামিক থিম আইকন সমর্থন করে।</string>
     <string name="settings_group_output">02 // আউটপুট ও স্টোরেজ</string>
     <string name="settings_save_files_to">ফাইল সেভ হবে</string>
     <string name="settings_folder_gone">আপনার বেছে নেওয়া ফোল্ডার আর পাওয়া যাচ্ছে না (সরানো, মোছা বা অনুমতি তুলে নেওয়া হয়েছে)। অন্যটি বেছে না নেওয়া পর্যন্ত ফাইল Downloads/%1$s-এ সেভ হবে।</string>
@@ -169,11 +169,11 @@
     <string name="settings_group_philosophy">03 // দর্শন</string>
     <string name="settings_philosophy">কম, কিন্তু আরও ভালো। Apparat তৈরি Dieter Rams-এর কার্যকারিতা-কেন্দ্রিক নীতিতে: সৎ, অনাড়ম্বর, সুন্দর এবং একেবারে অপরিহার্যটুকুতে সীমিত।</string>
     <string name="settings_group_shortcuts">04 // দ্রুত কাজ ও লঞ্চার শর্টকাট</string>
-    <string name="settings_shortcuts_desc">হোম স্ক্রিনে ও লঞ্চারের লং-প্রেস মেনুতে কোন টুল দ্রুত কাজ হিসেবে থাকবে বেছে নিন (৪টি পর্যন্ত):</string>
-    <string name="settings_chosen_count">৪টির মধ্যে %1$d টি বাছা হয়েছে</string>
+    <string name="settings_shortcuts_desc">হোম স্ক্রিনে ও লঞ্চারের লং-প্রেস মেনুতে কোন টুল দ্রুত কাজ হিসেবে থাকবে বেছে নিন (4টি পর্যন্ত):</string>
+    <string name="settings_chosen_count">4টির মধ্যে %1$d টি বাছা হয়েছে</string>
     <string name="settings_group_crash">05 // ক্র্যাশ লগ</string>
     <string name="settings_no_crashes">কোনো ক্র্যাশ রেকর্ড নেই।</string>
-    <string name="settings_crash_one">১টি ক্র্যাশ রেকর্ড হয়েছে। শেষটি: %1$s।</string>
+    <string name="settings_crash_one">1টি ক্র্যাশ রেকর্ড হয়েছে। শেষটি: %1$s।</string>
     <string name="settings_crash_many">%1$d টি ক্র্যাশ রেকর্ড হয়েছে। শেষটি: %2$s।</string>
     <string name="settings_crash_desc">Apparat নিজে থেকে বন্ধ হলে ত্রুটি আপনার ফোনেই এখানে সেভ হয়। আপনি শেয়ার না করলে কিছুই কোথাও পাঠানো হয় না।</string>
     <string name="settings_share_crash">ক্র্যাশ লগ শেয়ার করুন</string>
@@ -189,7 +189,7 @@
     <string name="leave_notify_off">ব্যাকগ্রাউন্ডে চালু রাখবেন? Apparat-এর নোটিফিকেশন বন্ধ, তাই শেষ হলে জানানো হবে না। ফলাফল দেখতে এই টুলে ফিরে আসুন।</string>
     <string name="keep_running">চালু রাখুন</string>
     <string name="stop">থামান</string>
-    <string name="tap_to_choose">ফাইল বাছতে ট্যাপ করুন</string>
+    <string name="tap_to_choose">ফাইল বেছে নিতে চাপুন</string>
     <string name="processed_ok">সফলভাবে প্রসেস হয়েছে!</string>
     <string name="output_preview">আউটপুট ছবির প্রিভিউ</string>
     <string name="output_size">আউটপুট সাইজ: %1$s</string>
@@ -223,7 +223,7 @@
     <string name="saving">সেভ হচ্ছে…</string>
     <string name="saving_progress">%2$d টির মধ্যে %1$d টি সেভ হচ্ছে…</string>
     <string name="save_to">%1$s-এ সেভ করুন</string>
-    <string name="save_as">এভাবে সেভ… (ফোল্ডার ও নাম বাছুন)</string>
+    <string name="save_as">এভাবে সেভ… (ফোল্ডার ও নাম বেছে নিন)</string>
     <string name="save_all_to">সব %1$d %2$s %3$s-এ সেভ করুন</string>
     <string name="save_all_to_folder">সব একটি ফোল্ডারে সেভ করুন…</string>
     <string name="noun_files">ফাইল</string>
@@ -263,13 +263,13 @@
     <!-- feature/pdf/PdfSignScreen.kt -->
     <string name="sign_no_signature_in_photo">ওই ফটোতে সই পাওয়া যায়নি। সাদা কাগজে গাঢ় কালিতে সই করুন।</string>
     <string name="cant_open_photo">ওই ফটো খোলা যায়নি</string>
-    <string name="select_pdf">PDF বাছুন</string>
+    <string name="select_pdf">PDF বেছে নিন</string>
     <string name="sign_where">কোথায় বসবে</string>
     <string name="previous_page">আগের পৃষ্ঠা</string>
     <string name="next_page">পরের পৃষ্ঠা</string>
     <string name="page_x_of_y">পৃষ্ঠা %1$d / %2$d</string>
     <string name="sign_preview_failed">এই পৃষ্ঠা দেখানো যাচ্ছে না, তবে সই করা যাবে।</string>
-    <string name="sign_move_hint">সই সরাতে ট্যাপ করুন বা টানুন · আকার বদলাতে পিঞ্চ করুন বা স্লাইডার ব্যবহার করুন</string>
+    <string name="sign_move_hint">সই সরাতে চাপুন বা টানুন · আকার বদলাতে পিঞ্চ করুন বা স্লাইডার ব্যবহার করুন</string>
     <string name="size">আকার</string>
     <string name="sign_size_desc">সইয়ের আকার</string>
     <string name="sign_section">সই করুন</string>
@@ -294,7 +294,7 @@
     <string name="sign_draw_again">আবার আঁকুন</string>
     <string name="sign_draw">আঁকুন</string>
     <string name="sign_use_photo">ফটো ব্যবহার করুন</string>
-    <string name="sign_preview_desc">পৃষ্ঠার প্রিভিউ। সই বসাতে ট্যাপ করুন, সরাতে টানুন।</string>
+    <string name="sign_preview_desc">পৃষ্ঠার প্রিভিউ। সই বসাতে চাপুন, সরাতে টানুন।</string>
 
     <!-- feature/pdf/PdfStampScreen.kt -->
     <string name="stamp_start_problem">0 থেকে 99999-এর মধ্যে একটি সংখ্যা লিখুন</string>
@@ -309,7 +309,7 @@
     <string name="centre">মাঝখানে</string>
     <string name="right">ডানে</string>
     <string name="style">ধরন</string>
-    <string name="stamp_start_at">শুরু</string>
+    <string name="stamp_start_at">এই সংখ্যা থেকে শুরু</string>
     <string name="stamp_only_page_blank">একমাত্র পৃষ্ঠাটি ফাঁকা থাকবে</string>
     <string name="stamp_first_blank_then">প্রথম পৃষ্ঠা ফাঁকা, তারপর %1$d থেকে %2$d</string>
     <string name="stamp_page_numbered">পৃষ্ঠার নম্বর হবে %1$d</string>
@@ -329,11 +329,11 @@
     <string name="diagonal">তির্যক</string>
     <string name="straight">সোজা</string>
     <string name="original_unchanged">আপনার মূল ফাইল বদলাবে না।</string>
-    <string name="stamping">পৃষ্ঠায় বসানো হচ্ছে...</string>
+    <string name="stamping">পৃষ্ঠায় স্ট্যাম্প বসানো হচ্ছে...</string>
     <string name="stamp_added_both">পৃষ্ঠা নম্বর ও \"%1$s\" ওয়াটারমার্ক যোগ হয়েছে।</string>
     <string name="stamp_added_watermark">\"%1$s\" ওয়াটারমার্ক যোগ হয়েছে।</string>
     <string name="stamp_added_numbers">পৃষ্ঠা নম্বর যোগ হয়েছে।</string>
-    <string name="stamp_failed">PDF-এ বসানো যায়নি</string>
+    <string name="stamp_failed">PDF-এ স্ট্যাম্প বসানো যায়নি</string>
     <string name="stamp_add_both">নম্বর ও ওয়াটারমার্ক যোগ করুন</string>
     <string name="stamp_add_watermark">ওয়াটারমার্ক যোগ করুন</string>
     <string name="stamp_add_numbers">পৃষ্ঠা নম্বর যোগ করুন</string>
@@ -405,7 +405,7 @@
     <string name="p2i_action_all">সব পৃষ্ঠা ছবিতে বের করুন</string>
     <string name="preparing_pdf">PDF তৈরি হচ্ছে...</string>
     <string name="p2i_no_pages">PDF-এ কোনো পৃষ্ঠা নেই</string>
-    <string name="p2i_failed">PDF দেখানো যায়নি</string>
+    <string name="p2i_failed">PDF থেকে ছবি তৈরি করা যায়নি</string>
     <string name="p2i_no_valid_pages">বের করার মতো সঠিক পৃষ্ঠা নেই</string>
     <string name="p2i_rendering_page">পৃষ্ঠা %1$d তৈরি হচ্ছে (%3$d-এর মধ্যে %2$d)…</string>
     <plurals name="p2i_will_extract">
@@ -438,7 +438,7 @@
     <string name="portal_check_notice">প্রতি বিজ্ঞপ্তিতে মাপ বদলায়: সরকারি বিজ্ঞপ্তি দেখে নিন।</string>
     <string name="portal_delete_preset">প্রিসেট মুছুন</string>
     <string name="portal_err_name">প্রিসেটের একটি নাম দিন</string>
-    <string name="portal_err_taken">এই নাম একটি বিল্ট-ইন প্রিসেটের</string>
+    <string name="portal_err_taken">এই নামে আগে থেকেই একটি প্রিসেট আছে</string>
     <string name="portal_custom_preset">নিজের প্রিসেট</string>
     <string name="portal_name_label">নাম (যেমন State PSC ফটো)</string>
     <string name="portal_width">প্রস্থ (px)</string>
@@ -462,7 +462,7 @@
     <string name="portal_kb_over">%1$d KB-র বেশি</string>
     <string name="portal_err_sides">প্রস্থ ও উচ্চতা %1$d–%2$d px হতে হবে</string>
     <string name="portal_err_kb">আকার 1–%1$d KB হতে হবে</string>
-    <string name="portal_err_min_max">কমপক্ষে মানটি সর্বোচ্চের চেয়ে কম হতে হবে</string>
+    <string name="portal_err_min_max">কমপক্ষে আকার সর্বোচ্চ আকারের চেয়ে কম হতে হবে</string>
     <string name="reset">রিসেট</string>
 
     <!-- feature/image/ImageShrinkScreen.kt -->
@@ -583,7 +583,7 @@
 
     <!-- feature/video/VideoTrimMuteScreen.kt -->
     <string name="trim_enter_start">সঠিক শুরুর সময় লিখুন</string>
-    <string name="trim_start_negative">শুরুর সময় ঋণাত্মক হতে পারে না</string>
+    <string name="trim_start_negative">শুরুর সময় শূন্যের কম হতে পারে না</string>
     <string name="trim_start_exceeds">শুরুর সময় ভিডিওর দৈর্ঘ্য ছাড়িয়ে গেছে (%1$ss)</string>
     <string name="trim_enter_duration">সঠিক সময়কাল লিখুন</string>
     <string name="trim_duration_positive">সময়কাল 0s-এর বেশি হতে হবে</string>
