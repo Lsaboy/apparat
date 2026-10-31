@@ -23,6 +23,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -69,6 +70,8 @@ fun PdfSplitScreen(
     var endPageText by retained(JOB_KEY, "endPageText") { mutableStateOf("3") }
 
     var generatedFiles by retained(JOB_KEY, "generatedFiles") { mutableStateOf<List<File>>(emptyList()) }
+    // The ranges generatedFiles was made from: changing them hides the card, so old parts can't be saved as new ones.
+    var generatedRanges by retained(JOB_KEY, "generatedRanges") { mutableStateOf<List<IntRange>>(emptyList()) }
     var processState by retained(JOB_KEY, "processState") { mutableStateOf<ProcessState>(ProcessState.Idle) }
     // Verified password for selectedUri ("" = none needed); null until PdfPasswordGate has checked.
     var pdfPassword by retained(JOB_KEY, "pdfPassword") { mutableStateOf<String?>(null) }
@@ -106,6 +109,8 @@ fun PdfSplitScreen(
             generatedFiles = emptyList()
         }
     }
+
+    val focusManager = LocalFocusManager.current
 
     val currentValidation = when (splitMode) {
         SplitMode.CUSTOM_RANGES -> validateCustomRanges(customRangesText, pageCount)
@@ -421,6 +426,8 @@ fun PdfSplitScreen(
                         processState = ProcessState.Error(context.getString(R.string.split_enter_valid))
                         return@Button
                     }
+                    focusManager.clearFocus()
+                    generatedRanges = validRanges
 
                     ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_split)) { appContext ->
                         processState = ProcessState.Processing(0.3f, appContext.getString(R.string.split_splitting))
@@ -463,7 +470,7 @@ fun PdfSplitScreen(
 
             ProcessStateView(state = processState, accentColor = AccentPdf)
 
-            if (generatedFiles.isNotEmpty()) {
+            if (generatedFiles.isNotEmpty() && (currentValidation as? RangeValidation.Valid)?.ranges == generatedRanges) {
                 Card(
                     shape = RoundedCornerShape(8.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
