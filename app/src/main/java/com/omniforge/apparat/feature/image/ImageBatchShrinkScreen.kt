@@ -263,6 +263,7 @@ fun ImageBatchShrinkScreen(
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
+                        Spacer(modifier = Modifier.width(12.dp))
                         Switch(
                             checked = stripExif,
                             onCheckedChange = { stripExif = it },

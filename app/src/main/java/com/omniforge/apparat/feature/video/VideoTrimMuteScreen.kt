@@ -246,6 +246,7 @@ fun VideoTrimMuteScreen(
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
+                        Spacer(modifier = Modifier.width(12.dp))
                         Switch(
                             checked = isMuteOnly,
                             onCheckedChange = { isMuteOnly = it },
