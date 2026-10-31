@@ -24,6 +24,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,6 +71,8 @@ fun PdfToImagesScreen(
     var customRangeText by retained(JOB_KEY, "customRangeText") { mutableStateOf("1-3") }
 
     var renderedPages by retained(JOB_KEY, "renderedPages") { mutableStateOf<List<File>>(emptyList()) }
+    // The settings renderedPages was made with: changing them hides the card, so old images can't be saved as new ones.
+    var renderedWith by retained(JOB_KEY, "renderedWith") { mutableStateOf<List<Any?>>(emptyList()) }
     var processState by retained(JOB_KEY, "processState") { mutableStateOf<ProcessState>(ProcessState.Idle) }
     // Verified password for selectedUri ("" = none needed); null until PdfPasswordGate has checked.
     var pdfPassword by retained(JOB_KEY, "pdfPassword") { mutableStateOf<String?>(null) }
@@ -359,13 +362,18 @@ fun PdfToImagesScreen(
                 pluralStringResource(R.plurals.p2i_action_some, count, count)
             }
 
+            val selectedPages = if (isAllPages) null else (rangeValidation as? RangeValidation.Valid)?.ranges?.flatMap { it.toList() }?.distinct()?.sorted()
+            val currentSettings = listOf(imageFormat, dpiSelection, isAllPages, selectedPages)
+            val focusManager = LocalFocusManager.current
+
             Button(
                 onClick = {
                     val uri = selectedUri ?: return@Button
                     val pass = pdfPassword ?: ""
                     val format = imageFormat
                     val dpi = dpiSelection
-                    val selectedPages = if (isAllPages) null else (rangeValidation as? RangeValidation.Valid)?.ranges?.flatMap { it.toList() }?.distinct()?.sorted()
+                    focusManager.clearFocus()
+                    renderedWith = currentSettings
 
                     ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_to_images)) { appContext ->
                         processState = ProcessState.Processing(0f, appContext.getString(R.string.preparing_pdf))
@@ -412,7 +420,7 @@ fun PdfToImagesScreen(
 
             ProcessStateView(state = processState, accentColor = AccentPdf)
 
-            if (renderedPages.isNotEmpty()) {
+            if (renderedPages.isNotEmpty() && renderedWith == currentSettings) {
                 Card(
                     shape = RoundedCornerShape(8.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
