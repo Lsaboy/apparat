@@ -318,3 +318,9 @@ Tested on the emulator, with outputs pulled and checked with `pdfinfo`, `pdftote
     bytes, and URL-safe text decoded wrongly in Standard mode. Unit tests 250/250.
 - **Still not checked on screen:** PNG to JPG, the Hindi WEBP label and the info icons in light and dark.
   Another app's test took over emulator-5556 midway, so this run stopped using it.
+- **1.6.0 (code 11) built, 2026-11-01:**
+  - **Fixed:** the home filter stays after leaving a tool (`444f832`), and scanner sides are fitted to the page edge so no dark line shows (`409d47f`).
+  - **Tests on final code:** unit 252/252, instrumented 35/35 on emulator-5556.
+  - **Release build on the emulator:** filter kept, Compress PDF and Video Shrinker ran, scanner found the edges and scanned. No app crashes in the crash log.
+  - **Not verified:** a real ARM phone, real camera photos and the ML tools on the release build. Translations still need a native speaker's review.
+  - Bundle and notes: `update/Apparat-1.6.0.aab` (git-ignored), `update/PATCH_NOTES_1.6.0.md`.

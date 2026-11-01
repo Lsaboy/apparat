@@ -1,7 +1,7 @@
 # Apparat — Project Guide
 
 How the app is built, the rules that keep it working, and what to build next and how.
-Version covered: **1.5.0 (code 10)**, package `com.omniforge.apparat`, minSdk 29, target SDK 36,
+Version covered: **1.6.0 (code 11)**, package `com.omniforge.apparat`, minSdk 29, target SDK 36,
 compile SDK 37.
 
 Older plans and audits are in `docs/archive/` (see its README). This file replaces them as the
