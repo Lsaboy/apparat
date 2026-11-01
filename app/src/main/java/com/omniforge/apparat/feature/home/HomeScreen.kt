@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.MergeType
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,7 +79,7 @@ fun HomeScreen(
     val context = LocalContext.current
 
     var searchQuery by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf<ToolCategory?>(null) }
+    var selectedCategory by rememberSaveable { mutableStateOf<ToolCategory?>(null) }
     var isGridView by remember { mutableStateOf(appSettings.isGridView) }
     var showFirstBootDialog by remember { mutableStateOf(!appSettings.hasSeenAppearancePrompt) }
 
@@ -128,8 +129,13 @@ fun HomeScreen(
     }
 
     // Follow the shared file's category; dismissing the banner resets the filter.
+    // Coming back from a tool re-runs this, which mustn't clear the filter the user chose.
+    var followedCategory by rememberSaveable { mutableStateOf<ToolCategory?>(null) }
     LaunchedEffect(compatibleCategory) {
-        selectedCategory = compatibleCategory
+        if (compatibleCategory != followedCategory) {
+            followedCategory = compatibleCategory
+            selectedCategory = compatibleCategory
+        }
     }
 
     val filteredTools = remember(searchQuery, selectedCategory, compatibleCategory, sharedUri, context) {
