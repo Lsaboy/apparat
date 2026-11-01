@@ -56,6 +56,16 @@ object PageEdges {
     private const val MIN_STEP_ACROSS_SIDE = 8f
     private val STEP_DISTANCES = 6..12
 
+    /** How far either way of a rough side to look for where its edge really is, in pixels of the searched copy. */
+    private const val REFINE_REACH = 5
+    private const val REFINE_MIN_POINTS = 8
+
+    /**
+     * How far in to pull each side once it's placed. One pixel here is ten or more in the full photo, so
+     * a crop right on the edge can still leave a dark line of desk along the scan.
+     */
+    private const val INSET_PIXELS = 1.0
+
     private class Line(val theta: Double, val rho: Double)
 
     private class Gradients(
@@ -80,7 +90,94 @@ object PageEdges {
             Line(PI / 2, 0.0),
             Line(PI / 2, height.toDouble())
         )
-        return biggestPage(lines, lines.size, gradients) ?: biggestPage(lines + rim, lines.size, gradients)
+        val page = biggestPage(lines, lines.size, gradients) ?: biggestPage(lines + rim, lines.size, gradients)
+        return page?.let { fitted(it, gradients) }
+    }
+
+    /**
+     * [quad] with each side that isn't on the photo's rim fitted to the edge it follows and pulled in by
+     * [INSET_PIXELS]. The search only knows a side to the nearest degree, which is pixels out at its ends.
+     */
+    private fun fitted(quad: List<ScanPoint>, g: Gradients): List<ScanPoint> {
+        val px = quad.map { Pair(it.x * g.width.toDouble(), it.y * g.height.toDouble()) }
+        val cx = px.map { it.first }.average()
+        val cy = px.map { it.second }.average()
+        val sides = (0 until 4).map { i ->
+            val (x0, y0) = px[i]
+            val (x1, y1) = px[(i + 1) % 4]
+            val rough = lineThrough(x0, y0, x1, y1)
+            if (onRim(quad[i], quad[(i + 1) % 4])) return@map rough
+            val line = edgeNear(x0, y0, x1, y1, g) ?: rough
+            val inward = if (cx * cos(line.theta) + cy * sin(line.theta) > line.rho) 1 else -1
+            Line(line.theta, line.rho + inward * INSET_PIXELS)
+        }
+        val corners = (0 until 4).map { i ->
+            val (x, y) = intersection(sides[(i + 3) % 4], sides[i]) ?: return quad
+            ScanPoint((x / g.width).toFloat().coerceIn(0f, 1f), (y / g.height).toFloat().coerceIn(0f, 1f))
+        }
+        return if (DocScan.isValidQuad(corners)) corners else quad
+    }
+
+    private fun lineThrough(x0: Double, y0: Double, x1: Double, y1: Double): Line {
+        val theta = atan2(y1 - y0, x1 - x0) + PI / 2
+        return Line(theta, x0 * cos(theta) + y0 * sin(theta))
+    }
+
+    /** The straight line best fitting the edge close to the side from (x0, y0) to (x1, y1), or null if too little of it shows. */
+    private fun edgeNear(x0: Double, y0: Double, x1: Double, y1: Double, g: Gradients): Line? {
+        val length = hypot(x1 - x0, y1 - y0)
+        val nx = -(y1 - y0) / length
+        val ny = (x1 - x0) / length
+        val minAlignment = cos(Math.toRadians(20.0))
+        var points = ArrayList<Pair<Double, Double>>()
+        // Corners are left out: the other side's edge is there too.
+        for (step in (length * 0.1).toInt()..(length * 0.9).toInt()) {
+            val x = x0 + (x1 - x0) * step / length
+            val y = y0 + (y1 - y0) * step / length
+            val strengths = (-REFINE_REACH..REFINE_REACH).map { offset ->
+                val sx = (x + nx * offset).roundToInt()
+                val sy = (y + ny * offset).roundToInt()
+                if (sx !in 0 until g.width || sy !in 0 until g.height) return@map 0f
+                val i = sy * g.width + sx
+                if (g.magnitude[i] < MIN_GRADIENT) return@map 0f
+                val along = cos(g.direction[i].toDouble()) * nx + sin(g.direction[i].toDouble()) * ny
+                if (abs(along) >= minAlignment) g.magnitude[i] else 0f
+            }
+            val top = strengths.indices.maxByOrNull { strengths[it] } ?: continue
+            if (strengths[top] <= 0f) continue
+            // The peak falls between pixels; a parabola through it and its neighbours says where.
+            val before = strengths.getOrElse(top - 1) { 0f }
+            val after = strengths.getOrElse(top + 1) { 0f }
+            val curve = before - 2 * strengths[top] + after
+            val shift = if (curve < 0f) ((before - after) / (2 * curve)).toDouble().coerceIn(-0.5, 0.5) else 0.0
+            val offset = top - REFINE_REACH + shift
+            // A pixel's middle is half a pixel in from the corner that fractions of the photo count from.
+            points.add(Pair(x + nx * offset + 0.5, y + ny * offset + 0.5))
+        }
+        var fit: Line? = null
+        repeat(3) {
+            if (points.size < REFINE_MIN_POINTS) return fit
+            val line = leastSquaresLine(points)
+            fit = line
+            points = points.filterTo(ArrayList()) { (x, y) -> abs(x * cos(line.theta) + y * sin(line.theta) - line.rho) <= 1.0 }
+        }
+        return fit
+    }
+
+    /** The line closest to all of [points], measured square to the line. */
+    private fun leastSquaresLine(points: List<Pair<Double, Double>>): Line {
+        val mx = points.map { it.first }.average()
+        val my = points.map { it.second }.average()
+        var xx = 0.0
+        var xy = 0.0
+        var yy = 0.0
+        for ((x, y) in points) {
+            xx += (x - mx) * (x - mx)
+            xy += (x - mx) * (y - my)
+            yy += (y - my) * (y - my)
+        }
+        val theta = 0.5 * atan2(2 * xy, xx - yy) + PI / 2
+        return Line(theta, mx * cos(theta) + my * sin(theta))
     }
 
     /**

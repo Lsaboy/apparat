@@ -108,6 +108,30 @@ class PageEdgesTest {
     }
 
     @Test
+    fun theCropStaysOnTheSheet() {
+        // Off the sheet by even a little, a scan picks up a dark line of desk along that edge.
+        val sheets = listOf(
+            tilted,
+            quad(0.2f, 0.1f, 0.8f, 0.1f, 0.8f, 0.9f, 0.2f, 0.9f),
+            quad(0.35f, 0.15f, 0.65f, 0.15f, 0.85f, 0.88f, 0.15f, 0.88f),
+            quad(0.4f, 0.06f, 0.62f, 0.07f, 0.61f, 0.94f, 0.39f, 0.93f)
+        )
+        for (sheet in sheets) {
+            val found = PageEdges.find(photo(sheet), w, h)
+            assertNotNull(found)
+            for (corner in found!!) assertTrue("$corner is off $sheet", inside(sheet, corner.x, corner.y))
+        }
+    }
+
+    @Test
+    fun aSideOnTheRimIsNotPulledIn() {
+        val q = quad(0.3f, 0f, 0.72f, 0f, 0.8f, 1f, 0.36f, 1f)
+        val found = PageEdges.find(photo(q), w, h)!!
+        assertEquals(0f, found[0].y, 0f)
+        assertEquals(1f, found[2].y, 0f)
+    }
+
+    @Test
     fun printOnTheSheetDoesNotConfuseIt() {
         val pixels = photo(tilted)
         print(pixels, tilted)
