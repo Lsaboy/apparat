@@ -27,6 +27,14 @@ class BatchShrinkTest {
     }
 
     @Test
+    fun convertNamesTakeTheNewExtension() {
+        assertEquals(
+            listOf("IMG_4902_converted.png", "IMG_4902_converted (2).png", "photo_converted.png"),
+            batchSaveNames(listOf("IMG_4902.HEIC", "IMG_4902.heic", null), "_converted", "png")
+        )
+    }
+
+    @Test
     fun summaryWhenEverythingFits() {
         assertEquals("All 4 photos are under 100 KB.", batchShrinkSummary(4, 0, 0, 100))
         assertEquals("The photo is under 50 KB.", batchShrinkSummary(1, 0, 0, 50))

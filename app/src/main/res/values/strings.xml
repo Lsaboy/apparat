@@ -770,6 +770,10 @@
     <string name="imgconv_done">Converted to %1$s!</string>
     <string name="imgconv_failed">Failed to convert</string>
     <string name="imgconv_button">Convert to %1$s</string>
+    <string name="imgconv_button_n">Convert %1$d Photos to %2$s</string>
+    <string name="imgconv_progress">Converting %1$d of %2$d…</string>
+    <string name="imgconv_done_n">Converted %1$d photos to %2$s!</string>
+    <string name="imgconv_done_partial">Converted %1$d of %2$d photos to %3$s.</string>
 
     <!-- feature/image/ImageBatchShrinkScreen.kt -->
     <string name="batch_max_toast">Up to %1$d photos at a time</string>

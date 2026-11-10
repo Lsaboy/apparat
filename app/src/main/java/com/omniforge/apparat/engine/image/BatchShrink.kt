@@ -9,14 +9,17 @@ const val BATCH_SHRINK_MAX_PHOTOS = 50
  * Save names for a batch, in order: "<name>_shrunk.jpg", with " (2)", " (3)" … added when two
  * photos share a name (e.g. IMG_0001.jpg from two folders). Blank names fall back to "photo".
  */
-fun batchShrinkSaveNames(originalNames: List<String?>): List<String> {
+fun batchShrinkSaveNames(originalNames: List<String?>): List<String> = batchSaveNames(originalNames, "_shrunk", "jpg")
+
+/** Like [batchShrinkSaveNames], with any [suffix] and [extension] (e.g. "_converted", "png"). */
+fun batchSaveNames(originalNames: List<String?>, suffix: String, extension: String): List<String> {
     val used = mutableSetOf<String>()
     return originalNames.map { original ->
         val base = original?.substringBeforeLast('.')?.trim()?.takeIf { it.isNotEmpty() } ?: "photo"
-        var candidate = "${base}_shrunk.jpg"
+        var candidate = "$base$suffix.$extension"
         var n = 2
         while (!used.add(candidate.lowercase())) {
-            candidate = "${base}_shrunk ($n).jpg"
+            candidate = "$base$suffix ($n).$extension"
             n++
         }
         candidate

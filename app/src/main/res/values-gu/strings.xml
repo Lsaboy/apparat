@@ -769,6 +769,10 @@
     <string name="imgconv_done">%1$s માં બદલાયો!</string>
     <string name="imgconv_failed">બદલી શકાયું નહીં</string>
     <string name="imgconv_button">%1$s માં બદલો</string>
+    <string name="imgconv_button_n">%1$d ફોટા %2$s માં બદલો</string>
+    <string name="imgconv_progress">%2$d માંથી %1$d બદલાઈ રહ્યો છે…</string>
+    <string name="imgconv_done_n">%1$d ફોટા %2$s માં બદલાયા!</string>
+    <string name="imgconv_done_partial">%2$d માંથી %1$d ફોટા %3$s માં બદલાયા.</string>
 
     <!-- feature/image/ImageBatchShrinkScreen.kt -->
     <string name="batch_max_toast">એક વારમાં વધુમાં વધુ %1$d ફોટા</string>

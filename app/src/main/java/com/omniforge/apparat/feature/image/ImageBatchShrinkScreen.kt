@@ -380,8 +380,9 @@ fun ImageBatchShrinkScreen(
     }
 }
 
+/** One picked photo with a remove button; also used by Image Convert. */
 @Composable
-private fun PhotoRow(name: String, detail: String, canRemove: Boolean, onRemove: () -> Unit) {
+internal fun PhotoRow(name: String, detail: String, canRemove: Boolean, onRemove: () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),

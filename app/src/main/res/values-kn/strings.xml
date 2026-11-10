@@ -769,6 +769,10 @@
     <string name="imgconv_done">%1$s ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ!</string>
     <string name="imgconv_failed">ಪರಿವರ್ತಿಸಲು ವಿಫಲವಾಯಿತು</string>
     <string name="imgconv_button">%1$s ಗೆ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="imgconv_button_n">%1$d ಫೋಟೋಗಳನ್ನು %2$s ಗೆ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="imgconv_progress">%2$d ರಲ್ಲಿ %1$d ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="imgconv_done_n">%1$d ಫೋಟೋಗಳನ್ನು %2$s ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ!</string>
+    <string name="imgconv_done_partial">%2$d ರಲ್ಲಿ %1$d ಫೋಟೋಗಳನ್ನು %3$s ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.</string>
 
     <!-- feature/image/ImageBatchShrinkScreen.kt -->
     <string name="batch_max_toast">ಒಮ್ಮೆಗೆ %1$d ಫೋಟೋಗಳವರೆಗೆ</string>

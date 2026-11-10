@@ -769,6 +769,10 @@
     <string name="imgconv_done">%1$s-এ রূপান্তর হয়েছে!</string>
     <string name="imgconv_failed">রূপান্তর করা যায়নি</string>
     <string name="imgconv_button">%1$s-এ রূপান্তর করুন</string>
+    <string name="imgconv_button_n">%1$d টি ফটো %2$s-এ রূপান্তর করুন</string>
+    <string name="imgconv_progress">%2$d-এর মধ্যে %1$d রূপান্তর করা হচ্ছে…</string>
+    <string name="imgconv_done_n">%1$d টি ফটো %2$s-এ রূপান্তর হয়েছে!</string>
+    <string name="imgconv_done_partial">%2$d টির মধ্যে %1$d টি ফটো %3$s-এ রূপান্তর হয়েছে।</string>
 
     <!-- feature/image/ImageBatchShrinkScreen.kt -->
     <string name="batch_max_toast">একবারে সর্বোচ্চ %1$d টি ফটো</string>

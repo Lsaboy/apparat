@@ -769,6 +769,10 @@
     <string name="imgconv_done">%1$s ആക്കി മാറ്റി!</string>
     <string name="imgconv_failed">മാറ്റാനായില്ല</string>
     <string name="imgconv_button">%1$s ലേക്ക് മാറ്റുക</string>
+    <string name="imgconv_button_n">%1$d ഫോട്ടോകൾ %2$s ലേക്ക് മാറ്റുക</string>
+    <string name="imgconv_progress">%2$d ൽ %1$d മാറ്റുന്നു…</string>
+    <string name="imgconv_done_n">%1$d ഫോട്ടോകൾ %2$s ആക്കി മാറ്റി!</string>
+    <string name="imgconv_done_partial">%2$d ൽ %1$d ഫോട്ടോകൾ %3$s ആക്കി മാറ്റി.</string>
 
     <!-- feature/image/ImageBatchShrinkScreen.kt -->
     <string name="batch_max_toast">ഒരേസമയം %1$d ഫോട്ടോകൾ വരെ</string>

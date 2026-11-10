@@ -98,15 +98,7 @@ object ImageEngine {
             }
 
             if (!stripExif && targetFormat == ImageOutputFormat.JPEG) {
-                // Copy EXIF attributes (JPEG only; guarded against write errors)
-                runCatching {
-                    context.contentResolver.openInputStream(inputUri)?.use { originalStream ->
-                        val srcExif = ExifInterface(originalStream)
-                        val dstExif = ExifInterface(outputFile.absolutePath)
-                        copyExifTags(srcExif, dstExif)
-                        dstExif.saveAttributes()
-                    }
-                }
+                copyExifTags(context, inputUri, outputFile)
             }
 
             outputFile
@@ -198,14 +190,7 @@ object ImageEngine {
             }
 
             if (!stripExif) {
-                runCatching {
-                    context.contentResolver.openInputStream(inputUri)?.use { originalStream ->
-                        val srcExif = ExifInterface(originalStream)
-                        val dstExif = ExifInterface(outputFile.absolutePath)
-                        copyExifTags(srcExif, dstExif)
-                        dstExif.saveAttributes()
-                    }
-                }
+                copyExifTags(context, inputUri, outputFile)
                 // Keeping camera details must never push the file over the portal's limit.
                 if (outputFile.length() > limitBytes) {
                     runCatching {
@@ -318,18 +303,25 @@ object ImageEngine {
 
     /**
      * Converts image to target format (JPEG, PNG, WEBP, or HEIC where the phone can encode it).
+     * With [stripExif] off, the date taken, camera tags and location are kept (not in HEIC).
      */
     suspend fun convertFormat(
         context: Context,
         inputUri: Uri,
         targetFormat: ImageOutputFormat,
         quality: Int = 90,
+        stripExif: Boolean = true,
         onReducedResolution: () -> Unit = {}
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
-            BitmapDecoder.retryOnOutOfMemory(BitmapDecoder.effectivePixelBudget(context), onReducedResolution) { maxPixels ->
+            val outputFile = BitmapDecoder.retryOnOutOfMemory(BitmapDecoder.effectivePixelBudget(context), onReducedResolution) { maxPixels ->
                 convertAt(context, inputUri, targetFormat, quality, maxPixels)
             }
+            // HeifWriter can't take EXIF.
+            if (!stripExif && targetFormat != ImageOutputFormat.HEIC) {
+                copyExifTags(context, inputUri, outputFile, includeLocation = true)
+            }
+            outputFile
         }
     }
 
@@ -561,6 +553,7 @@ object ImageEngine {
 
     private val EXIF_TAGS_COPIED = arrayOf(
         ExifInterface.TAG_DATETIME,
+        ExifInterface.TAG_DATETIME_ORIGINAL,
         ExifInterface.TAG_MAKE,
         ExifInterface.TAG_MODEL,
         // TAG_ORIENTATION is deliberately not copied: BitmapDecoder already rotated the pixels.
@@ -569,9 +562,32 @@ object ImageEngine {
         ExifInterface.TAG_FLASH
     )
 
-    private fun copyExifTags(src: ExifInterface, dst: ExifInterface) {
-        for (tag in EXIF_TAGS_COPIED) {
+    /** Where the photo was taken; copied only when the user chose to keep it (Image Convert). */
+    private val EXIF_LOCATION_TAGS = arrayOf(
+        ExifInterface.TAG_GPS_LATITUDE,
+        ExifInterface.TAG_GPS_LATITUDE_REF,
+        ExifInterface.TAG_GPS_LONGITUDE,
+        ExifInterface.TAG_GPS_LONGITUDE_REF,
+        ExifInterface.TAG_GPS_ALTITUDE,
+        ExifInterface.TAG_GPS_ALTITUDE_REF
+    )
+
+    private fun copyExifTags(src: ExifInterface, dst: ExifInterface, includeLocation: Boolean = false) {
+        val tags = if (includeLocation) EXIF_TAGS_COPIED + EXIF_LOCATION_TAGS else EXIF_TAGS_COPIED
+        for (tag in tags) {
             src.getAttribute(tag)?.let { dst.setAttribute(tag, it) }
+        }
+    }
+
+    /** Copies [EXIF_TAGS_COPIED] from the photo at [inputUri] (HEIC too) into [outputFile] (JPEG, PNG or WEBP). Best effort. */
+    private fun copyExifTags(context: Context, inputUri: Uri, outputFile: File, includeLocation: Boolean = false) {
+        runCatching {
+            context.contentResolver.openInputStream(inputUri)?.use { originalStream ->
+                val srcExif = ExifInterface(originalStream)
+                val dstExif = ExifInterface(outputFile.absolutePath)
+                copyExifTags(srcExif, dstExif, includeLocation)
+                dstExif.saveAttributes()
+            }
         }
     }
 

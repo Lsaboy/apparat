@@ -261,7 +261,7 @@ val ALL_TOOLS = listOf(
         description = R.string.tool_image_convert_desc,
         category = ToolCategory.IMAGE,
         route = "image_convert",
-        keywords = listOf("convert", "format", "jpg", "jpeg", "png", "webp", "heic", "avif", "extension", "transcode")
+        keywords = listOf("convert", "format", "jpg", "jpeg", "png", "webp", "heic", "heif", "avif", "iphone", "extension", "transcode")
     ),
     ToolItem(
         id = "exif_strip",
