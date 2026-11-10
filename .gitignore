@@ -9,6 +9,7 @@
 .cxx
 local.properties
 app/build
+build/
 
 # Signing keystores & Play Store API secrets
 *.keystore
