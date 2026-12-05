@@ -72,6 +72,12 @@
     <string name="tool_exif_strip_short">Strip EXIF</string>
     <string name="tool_exif_strip">EXIF Metadata Stripper</string>
     <string name="tool_exif_strip_desc">Inspect hidden camera/GPS info and strip all location &amp; metadata before sharing.</string>
+    <string name="tool_image_stitch_short">Stitch Photos</string>
+    <string name="tool_image_stitch">Stitch Images</string>
+    <string name="tool_image_stitch_desc">Combine screenshots or photos vertically, side-by-side, or in a 2×2 grid without watermarks.</string>
+    <string name="tool_signature_cleaner_short">Clean Sign</string>
+    <string name="tool_signature_cleaner">Signature Cleaner</string>
+    <string name="tool_signature_cleaner_desc">Turn a photo of your handwritten signature on paper into a crisp transparent PNG or portal JPEG.</string>
     <string name="tool_qr_studio_short">QR Code</string>
     <string name="tool_qr_studio">QR Code Studio</string>
     <string name="tool_qr_studio_desc">Generate high-res QR codes for Wi-Fi, URLs, UPI and text.</string>
@@ -84,12 +90,19 @@
     <string name="tool_base64_studio_short">Base64</string>
     <string name="tool_base64_studio">Base64 Studio</string>
     <string name="tool_base64_studio_desc">Encode or decode Base64; decoded PDFs and images can be saved as files.</string>
+    <string name="tool_redact_studio_short">Redact</string>
+    <string name="tool_redact_studio">Redact &amp; Censor</string>
+    <string name="tool_redact_studio_desc">Permanently blackout or mosaic sensitive details on images and PDFs offline.</string>
+    <string name="tool_zip_studio_short">ZIP Studio</string>
+    <string name="tool_zip_studio">ZIP Archive Studio</string>
+    <string name="tool_zip_studio_desc">Create or extract ZIP archives (with optional AES-256 password) offline without ads.</string>
     <string name="badge_multi_split">Multi-Split</string>
     <string name="badge_fast">Fast</string>
     <string name="badge_scan">Scan</string>
     <string name="badge_palette">Palette</string>
     <string name="badge_privacy">Privacy</string>
     <string name="badge_sha256">SHA-256</string>
+    <string name="badge_new">New</string>
 
     <!-- feature/home/HomeScreen.kt -->
     <string name="home_tab_all">ALL</string>

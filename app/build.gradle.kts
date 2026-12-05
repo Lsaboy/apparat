@@ -153,6 +153,9 @@ dependencies {
     // QR & Barcode generation/processing
     implementation(libs.zxing.core)
 
+    // Offline ZIP & AES-256 encrypted archive support
+    implementation(libs.zip4j)
+
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 

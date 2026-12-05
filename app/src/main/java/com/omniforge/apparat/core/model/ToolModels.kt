@@ -273,6 +273,26 @@ val ALL_TOOLS = listOf(
         badge = R.string.badge_privacy,
         keywords = listOf("exif", "metadata", "privacy", "gps", "location", "camera", "strip", "remove", "clean", "sanitize")
     ),
+    ToolItem(
+        id = "image_stitch",
+        shortTitle = R.string.tool_image_stitch_short,
+        title = R.string.tool_image_stitch,
+        description = R.string.tool_image_stitch_desc,
+        category = ToolCategory.IMAGE,
+        route = "image_stitch",
+        badge = R.string.badge_new,
+        keywords = listOf("stitch", "combine", "merge", "collage", "side by side", "vertical", "horizontal", "grid", "screenshots", "long")
+    ),
+    ToolItem(
+        id = "signature_cleaner",
+        shortTitle = R.string.tool_signature_cleaner_short,
+        title = R.string.tool_signature_cleaner,
+        description = R.string.tool_signature_cleaner_desc,
+        category = ToolCategory.IMAGE,
+        route = "signature_cleaner",
+        badge = R.string.badge_new,
+        keywords = listOf("signature", "sign", "ink", "transparent", "png", "paper", "clean", "exam", "portal", "kyc", "autograph")
+    ),
 
     // Utility Tools
     ToolItem(
@@ -311,6 +331,26 @@ val ALL_TOOLS = listOf(
         category = ToolCategory.UTILITIES,
         route = "base64_studio",
         keywords = listOf("base64", "encode", "decode", "b64", "text", "binary", "ascii", "string")
+    ),
+    ToolItem(
+        id = "redact_studio",
+        shortTitle = R.string.tool_redact_studio_short,
+        title = R.string.tool_redact_studio,
+        description = R.string.tool_redact_studio_desc,
+        category = ToolCategory.UTILITIES,
+        route = "redact_studio",
+        badge = R.string.badge_privacy,
+        keywords = listOf("redact", "censor", "blur", "mosaic", "blackout", "hide", "id", "passport", "privacy", "pdf", "screenshot")
+    ),
+    ToolItem(
+        id = "zip_studio",
+        shortTitle = R.string.tool_zip_studio_short,
+        title = R.string.tool_zip_studio,
+        description = R.string.tool_zip_studio_desc,
+        category = ToolCategory.UTILITIES,
+        route = "zip_studio",
+        badge = R.string.badge_new,
+        keywords = listOf("zip", "unzip", "archive", "compress", "extract", "bundle", "password", "aes", "folder")
     )
 )
 

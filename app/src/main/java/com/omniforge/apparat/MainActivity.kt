@@ -25,8 +25,10 @@ import com.omniforge.apparat.feature.image.ExifStripperScreen
 import com.omniforge.apparat.feature.image.ImageConvertScreen
 import com.omniforge.apparat.feature.image.ImageBatchShrinkScreen
 import com.omniforge.apparat.feature.image.ImageShrinkScreen
+import com.omniforge.apparat.feature.image.ImageStitchScreen
 import com.omniforge.apparat.feature.image.PaletteExtractorScreen
 import com.omniforge.apparat.feature.image.PortalPhotoScreen
+import com.omniforge.apparat.feature.image.SignatureCleanerScreen
 import com.omniforge.apparat.feature.pdf.ImagesToPdfScreen
 import com.omniforge.apparat.feature.pdf.PdfMergeScreen
 import com.omniforge.apparat.feature.pdf.PdfOrganizeScreen
@@ -42,6 +44,8 @@ import com.omniforge.apparat.feature.utilities.Base64StudioScreen
 import com.omniforge.apparat.feature.utilities.HashVerifierScreen
 import com.omniforge.apparat.feature.utilities.JsonToolScreen
 import com.omniforge.apparat.feature.utilities.QrStudioScreen
+import com.omniforge.apparat.feature.utilities.RedactScreen
+import com.omniforge.apparat.feature.utilities.ZipStudioScreen
 import com.omniforge.apparat.feature.video.AudioExtractScreen
 import com.omniforge.apparat.feature.video.VideoCaptionScreen
 import com.omniforge.apparat.feature.video.VideoConvertScreen
@@ -57,8 +61,8 @@ class MainActivity : ComponentActivity() {
             "settings",
             "pdf_unlock", "pdf_protect", "pdf_stamp", "pdf_sign", "pdf_organize", "pdf_shrink", "pdf_split", "pdf_merge", "pdf_to_images", "images_to_pdf",
             "video_shrink", "video_trim", "video_caption", "video_to_gif", "video_convert", "audio_extract",
-            "image_shrink", "image_batch_shrink", "portal_photo", "document_scan", "palette_extractor", "image_convert", "exif_strip",
-            "qr_studio", "hash_verifier", "json_tool", "base64_studio"
+            "image_shrink", "image_batch_shrink", "portal_photo", "document_scan", "palette_extractor", "image_convert", "exif_strip", "image_stitch", "signature_cleaner",
+            "qr_studio", "hash_verifier", "json_tool", "base64_studio", "redact_studio", "zip_studio"
         )
     }
 
@@ -397,10 +401,35 @@ class MainActivity : ComponentActivity() {
                     }
                     composable("exif_strip") {
                         val payload = payloadFor("exif_strip")
-                        val targetUri = payload?.uri?.takeIf { payload?.mimeType?.startsWith("image/") == true }
+                        val targetUri = payload?.uri?.takeIf { payload.mimeType?.startsWith("image/") == true }
                         ConsumeSharedPayloadEffect(targetUri)
                         ExifStripperScreen(
                             initialUri = targetUri,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("image_stitch") {
+                        val payload = payloadFor("image_stitch")
+                        val sharedPhotos = when {
+                            payload?.uris?.isNotEmpty() == true && payload.mimeType == "image/*" -> payload.uris
+                            payload?.uri != null && payload.mimeType?.startsWith("image/") == true -> listOf(payload.uri)
+                            else -> emptyList()
+                        }
+                        ConsumeSharedPayloadEffect(sharedPhotos.firstOrNull())
+                        ImageStitchScreen(
+                            initialUris = sharedPhotos,
+                            shareToken = payload?.token ?: 0L,
+                            onNavigateToTool = navigateToToolWithFile,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("signature_cleaner") {
+                        val payload = payloadFor("signature_cleaner")
+                        val targetUri = payload?.uri?.takeIf { payload.mimeType?.startsWith("image/") == true }
+                        ConsumeSharedPayloadEffect(targetUri)
+                        SignatureCleanerScreen(
+                            initialUri = targetUri,
+                            onNavigateToTool = navigateToToolWithFile,
                             onBack = { navController.popBackStack() }
                         )
                     }
@@ -440,6 +469,27 @@ class MainActivity : ComponentActivity() {
                         ConsumeSharedTextEffect(payload?.text)
                         Base64StudioScreen(
                             initialText = payload?.text,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("redact_studio") {
+                        val payload = payloadFor("redact_studio")
+                        val candidate = payload?.uri ?: payload?.uris?.firstOrNull()
+                        val targetUri = candidate?.takeIf {
+                            payload?.mimeType?.startsWith("image/") == true || payload?.mimeType == "application/pdf"
+                        }
+                        ConsumeSharedPayloadEffect(targetUri)
+                        RedactScreen(
+                            initialUri = targetUri,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("zip_studio") {
+                        val payload = payloadFor("zip_studio")
+                        val targetUri = payload?.uri ?: payload?.uris?.firstOrNull()
+                        ConsumeSharedPayloadEffect(targetUri)
+                        ZipStudioScreen(
+                            initialUri = targetUri,
                             onBack = { navController.popBackStack() }
                         )
                     }

@@ -58,10 +58,14 @@ class ToolScreensSmokeTest(private val route: String, private val title: String)
             "palette_extractor" to "Palette & Color Extractor",
             "image_convert" to "Convert Image",
             "exif_strip" to "EXIF Metadata Stripper",
+            "image_stitch" to "Stitch Images",
+            "signature_cleaner" to "Signature Cleaner",
             "qr_studio" to "QR Code Studio",
             "hash_verifier" to "Checksum & Hash Verifier",
             "json_tool" to "JSON Formatter & Validator",
-            "base64_studio" to "Base64 Studio"
+            "base64_studio" to "Base64 Studio",
+            "redact_studio" to "Redact & Censor",
+            "zip_studio" to "ZIP Studio"
         ).map { (route, title) -> arrayOf(route, title) }
     }
 }

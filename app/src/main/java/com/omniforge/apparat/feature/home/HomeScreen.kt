@@ -960,6 +960,10 @@ fun getCategoryIcon(id: String, category: ToolCategory): ImageVector = when {
     id.contains("to_images") -> Icons.Default.Collections
     id.contains("json") -> Icons.Default.DataObject
     id.contains("base64") -> Icons.Default.Code
+    id.contains("stitch") -> Icons.Default.ViewCompact
+    id.contains("signature") -> Icons.Default.Draw
+    id.contains("redact") -> Icons.Default.VisibilityOff
+    id.contains("zip") -> Icons.Default.FolderZip
     category == ToolCategory.PDF -> Icons.Default.PictureAsPdf
     category == ToolCategory.VIDEO -> Icons.Default.VideoFile
     category == ToolCategory.IMAGE -> Icons.Default.Image
