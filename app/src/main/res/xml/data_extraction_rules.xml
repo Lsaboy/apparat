@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+. Only settings are backed up or moved to a new device: no files, no results,
+     no picked-folder permission. Listing <include> leaves everything else out. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="apparat_settings.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="apparat_settings.xml" />
+    </device-transfer>
+</data-extraction-rules>

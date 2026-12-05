@@ -165,16 +165,29 @@ fun HomeScreen(
         }.sortedBy { tool -> tool.titleMisses(tokens) { context.getString(it) } }
     }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-                    .statusBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
-            ) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val gridColumns = when {
+            maxWidth >= 840.dp -> 4
+            maxWidth >= 600.dp -> 3
+            else -> 2
+        }
+
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .statusBarsPadding(),
+                    contentAlignment = Alignment.TopCenter
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 1040.dp)
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                    ) {
                 // Precision Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -330,16 +343,26 @@ fun HomeScreen(
                         labelForOption = { context.getString(it.label) }
                     )
                 }
+                    }
+                }
             }
-        }
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+        ) { padding ->
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .widthIn(max = 1040.dp)
+                ) {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                            .padding(horizontal = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
             // Contextual Share Banner
             if (sharedUri != null) {
                 item {
@@ -491,20 +514,19 @@ fun HomeScreen(
 
             // Tools Layout (Grid vs List)
             if (isGridView) {
-                items(filteredTools.chunked(2)) { pair ->
+                items(filteredTools.chunked(gridColumns)) { rowTools ->
                     // Equal-height cards in a row, so a two-line title doesn't make the row ragged.
                     Row(
                         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                            ToolGridCard(tool = pair[0], onClick = { onNavigateToTool(pair[0].route) })
-                        }
-                        if (pair.size > 1) {
+                        for (tool in rowTools) {
                             Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                                ToolGridCard(tool = pair[1], onClick = { onNavigateToTool(pair[1].route) })
+                                ToolGridCard(tool = tool, onClick = { onNavigateToTool(tool.route) })
                             }
-                        } else {
+                        }
+                        val emptySlots = gridColumns - rowTools.size
+                        for (i in 0 until emptySlots) {
                             Spacer(modifier = Modifier.weight(1f))
                         }
                     }
@@ -517,6 +539,9 @@ fun HomeScreen(
 
             item {
                 Spacer(modifier = Modifier.height(28.dp))
+            }
+                    }
+                }
             }
         }
     }

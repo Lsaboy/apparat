@@ -182,13 +182,22 @@ fun CustomizationScreen(
             )
         }
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .widthIn(max = 680.dp)
+            ) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
             item { Spacer(modifier = Modifier.height(4.dp)) }
 
             // 1. APPEARANCE & THEME ENGINE CARD
@@ -675,6 +684,8 @@ fun CustomizationScreen(
             }
 
             item { Spacer(modifier = Modifier.height(24.dp)) }
+        }
+            }
         }
     }
 }

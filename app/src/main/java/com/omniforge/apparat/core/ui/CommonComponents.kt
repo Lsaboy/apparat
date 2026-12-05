@@ -507,7 +507,18 @@ fun ToolScaffold(
             )
         }
     ) { paddingValues ->
-        content(paddingValues)
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .widthIn(max = 680.dp)
+            ) {
+                content(paddingValues)
+            }
+        }
     }
 }
 
