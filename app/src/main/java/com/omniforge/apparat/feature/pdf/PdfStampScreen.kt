@@ -35,6 +35,7 @@ import com.omniforge.apparat.core.util.FileUtils
 import com.omniforge.apparat.engine.pdf.NumberFormat
 import com.omniforge.apparat.engine.pdf.NumberPosition
 import com.omniforge.apparat.engine.pdf.PageNumberOptions
+import com.omniforge.apparat.engine.pdf.PageNumberSize
 import com.omniforge.apparat.engine.pdf.PdfEngine
 import com.omniforge.apparat.engine.pdf.WatermarkOpacity
 import com.omniforge.apparat.engine.pdf.WatermarkOptions
@@ -65,6 +66,7 @@ fun PdfStampScreen(
     var numbersOn by retained(JOB_KEY, "numbersOn") { mutableStateOf(true) }
     var position by retained(JOB_KEY, "position") { mutableStateOf(NumberPosition.BOTTOM_CENTER) }
     var format by retained(JOB_KEY, "format") { mutableStateOf(NumberFormat.PLAIN) }
+    var numberSize by retained(JOB_KEY, "numberSize") { mutableStateOf(PageNumberSize.MEDIUM) }
     var startAtText by retained(JOB_KEY, "startAtText") { mutableStateOf("1") }
     var skipFirst by retained(JOB_KEY, "skipFirst") { mutableStateOf(false) }
 
@@ -272,6 +274,23 @@ fun PdfStampScreen(
                     labelForOption = { if (it == NumberFormat.PAGE_OF) pageOfLabel else it.label }
                 )
 
+                val numberSizeLabels = PageNumberSize.entries.associateWith {
+                    stringResource(
+                        when (it) {
+                            PageNumberSize.SMALL -> R.string.small
+                            PageNumberSize.MEDIUM -> R.string.medium
+                            PageNumberSize.LARGE -> R.string.large
+                        }
+                    )
+                }
+                SectionLabel(stringResource(R.string.size))
+                BraunSegmentedControl(
+                    options = PageNumberSize.entries,
+                    selectedOption = numberSize,
+                    onOptionSelected = { numberSize = it },
+                    labelForOption = { numberSizeLabels.getValue(it) }
+                )
+
                 OutlinedTextField(
                     value = startAtText,
                     onValueChange = { text -> startAtText = text.filter { it.isDigit() }.take(5) },
@@ -392,7 +411,7 @@ fun PdfStampScreen(
                 onClick = {
                     val uri = selectedUri ?: return@Button
                     val password = currentPassword ?: ""
-                    val numbers = if (numbersOn) PageNumberOptions(position, format, startAt ?: 1, skipFirst) else null
+                    val numbers = if (numbersOn) PageNumberOptions(position, format, startAt ?: 1, skipFirst, numberSize) else null
                     val mark = if (watermarkOn) WatermarkOptions(watermarkText.trim(), watermarkSize, watermarkOpacity, diagonal) else null
                     ToolJobs.launch(context, JOB_KEY, context.getString(R.string.tool_pdf_stamp)) { appContext ->
                         processState = ProcessState.Processing(0.5f, appContext.getString(R.string.stamping))

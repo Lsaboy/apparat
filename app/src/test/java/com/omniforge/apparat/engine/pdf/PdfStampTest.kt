@@ -29,6 +29,9 @@ class PdfStampTest {
         assertEquals(16f, pageNumberFontSize(5000f, 5000f), 0f)
         assertEquals(12f, pageNumberMargin(100f, 100f), 0f)
         assertEquals(48f, pageNumberMargin(5000f, 5000f), 0f)
+        val med = pageNumberFontSize(a4W, a4H, PageNumberSize.MEDIUM)
+        assertTrue(pageNumberFontSize(a4W, a4H, PageNumberSize.SMALL) < med)
+        assertTrue(pageNumberFontSize(a4W, a4H, PageNumberSize.LARGE) > med)
     }
 
     @Test

@@ -23,12 +23,19 @@ enum class NumberFormat(val label: String) {
     PAGE_OF("Page 1 of 10")
 }
 
+enum class PageNumberSize(val scale: Float) {
+    SMALL(0.8f),
+    MEDIUM(1.0f),
+    LARGE(1.25f)
+}
+
 data class PageNumberOptions(
     val position: NumberPosition = NumberPosition.BOTTOM_CENTER,
     val format: NumberFormat = NumberFormat.PLAIN,
     val startAt: Int = 1,
     /** Leaves the first page (a cover) blank; it still counts, so page 2 shows startAt + 1. */
-    val skipFirst: Boolean = false
+    val skipFirst: Boolean = false,
+    val size: PageNumberSize = PageNumberSize.MEDIUM
 )
 
 enum class WatermarkSize(val label: String, val diagonalFraction: Float) {
@@ -57,9 +64,15 @@ fun pageNumberLabel(format: NumberFormat, number: Int, last: Int): String = when
     NumberFormat.PAGE_OF -> "Page $number of $last"
 }
 
-/** Font size for page numbers: about 11 pt on A4 and Letter, scaled for very small or big pages. */
-fun pageNumberFontSize(visibleWidth: Float, visibleHeight: Float): Float =
-    (minOf(visibleWidth, visibleHeight) / 52f).coerceIn(7f, 16f)
+/** Font size for page numbers: about 11 pt on A4 and Letter, scaled by [size] and page dimensions. */
+fun pageNumberFontSize(
+    visibleWidth: Float,
+    visibleHeight: Float,
+    size: PageNumberSize = PageNumberSize.MEDIUM
+): Float {
+    val base = (minOf(visibleWidth, visibleHeight) / 52f).coerceIn(7f, 16f)
+    return if (size == PageNumberSize.MEDIUM) base else (base * size.scale).coerceIn(6f, 22f)
+}
 
 /** Distance of the page number from the page edges; about 10 mm on A4. */
 fun pageNumberMargin(visibleWidth: Float, visibleHeight: Float): Float =
