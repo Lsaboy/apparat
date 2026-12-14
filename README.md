@@ -1,120 +1,111 @@
-# ⬛ APPARAT — Industrial Precision Pocket Instruments
+# ⬛ APPARAT — Offline Precision Pocket Instruments
 
 > *"Weniger, aber besser — Less, but better"*  
 > — **Dieter Rams**
 
-An open-source, local-first Android media and document toolkit engineered with the functionalist industrial design principles of Braun (Dieter Rams, Dietrich Lubs). Built with modern Android APIs, Jetpack Compose, **PDFBox-Android**, and **AndroidX Media3 Transformer** (hardware-accelerated codecs).
+**Apparat** is an open-source, 100% offline Android toolbox of **31 PDF, video, audio, photo, and developer utilities** — with zero ads, zero accounts, zero tracking, and no `INTERNET` permission.
 
-Designed for absolute utility, zero distractions, high contrast, and tactile mechanical clarity.
+Engineered with a Braun / Dieter Rams-inspired interface (`Classic Ivory` and `Atelier Charcoal` themes, 6 accent colours, adaptive tablet & Chromebook layouts, and **10 UI languages**), Apparat runs everything directly on your device using **PDFBox-Android**, **AndroidX Media3 Transformer** (hardware-accelerated codecs), **zip4j**, and **Jetpack Compose**.
 
-**Developer docs:** [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) (structure, rules, roadmap) · [`docs/PLAY_STORE_GUIDE.md`](docs/PLAY_STORE_GUIDE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · past plans and audits in [`docs/archive/`](docs/archive/)
+Looking for Linux or Windows? See the [**Apparat Desktop**](https://github.com/Lsaboy/apparat-desktop) companion repository.
 
 ---
 
-## 🛠️ Instrument Inventory (21 Instruments)
+## 📲 Download & Install
 
-Categorized into clean technical divisions: `DOCS`, `VIDEO`, `GRAPHICS`, and `UTILITY`.
+| Source | How to get it | Notes |
+|---|---|---|
+| **Google Play Store** | [**Get Apparat on Google Play**](https://play.google.com/store/apps/details?id=com.omniforge.apparat) | Official Play Store release (`com.omniforge.apparat`). *(If you are joining testing, use the [Play testing opt-in link](https://play.google.com/apps/testing/com.omniforge.apparat).)* |
+| **Direct APK (GitHub Releases)** | [**Download `Apparat-v1.7.0-release.apk`**](https://github.com/Lsaboy/apparat/releases/latest) | Signed with the official release key (`v1.7.0`, Android 10 / API 29+). Download and tap to sideload on your device. |
 
-### 📄 Documents (DOCS)
-- **Remove PDF Password**: Enter password once to decrypt and export a permanent, DRM-free unlocked PDF.
-- **Compress PDF**: Re-encodes embedded photos and colour scans at ~150 DPI. Black-and-white (1-bit) scans and transparent images (logos, signatures) are left untouched, and any image whose re-encode isn't smaller keeps its original.
-- **Split PDF**: Split PDFs by custom page ranges (e.g. `1-3, 4-6`), fixed intervals (every $N$ pages), or single ranges with full validation.
-- **Merge PDFs**: Combine several PDFs in any order (add more, reorder, remove). Password-protected files ask for their password; the result is unprotected.
-- **PDF to Images**: Extract pages as JPEG (default) or PNG at 150 or 300 DPI, all pages or a page range.
-- **Photos to PDF**: Combine photos into a multi-page A4 PDF (add more, reorder, remove), with orientation detection.
+**Desktop version (Linux & Windows):** [**Apparat Desktop Releases**](https://github.com/Lsaboy/apparat-desktop/releases)
 
-### 🎬 Video & Audio (VIDEO)
-- **Video Shrinker**: Compress videos to target presets (Discord, WhatsApp, Light Compress, Extreme Shrink) using hardware-accelerated H.264 MP4 export.
-- **Trim & Mute**: Keyframe-accurate trimming with Media3 trim optimization and instant stream-copy audio removal without re-encoding.
-- **Burn Subtitles**: Hardcode `.srt` or `.vtt` subtitle tracks directly onto video streams with responsive text sizing.
-- **Video to GIF**: Animated GIF creation with a built-in encoder (median-cut colour palette per frame).
-- **Convert to MP4**: Hardware-accelerated transcoding of MKV, WEBM, MOV, and 3GP videos into universal MP4.
-- **Extract Audio**: Rip audio tracks directly to clean M4A (AAC) or uncompressed WAV (16-bit PCM).
+---
 
-### 🖼️ Photos & Graphics (GRAPHICS)
-- **Shrink Photo**: Two modes. *Target size (KB)* shrinks a photo under a limit (20/50/100/200/500 KB or custom) for portal uploads, keeping full resolution when quality alone gets there; the limit is met under both 1000- and 1024-byte KB. *Manual* offers quality and max-dimension sliders, JPEG/PNG/WEBP output and presets. Copy or safe in-place overwrite.
-- **Document Scanner**: Greyscale and adjustable contrast boost to turn photos of papers and receipts into clean scans.
-- **Palette Extractor**: Extracts dominant color palettes and HEX codes directly from images.
-- **Convert Image**: Bi-directional conversion between JPEG, PNG, and WEBP with alpha-channel transparency preservation.
-- **EXIF Cleaner**: Inspect camera and GPS metadata with 100% lossless EXIF tag stripping for JPEG (preserving orientation) and native format preservation.
+## 🛠️ All 31 Instruments
 
-### ⚡ Quick Utilities (UTILITY)
-- **QR Code Studio**: Offline QR code generation for text, URLs, UPI payments, and Wi-Fi credentials.
-- **File Checksum**: Calculate MD5, SHA-1, SHA-256, and SHA-512 checksums with clipboard comparison.
-- **JSON Formatter**: Offline JSON pretty-printing, validation, and minification with line/column error diagnostics.
-- **Base64 Studio**: Fast offline encoder and decoder for strings, data URIs, and raw binary formats.
+Everything processes locally on your device. Original files stay untouched unless you explicitly choose *Modify Original* in Settings.
+
+### 📄 PDF Tools (9)
+- **Remove PDF Password**: Enter the password once (or strip printing/copying restrictions) to export a permanent, unlocked PDF.
+- **Protect PDF with Password**: Encrypt any PDF with **AES-256** password protection and optionally restrict printing or copying text.
+- **Page Numbers & Watermark**: Add page numbers (`1`, `1 / 10`, `Page 1 of 10` across 6 positions, `Small` / `Medium` / `Large` sizing, custom start number, skip first page) and/or diagonal or straight text watermarks.
+- **Sign PDF**: Draw your signature with your finger or import a signature photo, optionally stamp today's date, and drag it onto any page (or every page).
+- **Organize PDF Pages**: Visual thumbnail grid to rotate, reorder, or delete pages from a PDF.
+- **Compress PDF**: Shrink PDFs by recompressing embedded colour scans/photos by quality preset or to a **target size in KB/MB**, leaving crisp 1-bit scans and text intact.
+- **Split PDF**: Split into multiple PDFs by custom page ranges (e.g. `1-3, 4-6`), fixed page intervals, or single ranges.
+- **Merge PDFs**: Combine multiple PDFs in any order — handles password-protected inputs seamlessly.
+- **PDF to Images**: Export all pages or a page range as JPEG or PNG at 150 or 300 DPI.
+
+### 🎬 Video & Audio (6)
+- **Video Shrinker**: Compress videos for Discord, WhatsApp, Email, custom resolution, or a **target size in MB**, with hardware-accelerated H.264, HEVC, or AV1 output (shown on capable devices).
+- **Trim & Mute**: Visual frame-strip preview and range slider to trim clips, plus fast stream-copy audio removal without re-encoding.
+- **Burn Subtitles & Captions**: Hardcode `.srt` or `.vtt` subtitle tracks into a video with adjustable text size.
+- **Video to GIF**: Convert short clips into animated GIFs with configurable FPS, width, start offset, and duration.
+- **Convert to MP4**: Transcode MKV, WEBM, MOV, and 3GP videos into universal MP4 (H.264, HEVC, or AV1 + AAC).
+- **Extract Audio from Video**: Extract soundtracks to M4A (stream-copied when AAC) or uncompressed PCM WAV.
+
+### 🖼️ Photo & Image (10)
+- **Photos to PDF**: Combine multiple photos into an A4 PDF in your chosen order with automatic orientation handling.
+- **Shrink Photo**: *Target size (KB)* mode hits portal limits (`20 / 50 / 100 / 200 / 500 KB` or custom) while preserving full resolution whenever quality alone suffices; *Manual* mode adjusts quality, max resolution, and format (JPEG, PNG, WEBP, or HEIC where supported).
+- **Batch Photo Shrink**: Shrink multiple photos at once, each under the same KB limit.
+- **Portal Photo Maker**: Crop and size photos or signatures to exact pixel dimensions and KB ranges for exam, passport, and KYC forms (built-in presets + custom specs).
+- **Document Scanner**: Snap or pick a page/receipt, adjust auto-detected corners, perspective-straighten, and remove shadows in B&W, Grey, or Colour mode.
+- **Palette & Color Extractor**: Extract dominant colours and copyable HEX swatches directly from photos.
+- **Convert Image**: Batch-convert photos between JPEG, PNG, WEBP, and HEIC (where supported), with optional EXIF preservation. Opens AVIF and HEIC photos too.
+- **EXIF Metadata Stripper**: Inspect hidden camera, timestamp, and GPS coordinates and strip all metadata losslessly.
+- **Stitch Images**: Combine screenshots or photos vertically, side-by-side, or in a 2×2 grid with configurable spacing and background — zero watermarks.
+- **Signature Cleaner**: Turn a photo of your handwritten signature on paper into a crisp **transparent PNG** (for signing PDFs) or **white JPEG** (optionally under 20/50/100 KB for portals), with auto-crop and ink colour selection.
+
+### ⚡ Quick Utilities (6)
+- **QR Code Studio**: Generate high-resolution QR codes for Wi-Fi, URLs, UPI payments, and plain text.
+- **Checksum & Hash Verifier**: Compute MD5, SHA-1, SHA-256, and SHA-512 for any file or text and verify against an expected checksum.
+- **JSON Formatter & Validator**: Prettify, minify, and validate JSON locally with syntax diagnostics.
+- **Base64 Studio**: Encode or decode standard and URL-safe Base64; decoded PDFs and images can be saved directly as files.
+- **Redact & Censor**: Permanently blackout, mosaic, or whiteout sensitive details on images and PDFs offline (redacted PDF pages are flattened into images so hidden text cannot be copied, and PDF metadata is stripped).
+- **ZIP Archive Studio**: Create `.zip` archives (with optional **AES-256** password encryption) or inspect and extract existing `.zip` archives offline.
+
+---
+
+## 🌐 Languages, Tablets & Chromebooks
+
+- **10 Languages:** English, Hindi (हिन्दी), Tamil (தமிழ்), Bengali (বাংলা), Telugu (తెలుగు), Marathi (मराठी), Gujarati (ગુજરાતી), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), and Punjabi (ਪੰਜਾਬੀ). Follows your phone's language or can be switched in Settings.
+- **Adaptive Layouts:** Scales cleanly from phones (2-column grid) to tablets (3-column) and Chromebooks/foldables (4-column grid, max-width centred tool screens, optional touchscreen/camera manifest declarations).
 
 ---
 
 ## 🎨 Braun Industrial Design System
 
-Apparat replaces decorative ornamentation with tactile, functionalist precision:
-
-### Dual-Mode Theming Engine
-- **Classic Ivory (Light Mode)**: Warm matte ivory chassis (`#F5F3EC` background, `#EBE7DD` surfaces) with high-legibility charcoal typography (`#191919`). Inspired by the Braun SK4 audio console and T3 pocket radio.
-- **Atelier Charcoal (Dark Mode)**: Anodized studio dark chassis (`#161618` background, `#1E1E22` surfaces) engineered for glare-free low-light operation.
-- **Follow System Default**: Automatically synchronizes with system light/dark theme.
-- **First-Boot Appearance Onboarding**: Polished selection modal on first launch, persisted in preferences with orientation-change survival.
-
-### Precision Accents & Accessibility
-- **Braun Signal Orange (`#FF5500`)**: Tactile focal point inspired by the ET66 calculator and TP1 power switch.
-- **Readable accent buttons**: Button text colour follows the accent (`onPrimaryForAccent`): dark charcoal on orange/amber (≈5.7:1 on Braun Orange), white on red, blue and green.
-- **Tactile Rocker Switch (`BraunSegmentedControl`)**: Machined 3-way rocker switch with active indicator line and click feedback.
-- **8dp Chassis Geometry**: Uniform 8dp chassis cards with 1dp machined hairline borders (`MaterialTheme.colorScheme.outline`).
-
-### Customization & Workflow
-- **Where files go**: one tap saves to `Downloads/Apparat` by default. In Settings you can rename that folder or pick any folder (including an SD card); "Save as…" on any result picks a place just once.
-- **Default Save Behavior**: Choose between "Create New Copy" (with unique filename) or "Modify Original" (in-place overwrite when the format matches; the original is backed up first and restored if the write fails).
-- **View Mode Switcher**: Instant toggle between a **2-column Grid** (compact instrument tiles) and a **1-column List**.
-- **System Share Sheet Integration**: Share a file from any app to open the right tools; share several photos to make a PDF, or several PDFs to merge them.
-- **Foreground Background Processing**: Long-running jobs run reliably in an Android Foreground Service (`ToolJobService`), allowing full background multitasking with progress notifications.
+- **Dual-Mode Theming:** *Classic Ivory* (`#F5F3EC` warm matte ivory) and *Atelier Charcoal* (`#161618` studio dark), plus System Default.
+- **6 Precision Accents & Dynamic Icons:** Braun Orange, Technical Slate, Cobalt Blue, Instrument Green, Amber Indicator, and Signal Red — plus Classic Ivory, Atelier Charcoal, and Android 13+ Monochrome Bento Caliper launcher icons.
+- **Share Sheet & Chaining:** Share a file from any app into Apparat, share multiple photos to make a PDF or multiple PDFs to merge, chain outputs directly into the next tool, and track recent outputs on Home.
+- **Reliable Background Jobs:** Long video/PDF operations run in an Android Foreground Service (`ToolJobService`) with progress notifications.
 
 ---
 
-## 🔒 Security & Privacy by Architecture
+## 🔒 Privacy & Security by Architecture
 
-- **100% Offline**: `android.permission.INTERNET` is completely omitted. Zero network requests, zero telemetry, zero analytics.
-- **Scoped Storage**: Uses Android Storage Access Framework (SAF) and MediaStore for secure, permission-scoped file access without broad storage permissions.
-- **Automatic Cache Management**: Stale temporary scratch and render files are safely cleaned up automatically in the background on startup.
+- **100% Offline:** `android.permission.INTERNET` is completely omitted — zero network requests, zero telemetry, zero ads.
+- **Scoped Storage:** Uses Android Storage Access Framework (SAF) and MediaStore with no broad storage permissions.
+- **Settings-Only Backups:** Android backup rules (`data_extraction_rules.xml` / `full_backup_content.xml`) restrict cloud backup and device transfer solely to `apparat_settings.xml` — never your documents, photos, or crash logs.
 
 ---
 
-## 🚀 Building & Running
+## 🚀 Building from Source
+
+**Developer docs:** [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) · [`docs/PLAY_STORE_GUIDE.md`](docs/PLAY_STORE_GUIDE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md)
 
 ### Requirements
 - JDK 17 (`export JAVA_HOME=/path/to/jdk17`)
-- Android SDK (compile/target API 36, minimum Android 10 / API 29)
+- Android SDK (`compileSdk 37`, `targetSdk 36`, `minSdk 29` / Android 10+)
 
-### Build Debug APK
+### Build & Test Commands
 ```bash
-export JAVA_HOME=/path/to/jdk17
-./gradlew assembleDebug
+./gradlew :app:testDebugUnitTest   # run all 263+ JVM unit tests
+./gradlew assembleDebug            # -> app/build/outputs/apk/debug/Apparat-debug.apk
+./gradlew assemblePreview          # R8-minified, debug-signed build for phone testing
+./gradlew :app:assembleRelease     # R8-minified, release-signed APK
+./build-release.sh                 # -> app/build/outputs/bundle/release/Apparat-release.aab (Play Console)
 ```
 
-The APK will be generated at:
-```
-app/build/outputs/apk/debug/Apparat-debug.apk
-```
-
-### Install via ADB
-```bash
-adb install -r app/build/outputs/apk/debug/Apparat-debug.apk
-```
-
-### Test a release-speed build on a phone
-Debug builds run Compose without optimisations and feel slow on 120 Hz screens. The `preview`
-build is minified like release but signed with the debug key, so it installs over a debug build:
-```bash
-./gradlew assemblePreview
-adb install -r app/build/outputs/apk/preview/Apparat-preview.apk
-```
-Never upload the preview build to Play.
-
-### Release bundle for Google Play
-Release builds are minified with R8 (`app/proguard-rules.pro`) and refuse to build without a real
-signing key. Create one once with `./scripts/generate-keystore.sh`, keep the keystore and passwords
-safe (losing them means you can't update the app), then:
-```bash
-./build-release.sh        # -> app/build/outputs/bundle/release/Apparat-release.aab
-```
-See `docs/PLAY_STORE_GUIDE.md` for the Play Console steps and the GitHub Actions workflow.
+> Release builds require `keystore.properties` and `release.keystore` (generated once via `./scripts/generate-keystore.sh`). Never commit keys or upload `preview` builds to Google Play.
